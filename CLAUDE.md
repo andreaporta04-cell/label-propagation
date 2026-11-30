@@ -56,19 +56,17 @@ adding files there.
   scores in [0, 1], every connected component has a labelled node).
 - Use `numpy.linalg.solve` (or sparse solvers), never an explicit inverse.
 
-### HAR-specific rules
+### HAR: facts to keep in mind
 
-- Use only the released **training partition** (7,352 windows, 21 subjects,
-  561 features). The official test labels are **never read**.
-- Exploratory work uses only the **EDA subjects 5, 8, 21, 28** (1,373
-  windows), as fixed in Katia's dataset exploration (seed 412). Do not inspect
-  labels of the other subjects until an evaluation protocol is agreed.
-- Subject IDs are **metadata**: never use them as features or in distances.
+- The release has a training partition (7,352 windows, 21 subjects) and a test
+  partition (2,947 windows, 9 other subjects), 561 features per window.
+  **Which data to use and how to choose labelled points is still to be
+  decided by the team** (see Open decisions).
 - Known traps: windows overlap by 50% (consecutive rows are near-duplicates);
-  graphs can connect by subject instead of activity; some columns are
-  duplicated (e.g. `tBodyAccMag-*` vs `tGravityAccMag-*`); features are already
-  min-max scaled to [-1, 1]. Hard confusions: SITTING vs STANDING, and the
-  three walking activities.
+  graphs can connect windows by subject instead of by activity; some columns
+  are duplicated (e.g. `tBodyAccMag-*` vs `tGravityAccMag-*`); features are
+  already min-max scaled to [-1, 1]. Hard confusions: SITTING vs STANDING, and
+  the three walking activities.
 
 ## Working style
 
@@ -107,9 +105,11 @@ adding files there.
 
 ## Open decisions / next steps
 
-- First HAR notebook: load HAR (EDA subjects), sanity checks, PCA by activity
-  and by subject, label roles, Gaussian graph + diagnostics, multi-class
-  harmonic solution, CMN, 1-NN baseline, interpretation.
+- Decide the HAR data protocol: which partition/subjects to use and how to
+  pick fitting, validation and evaluation labels.
+- First HAR notebook: load HAR, sanity checks, PCA by activity and by subject,
+  label roles, Gaussian graph + diagnostics, multi-class harmonic solution,
+  CMN, 1-NN baseline, interpretation.
 - Move the harmonic solver and CMN into `src/labelprop/propagation.py` and test
   it against `reference/zhu_matlab/harmonic_function.m`.
 - Add `pandas` to `pyproject.toml` when the first notebook needs it.
