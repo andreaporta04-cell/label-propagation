@@ -115,6 +115,7 @@ label-propagation/
 ├── LICENSE              ← MIT license
 ├── .gitignore           ← files git should not track
 ├── pyproject.toml       ← package configuration and dependencies
+├── CLAUDE.md            ← project memory and conventions for Claude Code
 ├── docs/                ← study notes, paper summaries, project decisions
 ├── reference/           ← external reference code (Zhu's original MATLAB)
 ├── src/labelprop/       ← our Python package (reusable code)
