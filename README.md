@@ -115,8 +115,8 @@ label-propagation/
 ├── LICENSE              ← MIT license
 ├── .gitignore           ← files git should not track
 ├── pyproject.toml       ← package configuration and dependencies
-├── docs/                ← study notes on the papers
-│   └── notes_label_propagation.md
+├── docs/                ← study notes, paper summaries, project decisions
+├── reference/           ← external reference code (Zhu's original MATLAB)
 ├── src/labelprop/       ← our Python package (reusable code)
 ├── notebooks/           ← experiments, numbered 01_, 02_, …
 ├── data/                ← datasets (contents not tracked by git)
