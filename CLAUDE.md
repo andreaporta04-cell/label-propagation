@@ -36,6 +36,9 @@ adding files there.
 - Python ≥ 3.10; package configured in `pyproject.toml` (src layout).
 - Setup (Windows, PowerShell, from the repo root):
   `python -m venv .venv` → `.venv\Scripts\Activate.ps1` → `pip install -e ".[dev]"`.
+- Setup (macOS, zsh, from the repo root):
+  `python3.12 -m venv .venv` → `source .venv/bin/activate` → `pip install -e ".[dev]"`.
+  Use Python 3.12 like the rest of the team (the system `python3` may be newer).
 - The virtual environment lives in `.venv/` inside the repo (ignored by git).
 - New dependencies go in `pyproject.toml`, never installed ad hoc only.
 
