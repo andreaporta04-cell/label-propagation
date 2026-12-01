@@ -1,0 +1,9 @@
+run,activity,subject,observed,random,lift
+all neighbours,same,same,0.5958,0.0081,73.228
+all neighbours,same,different,0.3301,0.1610,2.050
+all neighbours,different,same,0.0111,0.0398,0.279
+all neighbours,different,different,0.0631,0.7910,0.080
+excluding same-subject |i-j| <= 1,same,same,0.5311,0.0079,67.427
+excluding same-subject |i-j| <= 1,same,different,0.3823,0.1610,2.374
+excluding same-subject |i-j| <= 1,different,same,0.0132,0.0398,0.330
+excluding same-subject |i-j| <= 1,different,different,0.0734,0.7913,0.093

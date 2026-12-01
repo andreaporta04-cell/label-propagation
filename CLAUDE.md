@@ -13,7 +13,8 @@ Goal: study, implement from scratch and test the harmonic label propagation
 method of Zhu, Ghahramani & Lafferty, *Semi-Supervised Learning Using Gaussian
 Fields and Harmonic Functions* (ICML 2003). First reproduce the original method
 (transductive setting, very few labels, hard label constraints, CMN), then
-study variants. Main real dataset: **UCI HAR** (Human Activity Recognition).
+study variants. Main real dataset: **UCI Dry Bean** (id 602). UCI HAR was
+explored first (notebook 03, archived) and then abandoned.
 
 ## Repository map
 
@@ -56,17 +57,20 @@ adding files there.
   scores in [0, 1], every connected component has a labelled node).
 - Use `numpy.linalg.solve` (or sparse solvers), never an explicit inverse.
 
-### HAR: facts to keep in mind
+### Dry Bean: facts to keep in mind
 
-- The release has a training partition (7,352 windows, 21 subjects) and a test
-  partition (2,947 windows, 9 other subjects), 561 features per window.
-  **Which data to use and how to choose labelled points is still to be
-  decided by the team** (see Open decisions).
-- Known traps: windows overlap by 50% (consecutive rows are near-duplicates);
-  graphs can connect windows by subject instead of by activity; some columns
-  are duplicated (e.g. `tBodyAccMag-*` vs `tGravityAccMag-*`); features are
-  already min-max scaled to [-1, 1]. Hard confusions: SITTING vs STANDING, and
-  the three walking activities.
+- UCI id 602 (Koklu & Ozkan, 2020): 13,611 bean grains, 16 numeric shape
+  features (Area and ConvexArea integer pixel counts, the rest real), 7
+  classes. No official train/test split. Read from the ARFF with
+  `scipy.io.arff` (raw files in `data/raw/DryBeanDataset/`, notebook 04).
+- Classes are imbalanced: DERMASON 3,546 … BOMBAY 522 (ratio 6.8).
+- No missing values; **68 exact duplicate rows** (same features, same class).
+- Traps: features on very different scales (Area ~1e4–1e5, ShapeFactor1–2
+  ~1e-3), so Euclidean distances need a scaling decision; many features are
+  deterministic functions of each other (Area, ConvexArea, EquivDiameter,
+  Perimeter, axes, ratios), so redundant directions weigh more in distances.
+- **The test split is not decided yet**: discuss it before any modelling, and
+  never look at test results to make choices once it exists.
 
 ## Working style
 
@@ -96,6 +100,12 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-01 — **Dataset changed from HAR to Dry Bean** (Andrea). HAR was
+  explored in `notebooks/03_HAR_1.ipynb` (train partition only, all 21
+  subjects; 10-NN table: 92.6% same-activity neighbours, strong same-subject
+  clustering within activities, `results/tables/03_knn_activity_subject.csv`)
+  and then abandoned; notebook kept as archive, not to be continued.
+- 2026-11-30 — `03_HAR_1` steps 1–2: HAR download (train only) and loading.
 - 2026-11-30 — Added `reference/zhu_matlab/` and `docs/README.md` index.
   Decided: Katia will upload her notebooks `01_harmonic_foundations` (two-moons
   guided experiment) and `02_candidate_data_exploration` herself. Andrea starts
@@ -105,11 +115,12 @@ adding files there.
 
 ## Open decisions / next steps
 
-- Decide the HAR data protocol: which partition/subjects to use and how to
-  pick fitting, validation and evaluation labels.
-- First HAR notebook: load HAR, sanity checks, PCA by activity and by subject,
-  label roles, Gaussian graph + diagnostics, multi-class harmonic solution,
-  CMN, 1-NN baseline, interpretation.
+- Dry Bean: decide the **test split** (next discussion), then how to pick
+  fitting and validation labels, and the feature scaling.
+- Notebook 04 (`04_drybean_1.ipynb`): step 1 (download + load) awaiting
+  review; then scaling, graph + diagnostics, harmonic solution, CMN, 1-NN
+  baseline.
+- Move the Dry Bean download/loading code into `src/labelprop/datasets.py`.
 - Move the harmonic solver and CMN into `src/labelprop/propagation.py` and test
   it against `reference/zhu_matlab/harmonic_function.m`.
 - Add `pandas` to `pyproject.toml` when the first notebook needs it.
