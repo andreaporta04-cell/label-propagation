@@ -67,7 +67,9 @@ adding files there.
   classes. No official train/test split. Read from the ARFF with
   `scipy.io.arff` (raw files in `data/raw/DryBeanDataset/`, notebook 04).
 - Classes are imbalanced: DERMASON 3,546 … BOMBAY 522 (ratio 6.8).
-- No missing values; **68 exact duplicate rows** (same features, same class).
+- No missing values; **68 exact duplicate rows**, all HOROZ pairs (same
+  features, same class): removed in notebook 04 step 3 (first copy kept,
+  13,543 grains left; `row_id` = original ARFF row).
 - Traps: features on very different scales (Area ~1e4–1e5, ShapeFactor1–2
   ~1e-3), so Euclidean distances need a scaling decision; many features are
   deterministic functions of each other (Area, ConvexArea, EquivDiameter,
@@ -103,6 +105,9 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-01 — `04_drybean_1` steps 1–3: download, loading, removal of the 68
+  duplicate rows (all HOROZ). Decided: label-free EDA (feature meaning,
+  scales, histograms) before discussing representation and the test split.
 - 2026-12-01 — **Dataset changed from HAR to Dry Bean** (Andrea). HAR was
   explored in `notebooks/03_HAR_1.ipynb` (train partition only, all 21
   subjects; 10-NN table: 92.6% same-activity neighbours, strong same-subject
@@ -120,9 +125,10 @@ adding files there.
 
 - Dry Bean: decide the **test split** (next discussion), then how to pick
   fitting and validation labels, and the feature scaling.
-- Notebook 04 (`04_drybean_1.ipynb`): step 1 (download + load) awaiting
-  review; then scaling, graph + diagnostics, harmonic solution, CMN, 1-NN
-  baseline.
+- Notebook 04 (`04_drybean_1.ipynb`): label-free EDA next (feature meaning
+  and grouping, ShapeFactor formulas checked numerically; min/max/mean/std and
+  histograms); then scaling, graph + diagnostics, harmonic solution, CMN,
+  1-NN baseline.
 - Move the Dry Bean download/loading code into `src/labelprop/datasets.py`.
 - Move the harmonic solver and CMN into `src/labelprop/propagation.py` and test
   it against `reference/zhu_matlab/harmonic_function.m`.
