@@ -74,6 +74,11 @@ adding files there.
   step 4): SF1 = L/A, **SF2 = A/L³** (not l/A), SF3 = 4A/(πL²) =
   Compactness², SF4 = 4A/(πLl). 11 of 16 features are deterministic functions
   of A, P, L, l, ConvexArea and the bounding box (via Extent).
+- Label-free EDA (notebook 04 steps 5–7): feature std span a factor 5e7; log
+  makes the size features more symmetric but not the bounded-near-1 ones
+  (Solidity, SF4); size features are multimodal (small separate mode of very
+  large grains). In log the 16 features have **rank exactly 7** (15 monomials
+  span 6 dims + non-linear Eccentricity); 10 pairs with |r| > 0.99.
 - Traps: features on very different scales (Area ~1e4–1e5, ShapeFactor1–2
   ~1e-3), so Euclidean distances need a scaling decision; many features are
   deterministic functions of each other (Area, ConvexArea, EquivDiameter,
@@ -109,10 +114,12 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-02 — `04_drybean_1` steps 5–7 (label-free): summary table and
+  histograms raw vs log, log correlation heatmap, PCA of standardized log
+  features (5/6/7 PCs: 98.64% / 99.59% / 100%). Outputs `results/*/04_*`.
 - 2026-12-02 — `04_drybean_1` step 4: meaning of the 16 features, grouped as
   size / elongation / contour regularity; ShapeFactor formulas verified (see
   Dry Bean facts).
-
 - 2026-12-01 — `04_drybean_1` steps 1–3: download, loading, removal of the 68
   duplicate rows (all HOROZ). Decided: label-free EDA (feature meaning,
   scales, histograms) before discussing representation and the test split.
@@ -133,10 +140,9 @@ adding files there.
 
 - Dry Bean: decide the **test split** (next discussion), then how to pick
   fitting and validation labels, and the feature scaling.
-- Notebook 04 (`04_drybean_1.ipynb`): label-free EDA next (summary table,
-  histograms raw vs log, correlation heatmap in log, PCA on standardized log
-  features); then scaling, graph + diagnostics, harmonic solution, CMN,
-  1-NN baseline.
+- Notebook 04: decide the representation (log? which features / PCs, given
+  rank 7) and add the interpretation markdown of steps 5–7; then graph +
+  diagnostics, harmonic solution, CMN, 1-NN baseline.
 - Move the Dry Bean download/loading code into `src/labelprop/datasets.py`.
 - Move the harmonic solver and CMN into `src/labelprop/propagation.py` and test
   it against `reference/zhu_matlab/harmonic_function.m`.
