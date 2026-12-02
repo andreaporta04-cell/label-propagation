@@ -70,6 +70,10 @@ adding files there.
 - No missing values; **68 exact duplicate rows**, all HOROZ pairs (same
   features, same class): removed in notebook 04 step 3 (first copy kept,
   13,543 grains left; `row_id` = original ARFF row).
+- Feature formulas verified numerically (paper not accessible; notebook 04
+  step 4): SF1 = L/A, **SF2 = A/L³** (not l/A), SF3 = 4A/(πL²) =
+  Compactness², SF4 = 4A/(πLl). 11 of 16 features are deterministic functions
+  of A, P, L, l, ConvexArea and the bounding box (via Extent).
 - Traps: features on very different scales (Area ~1e4–1e5, ShapeFactor1–2
   ~1e-3), so Euclidean distances need a scaling decision; many features are
   deterministic functions of each other (Area, ConvexArea, EquivDiameter,
@@ -105,6 +109,10 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-02 — `04_drybean_1` step 4: meaning of the 16 features, grouped as
+  size / elongation / contour regularity; ShapeFactor formulas verified (see
+  Dry Bean facts).
+
 - 2026-12-01 — `04_drybean_1` steps 1–3: download, loading, removal of the 68
   duplicate rows (all HOROZ). Decided: label-free EDA (feature meaning,
   scales, histograms) before discussing representation and the test split.
@@ -125,9 +133,9 @@ adding files there.
 
 - Dry Bean: decide the **test split** (next discussion), then how to pick
   fitting and validation labels, and the feature scaling.
-- Notebook 04 (`04_drybean_1.ipynb`): label-free EDA next (feature meaning
-  and grouping, ShapeFactor formulas checked numerically; min/max/mean/std and
-  histograms); then scaling, graph + diagnostics, harmonic solution, CMN,
+- Notebook 04 (`04_drybean_1.ipynb`): label-free EDA next (summary table,
+  histograms raw vs log, correlation heatmap in log, PCA on standardized log
+  features); then scaling, graph + diagnostics, harmonic solution, CMN,
   1-NN baseline.
 - Move the Dry Bean download/loading code into `src/labelprop/datasets.py`.
 - Move the harmonic solver and CMN into `src/labelprop/propagation.py` and test
