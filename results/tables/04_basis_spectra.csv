@@ -1,0 +1,13 @@
+set,pc,eigenvalue,explained
+primitives,1,4.765539e+00,7.942566e-01
+primitives,2,1.046470e+00,1.744116e-01
+primitives,3,1.812944e-01,3.021573e-02
+primitives,4,6.620338e-03,1.103390e-03
+primitives,5,5.343820e-05,8.906367e-06
+primitives,6,2.268904e-05,3.781507e-06
+candidate R2,1,3.067337e+00,5.112228e-01
+candidate R2,2,1.071850e+00,1.786417e-01
+candidate R2,3,8.622561e-01,1.437093e-01
+candidate R2,4,5.075170e-01,8.458617e-02
+candidate R2,5,4.157302e-01,6.928837e-02
+candidate R2,6,7.530949e-02,1.255158e-02

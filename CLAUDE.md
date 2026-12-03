@@ -79,6 +79,14 @@ adding files there.
   (Solidity, SF4); size features are multimodal (small separate mode of very
   large grains). In log the 16 features have **rank exactly 7** (15 monomials
   span 6 dims + non-linear Eccentricity); 10 pairs with |r| > 0.99.
+- Representation (notebook 04 steps 8–13): log A, P, L, l, C, Extent are a
+  minimal basis (rank 6; every other log feature has R² = 1 on them, except
+  Eccentricity 0.86) but nearly collinear (VIF up to 3e4). Proposed main
+  representation **R2** = z-score of log(Area, AspectRation, ShapeFactor4,
+  Solidity, roundness, Extent): same information, VIF ≤ 5.7, size + 4
+  scale-invariant shape coordinates. Frozen candidates: R1 (16 raw features,
+  z-score), R2, R2-noExtent (+ optional regularized whitening). Steps 10 and
+  12 use the labels (development diagnostics, marked as such).
 - Traps: features on very different scales (Area ~1e4–1e5, ShapeFactor1–2
   ~1e-3), so Euclidean distances need a scaling decision; many features are
   deterministic functions of each other (Area, ConvexArea, EquivDiameter,
@@ -114,6 +122,11 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-03 — `04_drybean_1` steps 8–13 (emallbert): R² / VIF redundancy,
+  minimal basis, variance per direction, η² of small directions (labels),
+  PCA 2D density and by-class panels, representation proposal R2 (step 13,
+  awaiting team confirmation). Outputs `results/*/04_*`.
+
 - 2026-12-02 — `04_drybean_1` steps 5–7 (label-free): summary table and
   histograms raw vs log, log correlation heatmap, PCA of standardized log
   features (5/6/7 PCs: 98.64% / 99.59% / 100%). Outputs `results/*/04_*`.
@@ -140,9 +153,13 @@ adding files there.
 
 - Dry Bean: decide the **test split** (next discussion), then how to pick
   fitting and validation labels, and the feature scaling.
-- Notebook 04: decide the representation (log? which features / PCs, given
-  rank 7) and add the interpretation markdown of steps 5–7; then graph +
-  diagnostics, harmonic solution, CMN, 1-NN baseline.
+- Notebook 04: team to confirm the representation proposal (step 13); add the
+  interpretation markdown of steps 5–7. Then graph + diagnostics (in R2, 83
+  grains have |z| > 5, mostly via Solidity/SF4: check isolated nodes; in R1
+  BOMBAY is a separate cluster: check components), harmonic solution, CMN,
+  1-NN baseline.
+- Labelled-set sampling with imbalanced classes: proposal A (resample until
+  every class is present, as in the paper) + B (balanced) as comparison.
 - Move the Dry Bean download/loading code into `src/labelprop/datasets.py`.
 - Move the harmonic solver and CMN into `src/labelprop/propagation.py` and test
   it against `reference/zhu_matlab/harmonic_function.m`.

@@ -1,0 +1,19 @@
+table,name,std_log_or_explained,eta2,F,eta2_given_size
+R2 coordinate,Area,0.411577,0.898558,19983.4,nan
+R2 coordinate,AspectRation,0.152351,0.81467,9916.9,0.796577
+R2 coordinate,ShapeFactor4,0.00439497,0.356513,1249.9,0.216207
+R2 coordinate,Solidity,0.00473935,0.217523,627.151,0.146099
+R2 coordinate,roundness,0.0699893,0.710971,5549.45,0.620045
+R2 coordinate,Extent,0.06763,0.172012,468.678,0.172073
+PC of primitives,PC1,0.794257,0.90012,20331,nan
+PC of primitives,PC2,0.174412,0.235091,693.372,nan
+PC of primitives,PC3,0.0302157,0.593913,3299.47,nan
+PC of primitives,PC4,0.00110339,0.412255,1582.4,nan
+PC of primitives,PC5,8.90637e-06,0.0698258,169.352,nan
+PC of primitives,PC6,3.78151e-06,0.0872402,215.625,nan
+PC of candidate R2,PC1,0.511223,0.702507,5327.36,nan
+PC of candidate R2,PC2,0.178642,0.362337,1281.92,nan
+PC of candidate R2,PC3,0.143709,0.27396,851.266,nan
+PC of candidate R2,PC4,0.0845862,0.37268,1340.25,nan
+PC of candidate R2,PC5,0.0692884,0.462612,1942.09,nan
+PC of candidate R2,PC6,0.0125516,0.124349,320.37,nan

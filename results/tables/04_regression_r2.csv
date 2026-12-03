@@ -1,0 +1,61 @@
+analysis,set,feature,r2
+redundancy,all 16,Area,1.000000000000000
+redundancy,all 16,Perimeter,1.000000000000000
+redundancy,all 16,MajorAxisLength,1.000000000000000
+redundancy,all 16,MinorAxisLength,1.000000000000000
+redundancy,all 16,ConvexArea,1.000000000000000
+redundancy,all 16,EquivDiameter,1.000000000000000
+redundancy,all 16,ShapeFactor1,1.000000000000000
+redundancy,all 16,ShapeFactor2,1.000000000000000
+redundancy,all 16,AspectRation,1.000000000000000
+redundancy,all 16,Eccentricity,0.863058393841058
+redundancy,all 16,Compactness,1.000000000000000
+redundancy,all 16,ShapeFactor3,1.000000000000000
+redundancy,all 16,Solidity,1.000000000000000
+redundancy,all 16,roundness,1.000000000000000
+redundancy,all 16,ShapeFactor4,1.000000000000000
+redundancy,all 16,Extent,0.197849123505119
+redundancy,primitives,Area,0.999927586486244
+redundancy,primitives,Perimeter,0.995756855544723
+redundancy,primitives,MajorAxisLength,0.999900221566299
+redundancy,primitives,MinorAxisLength,0.999848187986654
+redundancy,primitives,ConvexArea,0.999969029976146
+redundancy,primitives,Extent,0.191185860635334
+redundancy,candidate R2,Area,0.400721695292097
+redundancy,candidate R2,AspectRation,0.742081837185949
+redundancy,candidate R2,ShapeFactor4,0.699697154296128
+redundancy,candidate R2,Solidity,0.765034724700424
+redundancy,candidate R2,roundness,0.824711543452089
+redundancy,candidate R2,Extent,0.191185860635334
+completeness,primitives,Area,1.000000000000000
+completeness,candidate R2,Area,1.000000000000000
+completeness,primitives,Perimeter,1.000000000000000
+completeness,candidate R2,Perimeter,1.000000000000000
+completeness,primitives,MajorAxisLength,1.000000000000000
+completeness,candidate R2,MajorAxisLength,1.000000000000000
+completeness,primitives,MinorAxisLength,1.000000000000000
+completeness,candidate R2,MinorAxisLength,1.000000000000000
+completeness,primitives,ConvexArea,1.000000000000000
+completeness,candidate R2,ConvexArea,1.000000000000000
+completeness,primitives,EquivDiameter,1.000000000000000
+completeness,candidate R2,EquivDiameter,1.000000000000000
+completeness,primitives,ShapeFactor1,1.000000000000000
+completeness,candidate R2,ShapeFactor1,1.000000000000000
+completeness,primitives,ShapeFactor2,1.000000000000000
+completeness,candidate R2,ShapeFactor2,1.000000000000000
+completeness,primitives,AspectRation,1.000000000000000
+completeness,candidate R2,AspectRation,1.000000000000000
+completeness,primitives,Eccentricity,0.863058393841058
+completeness,candidate R2,Eccentricity,0.863058393841058
+completeness,primitives,Compactness,1.000000000000000
+completeness,candidate R2,Compactness,1.000000000000000
+completeness,primitives,ShapeFactor3,1.000000000000000
+completeness,candidate R2,ShapeFactor3,1.000000000000000
+completeness,primitives,Solidity,1.000000000000000
+completeness,candidate R2,Solidity,1.000000000000000
+completeness,primitives,roundness,1.000000000000000
+completeness,candidate R2,roundness,1.000000000000000
+completeness,primitives,ShapeFactor4,1.000000000000000
+completeness,candidate R2,ShapeFactor4,1.000000000000000
+completeness,primitives,Extent,1.000000000000000
+completeness,candidate R2,Extent,1.000000000000000
