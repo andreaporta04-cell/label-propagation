@@ -203,3 +203,81 @@ def extend_harmonic(Z_graph, F_graph, Z_new, k=10, sigma=None, kernel="gaussian"
         w = 1.0 / (1.0 + (dist / sigma) ** 2)
 
     return np.einsum("mk,mkc->mc", w, F_graph[ind]) / w.sum(axis=1, keepdims=True)
+
+
+def zhu_class_prior(y_labeled, n_classes=None):
+    """Class proportions q for CMN, computed exactly as in Zhu's code.
+
+    ``reference/zhu_matlab/harmonic_function.m``: ``q = sum(fl) + 1``, i.e.
+    the number of labelled nodes of each class plus 1 (Laplace smoothing). It
+    is not normalized: CMN only uses ratios between classes, so a common
+    factor does not change the predicted class.
+
+    Parameters
+    ----------
+    y_labeled : array of int (l,)
+        Classes of the labelled nodes, in 0, ..., C - 1.
+    n_classes : int, optional
+        C; default ``max(y_labeled) + 1``.
+
+    Returns
+    -------
+    q : ndarray (C,), float
+    """
+    y_labeled = np.asarray(y_labeled, dtype=int)
+    C = int(y_labeled.max()) + 1 if n_classes is None else int(n_classes)
+    if y_labeled.min() < 0 or y_labeled.max() >= C:
+        raise ValueError(f"labels must be in 0, ..., {C - 1}")
+    return np.bincount(y_labeled, minlength=C).astype(float) + 1.0
+
+
+def class_mass_normalization(F_U, q):
+    """Class mass normalization (CMN), eq. (9) of Zhu, Ghahramani & Lafferty (2003).
+
+    The mass of class k is the column sum m_k = sum_i F_ik over the
+    unlabelled nodes. CMN rescales each column so that the masses become
+    proportional to the desired class proportions q:
+
+        F_ik  ->  F_ik * q_k / m_k,
+
+    exactly as ``fu_CMN = fu .* repmat(q./sum(fu), n-l, 1)`` in
+    ``reference/zhu_matlab/harmonic_function.m``. The predicted class is then
+    the argmax of each row. Rows of the result no longer sum to 1.
+
+    Rows containing NaN (unlabelled components, see ``harmonic_function``)
+    are ignored in the masses and stay NaN. A class with mass 0 (e.g. no
+    labelled node of that class) keeps a zero column, with factor 0 and a
+    RuntimeWarning, instead of producing NaN.
+
+    Parameters
+    ----------
+    F_U : ndarray (u, C)
+        Harmonic solution on the **unlabelled** nodes only (labelled rows
+        excluded, as in Zhu's code).
+    q : array (C,)
+        Non-negative class proportions, e.g. ``zhu_class_prior(y_labeled, C)``.
+
+    Returns
+    -------
+    F_cmn : ndarray (u, C)
+        Rescaled F_U.
+    factors : ndarray (C,)
+        q_k / m_k (0 for classes with mass 0). The same factors can be applied
+        to new points, e.g. ``extend_harmonic(...) * factors``.
+    """
+    F_U = np.asarray(F_U, dtype=float)
+    q = np.asarray(q, dtype=float)
+    if F_U.ndim != 2 or q.shape != (F_U.shape[1],):
+        raise ValueError(f"q must have one entry per column of F_U ({F_U.shape[1]}), got shape {q.shape}")
+    if np.any(q < 0) or not np.all(np.isfinite(q)):
+        raise ValueError("q must be finite and non-negative")
+
+    finite_rows = np.isfinite(F_U).all(axis=1)
+    mass = F_U[finite_rows].sum(axis=0)
+    zero = mass <= 0
+    factors = np.zeros_like(q)
+    factors[~zero] = q[~zero] / mass[~zero]
+    if zero.any():
+        warnings.warn(f"classes {np.flatnonzero(zero).tolist()} have mass 0 in F_U (no labelled node?): "
+                      "their CMN columns are set to 0", RuntimeWarning, stacklevel=2)
+    return F_U * factors, factors

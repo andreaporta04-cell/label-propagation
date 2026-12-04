@@ -16,7 +16,7 @@ kept, thanks to the placeholder files `.gitkeep`.
 |---|---|---|
 | Two moons, circles, blobs | synthetic | generated in code (`labelprop.datasets`), nothing to download |
 | Handwritten digits | benchmark | *to be decided* (scikit-learn / OpenML loader) |
-| **Dry Bean** (UCI 602) — main dataset | real | run step 1 of `notebooks/04_drybean_1.ipynb` → `raw/DryBeanDataset/` |
+| **Dry Bean** (UCI 602) — main dataset | real | run step 1 of `notebooks/04_drybean_eda.ipynb` → `raw/DryBeanDataset/` |
 | UCI HAR (abandoned) | real | step 1 of `notebooks/03_HAR_1.ipynb` → `raw/UCI HAR Dataset/` (train only) |
 
 When a dataset needs to be downloaded, the code that does it will live in

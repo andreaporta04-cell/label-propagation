@@ -5,7 +5,7 @@ features, 7 varieties. The raw files live in ``data/raw/DryBeanDataset/`` and
 are not tracked by git; :func:`load_drybean` downloads them if needed.
 
 The loading and duplicate removal reproduce steps 1-3 of
-``notebooks/04_drybean_1.ipynb``.
+``notebooks/04_drybean_eda.ipynb``.
 """
 
 from pathlib import Path

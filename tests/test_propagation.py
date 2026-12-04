@@ -5,7 +5,12 @@ import pytest
 from scipy import sparse
 
 from labelprop.graph import knn_graph
-from labelprop.propagation import extend_harmonic, harmonic_function
+from labelprop.propagation import (
+    class_mass_normalization,
+    extend_harmonic,
+    harmonic_function,
+    zhu_class_prior,
+)
 
 # Every test in this module fails if the row-sum warning appears unexpectedly
 # (pytest.warns blocks still capture it where it is expected).
@@ -181,3 +186,67 @@ def test_extension_invalid_arguments(small_extension):
         extend_harmonic(Z_graph, F_graph, Z_new, sigma=1.0, kernel="box")
     with pytest.raises(ValueError):
         extend_harmonic(Z_graph, F_graph, Z_new, k=len(Z_graph) + 1)
+
+
+# --- class mass normalization ------------------------------------------------
+
+def test_cmn_matches_zhu_code(blobs):
+    """q = sum(fl) + 1;  fu_CMN = fu .* repmat(q ./ sum(fu), n - l, 1)  (harmonic_function.m)."""
+    Z, y, lab = blobs
+    lab = np.array([3, 17, 21, 40, 55, 71, 88])               # unequal counts: 3, 2, 2
+    F = harmonic_function(knn_graph(Z, k=6, sigma=1.0), lab, y[lab])
+    unl = np.setdiff1d(np.arange(len(Z)), lab)
+    fu, fl = F[unl], np.eye(3)[y[lab]]
+
+    q_zhu = fl.sum(axis=0) + 1
+    fu_cmn_zhu = fu * np.tile(q_zhu / fu.sum(axis=0), (len(unl), 1))
+
+    q = zhu_class_prior(y[lab], 3)
+    np.testing.assert_array_equal(q, [4, 3, 3])
+    np.testing.assert_array_equal(q, q_zhu)
+    F_cmn, factors = class_mass_normalization(fu, q)
+    np.testing.assert_allclose(F_cmn, fu_cmn_zhu, rtol=1e-12)
+    np.testing.assert_allclose(factors, q_zhu / fu.sum(axis=0), rtol=1e-12)
+    np.testing.assert_allclose(F_cmn.sum(axis=0) / F_cmn.sum(), q / q.sum(), rtol=1e-12)  # masses match q
+
+
+def test_cmn_with_q_proportional_to_masses_keeps_argmax(blobs):
+    Z, y, lab = blobs
+    F = harmonic_function(knn_graph(Z, k=6, sigma=1.0), lab, y[lab])
+    fu = F[np.setdiff1d(np.arange(len(Z)), lab)]
+    F_cmn, factors = class_mass_normalization(fu, 7.3 * fu.sum(axis=0))
+    np.testing.assert_allclose(factors, 7.3, rtol=1e-12)
+    np.testing.assert_array_equal(F_cmn.argmax(axis=1), fu.argmax(axis=1))
+
+
+def test_cmn_class_without_labels(blobs):
+    Z, y, lab = blobs
+    F = harmonic_function(knn_graph(Z, k=6, sigma=1.0), lab, y[lab], n_classes=4)   # class 3 has no label
+    fu = F[np.setdiff1d(np.arange(len(Z)), lab)]
+    q = zhu_class_prior(y[lab], 4)
+    assert q[3] == 1                                             # Laplace smoothing: q > 0 even without labels
+    with pytest.warns(RuntimeWarning, match=r"classes \[3\] have mass 0"):
+        F_cmn, factors = class_mass_normalization(fu, q)
+    assert np.isfinite(F_cmn).all()
+    np.testing.assert_array_equal(F_cmn[:, 3], 0)
+    assert factors[3] == 0
+
+
+def test_cmn_ignores_nan_rows():
+    rng = np.random.default_rng(3)
+    fu = rng.dirichlet(np.ones(3), size=10)
+    fu_nan = np.vstack([fu[:4], np.full((2, 3), np.nan), fu[4:]])
+    q = np.array([2.0, 5.0, 3.0])
+    F_ref, f_ref = class_mass_normalization(fu, q)
+    F_cmn, factors = class_mass_normalization(fu_nan, q)
+    np.testing.assert_allclose(factors, f_ref, rtol=1e-15)
+    assert np.isnan(F_cmn[4:6]).all()
+    np.testing.assert_allclose(np.delete(F_cmn, [4, 5], axis=0), F_ref, rtol=1e-15)
+
+
+def test_cmn_invalid_q():
+    fu = np.full((4, 3), 1 / 3)
+    with pytest.raises(ValueError):
+        class_mass_normalization(fu, [1.0, 2.0])
+    with pytest.raises(ValueError):
+        class_mass_normalization(fu, [1.0, -2.0, 1.0])

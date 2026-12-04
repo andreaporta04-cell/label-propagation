@@ -22,7 +22,7 @@ explored first (notebook 03, archived) and then abandoned.
 |---|---|
 | `docs/` | Study notes, paper summaries, project decisions. Index in `docs/README.md`. Main notes: `docs/notes_label_propagation.md` |
 | `reference/zhu_matlab/` | Zhu's original MATLAB code (unchanged, not ours, not MIT). Ground truth for our implementation |
-| `src/labelprop/` | Our Python package (reusable code): `datasets.py` (`load_drybean`), `representations.py` (R1, R2, R2-noExtent, R2⊥, `outlier_mask`), `graph.py` (`knn_graph`), `propagation.py` (`harmonic_function`, `extend_harmonic`). No other files in `src/` |
+| `src/labelprop/` | Our Python package (reusable code): `datasets.py` (`load_drybean`), `representations.py` (R1, R2, R2-noExtent, R2⊥, `outlier_mask`), `graph.py` (`knn_graph`), `propagation.py` (`harmonic_function`, `extend_harmonic`, `class_mass_normalization`, `zhu_class_prior`). No other files in `src/` |
 | `tests/` | pytest tests of the package (`python -m pytest tests`); real-data tests skip if `data/raw` is empty |
 | `notebooks/` | Experiments, numbered `NN_description.ipynb` |
 | `data/raw/`, `data/processed/` | Datasets. **Contents are not tracked by git** |
@@ -127,6 +127,11 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-04 — Notebook 04 renamed `04_drybean_eda.ipynb`. CMN (eq. 9) as in
+  Zhu's code: q = labelled counts per class + 1 (`zhu_class_prior`), column k
+  of F_U × q_k / Σ_i F_ik (`class_mass_normalization`, returns the factors
+  for `extend_harmonic` too; NaN rows ignored; zero-mass class → column 0 +
+  warning). 50 tests pass.
 - 2026-12-04 — `outlier_mask(Z, z_max=5)` in `representations.py`: on R2
   (= R2-noExtent) gives the 83 outliers (64 via SF4, 57 Solidity, 12
   roundness); the criterion was a CLAUDE.md note, not computed in notebook 04.
@@ -166,7 +171,7 @@ adding files there.
   edge 21.6 m). σ = m: 1 component on w > 0, but nodes 271 and 11839 have
   weighted degree ~1e-103 / 1e-73. σ = 0.1 m: 2,616 weights underflow to 0,
   120 components (101 singletons). Sensitivity grid σ ∈ {0.1, 0.5, 1, 2, 10}·m.
-- 2026-12-04 — `04_drybean_1` step 15 (uses labels, descriptive only):
+- 2026-12-04 — `04_drybean_eda` step 15 (uses labels, descriptive only):
   ellipse with class-mean L, l per variety at the same pixel scale + mean
   Solidity / roundness / SF4 (`results/figures/04_class_mean_ellipses.png`).
 - 2026-12-04 — `src/labelprop/graph.py`: `knn_graph(Z, k=10, sigma=None)`,
@@ -179,18 +184,18 @@ adding files there.
   row_id), `representations.py`, `tests/test_representations.py` (13 pass).
   Notebook 04 step 14: package reproduces steps 1–3 and 13; condition numbers
   R1 2237, R2 6.4, R2-noExtent 6.3, R2⊥ 5.4.
-- 2026-12-03 — `04_drybean_1` steps 8–13 (emallbert): R² / VIF redundancy,
+- 2026-12-03 — `04_drybean_eda` steps 8–13 (emallbert): R² / VIF redundancy,
   minimal basis, variance per direction, η² of small directions (labels),
   PCA 2D density and by-class panels, representation proposal R2 (step 13,
   awaiting team confirmation). Outputs `results/*/04_*`.
 
-- 2026-12-02 — `04_drybean_1` steps 5–7 (label-free): summary table and
+- 2026-12-02 — `04_drybean_eda` steps 5–7 (label-free): summary table and
   histograms raw vs log, log correlation heatmap, PCA of standardized log
   features (5/6/7 PCs: 98.64% / 99.59% / 100%). Outputs `results/*/04_*`.
-- 2026-12-02 — `04_drybean_1` step 4: meaning of the 16 features, grouped as
+- 2026-12-02 — `04_drybean_eda` step 4: meaning of the 16 features, grouped as
   size / elongation / contour regularity; ShapeFactor formulas verified (see
   Dry Bean facts).
-- 2026-12-01 — `04_drybean_1` steps 1–3: download, loading, removal of the 68
+- 2026-12-01 — `04_drybean_eda` steps 1–3: download, loading, removal of the 68
   duplicate rows (all HOROZ). Decided: label-free EDA (feature meaning,
   scales, histograms) before discussing representation and the test split.
 - 2026-12-01 — **Dataset changed from HAR to Dry Bean** (Andrea). HAR was
@@ -217,7 +222,6 @@ adding files there.
   cluster). Then harmonic solution, CMN, 1-NN baseline.
 - Labelled-set sampling with imbalanced classes: proposal A (resample until
   every class is present, as in the paper) + B (balanced) as comparison.
-- Add CMN (eq. 9) to `propagation.py`.
 - Decide how to handle the nearly closed group {5646, 5713, 6077} of the
   Gaussian graph (σ = m), e.g. prefer Laplace/Cauchy (`harmonic_function`
   now warns when row sums of F deviate from 1 by > 1e-8).
