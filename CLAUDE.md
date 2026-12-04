@@ -22,7 +22,8 @@ explored first (notebook 03, archived) and then abandoned.
 |---|---|
 | `docs/` | Study notes, paper summaries, project decisions. Index in `docs/README.md`. Main notes: `docs/notes_label_propagation.md` |
 | `reference/zhu_matlab/` | Zhu's original MATLAB code (unchanged, not ours, not MIT). Ground truth for our implementation |
-| `src/labelprop/` | Our Python package (reusable code). Planned: `graph.py`, `propagation.py`, `datasets.py` |
+| `src/labelprop/` | Our Python package (reusable code): `datasets.py` (`load_drybean`), `representations.py` (R1, R2, R2-noExtent, R2⊥). Planned: `graph.py`, `propagation.py` |
+| `tests/` | pytest tests of the package (`python -m pytest tests`); real-data tests skip if `data/raw` is empty |
 | `notebooks/` | Experiments, numbered `NN_description.ipynb` |
 | `data/raw/`, `data/processed/` | Datasets. **Contents are not tracked by git** |
 | `results/figures/`, `results/tables/` | Outputs, tracked by git, prefixed with the notebook number |
@@ -81,12 +82,16 @@ adding files there.
   span 6 dims + non-linear Eccentricity); 10 pairs with |r| > 0.99.
 - Representation (notebook 04 steps 8–13): log A, P, L, l, C, Extent are a
   minimal basis (rank 6; every other log feature has R² = 1 on them, except
-  Eccentricity 0.86) but nearly collinear (VIF up to 3e4). Proposed main
-  representation **R2** = z-score of log(Area, AspectRation, ShapeFactor4,
-  Solidity, roundness, Extent): same information, VIF ≤ 5.7, size + 4
-  scale-invariant shape coordinates. Frozen candidates: R1 (16 raw features,
-  z-score), R2, R2-noExtent (+ optional regularized whitening). Steps 10 and
-  12 use the labels (development diagnostics, marked as such).
+  Eccentricity 0.86) but nearly collinear (VIF up to 3e4). **Decided
+  (2026-12-03): main representation R2** = z-score of log(Area, AspectRation,
+  ShapeFactor4, Solidity, roundness, Extent): same information, VIF ≤ 5.7,
+  size + scale-invariant shape coordinates. **Frozen candidates** (fixed
+  before any accuracy, all reported): R1 (16 raw features, z-score), R2,
+  R2-noExtent, R2⊥ (`"R2perp"`: each of the 5 shape coordinates replaced by
+  its residual on [1, log Area], then z-score; introduced *after* step 12,
+  which used labels, so not a label-free choice). Code:
+  `labelprop.representations.make_representation(name)`. Steps 10 and 12 use
+  the labels (development diagnostics, marked as such).
 - Traps: features on very different scales (Area ~1e4–1e5, ShapeFactor1–2
   ~1e-3), so Euclidean distances need a scaling decision; many features are
   deterministic functions of each other (Area, ConvexArea, EquivDiameter,
@@ -122,6 +127,11 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-03 — Representation decided (R2 main, 4 frozen candidates, see
+  Dry Bean facts). New `src/labelprop/datasets.py` (`load_drybean()` → X, y,
+  row_id), `representations.py`, `tests/test_representations.py` (13 pass).
+  Notebook 04 step 14: package reproduces steps 1–3 and 13; condition numbers
+  R1 2237, R2 6.4, R2-noExtent 6.3, R2⊥ 5.4.
 - 2026-12-03 — `04_drybean_1` steps 8–13 (emallbert): R² / VIF redundancy,
   minimal basis, variance per direction, η² of small directions (labels),
   PCA 2D density and by-class panels, representation proposal R2 (step 13,
@@ -153,14 +163,12 @@ adding files there.
 
 - Dry Bean: decide the **test split** (next discussion), then how to pick
   fitting and validation labels, and the feature scaling.
-- Notebook 04: team to confirm the representation proposal (step 13); add the
-  interpretation markdown of steps 5–7. Then graph + diagnostics (in R2, 83
+- Notebook 04: add the interpretation markdown of steps 5–7. Then graph + diagnostics (in R2, 83
   grains have |z| > 5, mostly via Solidity/SF4: check isolated nodes; in R1
   BOMBAY is a separate cluster: check components), harmonic solution, CMN,
   1-NN baseline.
 - Labelled-set sampling with imbalanced classes: proposal A (resample until
   every class is present, as in the paper) + B (balanced) as comparison.
-- Move the Dry Bean download/loading code into `src/labelprop/datasets.py`.
 - Move the harmonic solver and CMN into `src/labelprop/propagation.py` and test
   it against `reference/zhu_matlab/harmonic_function.m`.
 - Add `pandas` to `pyproject.toml` when the first notebook needs it.

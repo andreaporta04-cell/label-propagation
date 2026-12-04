@@ -15,13 +15,14 @@ install it (`pip install -e .`, see the main README) before using it. This way
 the notebooks always run against the same code, wherever they are launched
 from, and we catch packaging mistakes early.
 
-## Planned modules
+## Modules (existing and planned)
 
 | Module | Content |
 |---|---|
 | `graph.py` | weight matrices (Gaussian, $k$NN), degree matrix, graph Laplacian |
 | `propagation.py` | harmonic solution (closed form + iterative), class mass normalisation |
-| `datasets.py` | synthetic data (two moons, circles, blobs), benchmark loaders, label masking |
+| `datasets.py` | `load_drybean()` (download, load, remove the 68 duplicates); planned: synthetic data, label masking |
+| `representations.py` | `make_representation(name)`: frozen Dry Bean candidates R1, R2, R2-noExtent, R2⊥ |
 
 ## Conventions
 
