@@ -127,6 +127,9 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-04 — `knn_graph(..., kernel=)`: "gaussian" (default) exp(−(d/σ)²),
+  "laplace" exp(−d/σ), "cauchy" 1/(1+(d/σ)²); sigma=None stays unweighted;
+  unknown kernel → ValueError. 25 tests pass.
 - 2026-12-04 — `05_drybean_graph` step 5 (no labels): effective number of
   neighbours n_eff = (Σw)²/Σw² on a 3,000-grain subsample (seed 412), full
   Gaussian vs 10NN-OR, σ ∈ {0.1…10}·m. Median n_eff full / 10NN: 1/1, 3/3,
