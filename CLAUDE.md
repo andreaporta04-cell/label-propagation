@@ -127,6 +127,11 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-04 — `05_drybean_graph` step 7 (no labels): nearly closed groups
+  (edges with relative weight < 1e-10 removed). Gaussian σ = m: one group of
+  3 outliers {5646, 5713, 6077} (escape prob. 2.3e-12, 5.8 m from the rest:
+  cause of the 4e-6 error) + 3 harmless singletons (271, 3829, 11839).
+  Laplace, Cauchy: 0 groups. Low degree is not the right diagnostic.
 - 2026-12-04 — `src/labelprop/propagation.py`: `harmonic_function(W,
   labeled_idx, y_labeled, n_classes)`, eq. (5) in normalized form
   (I − P_UU) F_U = P_UL Y_L, sparse (spsolve) or dense (solve); NaN + warning
@@ -203,9 +208,8 @@ adding files there.
 - Labelled-set sampling with imbalanced classes: proposal A (resample until
   every class is present, as in the paper) + B (balanced) as comparison.
 - Add CMN (eq. 9) to `propagation.py`.
-- Near-disconnected outlier clusters (Gaussian, σ = m: nodes 5713, 5646,
-  6077, 6095) make I − P_UU ill-conditioned: row sums of F off by 4e-6
-  (1e-14 with Laplace/Cauchy). Decide in step D how to handle/check them.
+- Decide how to handle the nearly closed group {5646, 5713, 6077} of the
+  Gaussian graph (σ = m), e.g. prefer Laplace/Cauchy, or check row sums of F.
 - Add `pandas` to `pyproject.toml` when the first notebook needs it.
 
 ## Keeping this file up to date (mandatory)
