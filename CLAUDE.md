@@ -22,7 +22,7 @@ explored first (notebook 03, archived) and then abandoned.
 |---|---|
 | `docs/` | Study notes, paper summaries, project decisions. Index in `docs/README.md`. Main notes: `docs/notes_label_propagation.md` |
 | `reference/zhu_matlab/` | Zhu's original MATLAB code (unchanged, not ours, not MIT). Ground truth for our implementation |
-| `src/labelprop/` | Our Python package (reusable code): `datasets.py` (`load_drybean`), `representations.py` (R1, R2, R2-noExtent, R2⊥), `graph.py` (`knn_graph`), `propagation.py` (`harmonic_function`). No other files in `src/` |
+| `src/labelprop/` | Our Python package (reusable code): `datasets.py` (`load_drybean`), `representations.py` (R1, R2, R2-noExtent, R2⊥, `outlier_mask`), `graph.py` (`knn_graph`), `propagation.py` (`harmonic_function`, `extend_harmonic`). No other files in `src/` |
 | `tests/` | pytest tests of the package (`python -m pytest tests`); real-data tests skip if `data/raw` is empty |
 | `notebooks/` | Experiments, numbered `NN_description.ipynb` |
 | `data/raw/`, `data/processed/` | Datasets. **Contents are not tracked by git** |
@@ -127,6 +127,12 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-04 — `outlier_mask(Z, z_max=5)` in `representations.py`: on R2
+  (= R2-noExtent) gives the 83 outliers (64 via SF4, 57 Solidity, 12
+  roundness); the criterion was a CLAUDE.md note, not computed in notebook 04.
+  `extend_harmonic(Z_graph, F_graph, Z_new, k, sigma, kernel)` in
+  `propagation.py` (Delalleau et al. 2005), weights relative to the nearest
+  neighbour (no underflow). 45 tests pass.
 - 2026-12-04 — `harmonic_function` warns (RuntimeWarning, F not corrected)
   if max |Σ_k F_ik − 1| > 1e-8: likely nearly closed group. Test with a
   synthetic triangle tied by weights 1e-12; all tests in

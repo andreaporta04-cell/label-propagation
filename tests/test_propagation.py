@@ -5,7 +5,7 @@ import pytest
 from scipy import sparse
 
 from labelprop.graph import knn_graph
-from labelprop.propagation import harmonic_function
+from labelprop.propagation import extend_harmonic, harmonic_function
 
 # Every test in this module fails if the row-sum warning appears unexpectedly
 # (pytest.warns blocks still capture it where it is expected).
@@ -112,3 +112,72 @@ def test_n_classes_adds_empty_columns(blobs):
     F = harmonic_function(W, lab, y[lab], n_classes=5)
     assert F.shape == (len(Z), 5)
     np.testing.assert_array_equal(F[:, 3:], 0)
+
+
+# --- extend_harmonic ---------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def small_extension():
+    """12 graph points in 2D with random probability rows F (C = 3), and 4 new points."""
+    rng = np.random.default_rng(7)
+    Z_graph = rng.normal(size=(12, 2))
+    F_graph = rng.dirichlet(np.ones(3), size=12)            # rows in [0, 1], summing to 1
+    Z_new = rng.normal(size=(4, 2))
+    return Z_graph, F_graph, Z_new
+
+
+HAND_KERNELS = {
+    "gaussian": lambda d, s: np.exp(-(d / s) ** 2),
+    "laplace": lambda d, s: np.exp(-d / s),
+    "cauchy": lambda d, s: 1 / (1 + (d / s) ** 2),
+}
+
+
+@pytest.mark.parametrize("kernel", ["gaussian", "laplace", "cauchy"])
+def test_extension_matches_hand_formula(small_extension, kernel):
+    Z_graph, F_graph, Z_new = small_extension
+    k, sigma = 4, 0.8
+    F_new = extend_harmonic(Z_graph, F_graph, Z_new, k=k, sigma=sigma, kernel=kernel)
+    for x, f in zip(Z_new, F_new):
+        d = np.linalg.norm(Z_graph - x, axis=1)
+        nbrs = np.argsort(d)[:k]
+        w = HAND_KERNELS[kernel](d[nbrs], sigma)            # raw weights, no rescaling
+        np.testing.assert_allclose(f, w @ F_graph[nbrs] / w.sum(), rtol=1e-12)
+
+
+def test_extension_unweighted_is_mean(small_extension):
+    Z_graph, F_graph, Z_new = small_extension
+    F_new = extend_harmonic(Z_graph, F_graph, Z_new, k=5, kernel="laplace")   # sigma=None
+    for x, f in zip(Z_new, F_new):
+        nbrs = np.argsort(np.linalg.norm(Z_graph - x, axis=1))[:5]
+        np.testing.assert_allclose(f, F_graph[nbrs].mean(axis=0), rtol=1e-12)
+
+
+def test_far_point_copies_nearest_neighbour_gaussian(small_extension):
+    """At distance ~1e3 the raw Gaussian weights all underflow to 0; relative weights do not."""
+    Z_graph, F_graph, _ = small_extension
+    x = np.array([[1e3, 0.0]])
+    nearest = np.argmin(np.linalg.norm(Z_graph - x, axis=1))
+    F_new = extend_harmonic(Z_graph, F_graph, x, k=5, sigma=1.0)
+    assert np.isfinite(F_new).all()
+    np.testing.assert_allclose(F_new[0], F_graph[nearest], rtol=1e-12)
+    # Raw weights would give 0/0
+    d = np.sort(np.linalg.norm(Z_graph - x, axis=1))[:5]
+    assert np.all(np.exp(-d**2) == 0)
+
+
+@pytest.mark.parametrize("kernel", ["gaussian", "laplace", "cauchy"])
+def test_extension_rows_sum_to_one(small_extension, kernel):
+    Z_graph, F_graph, Z_new = small_extension
+    F_new = extend_harmonic(Z_graph, F_graph, Z_new, k=6, sigma=1.0, kernel=kernel)
+    assert F_new.shape == (len(Z_new), F_graph.shape[1])
+    np.testing.assert_allclose(F_new.sum(axis=1), 1, rtol=1e-12)
+    assert np.all(F_new >= 0) and np.all(F_new <= 1)
+
+
+def test_extension_invalid_arguments(small_extension):
+    Z_graph, F_graph, Z_new = small_extension
+    with pytest.raises(ValueError, match="unknown kernel"):
+        extend_harmonic(Z_graph, F_graph, Z_new, sigma=1.0, kernel="box")
+    with pytest.raises(ValueError):
+        extend_harmonic(Z_graph, F_graph, Z_new, k=len(Z_graph) + 1)

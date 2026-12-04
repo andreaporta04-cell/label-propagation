@@ -12,6 +12,7 @@ from labelprop.datasets import DRYBEAN_FEATURES, load_drybean
 from labelprop.representations import (
     REPRESENTATIONS,
     make_representation,
+    outlier_mask,
     representation_columns,
 )
 
@@ -99,3 +100,22 @@ def test_alias_and_unknown_name(synthetic_X):
 def test_noextent_is_r2_without_last_column(synthetic_X):
     np.testing.assert_allclose(make_representation("R2-noExtent", synthetic_X),
                                make_representation("R2", synthetic_X)[:, :5])
+
+
+# --- outlier_mask -----------------------------------------------------------
+
+def test_outlier_mask_synthetic():
+    rng = np.random.default_rng(1)
+    Z = rng.uniform(-2, 2, size=(50, 3))
+    Z[7, 1] = 5.5                                        # beyond the threshold
+    Z[20, 2] = -5.0                                      # exactly at the threshold: not an outlier
+    Z[33, 0] = -6.0
+    mask = outlier_mask(Z, z_max=5.0)
+    assert mask.dtype == bool and mask.shape == (50,)
+    np.testing.assert_array_equal(np.flatnonzero(mask), [7, 33])
+    np.testing.assert_array_equal(np.flatnonzero(outlier_mask(Z, z_max=5.8)), [33])
+
+
+def test_outlier_mask_r2_gives_83(drybean):
+    mask = outlier_mask(make_representation("R2", drybean[0]))
+    assert mask.sum() == 83

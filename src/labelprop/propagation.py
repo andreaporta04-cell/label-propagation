@@ -11,6 +11,9 @@ import numpy as np
 from scipy import sparse
 from scipy.sparse.csgraph import connected_components
 from scipy.sparse.linalg import spsolve
+from sklearn.neighbors import NearestNeighbors
+
+from labelprop.graph import KERNELS
 
 ROW_SUM_TOL = 1e-8          # warn if some row of F_U deviates more than this from summing to 1
 
@@ -124,3 +127,79 @@ def harmonic_function(W, labeled_idx, y_labeled, n_classes=None):
                       "probably ill-conditioned because of a nearly closed group of unlabelled nodes",
                       RuntimeWarning, stacklevel=2)
     return F
+
+
+def extend_harmonic(Z_graph, F_graph, Z_new, k=10, sigma=None, kernel="gaussian"):
+    """Inductive extension of the harmonic solution to new points.
+
+    For a new point x with k nearest neighbours x_j among the graph points,
+
+        f(x) = sum_j w(x, x_j) F_j / sum_j w(x, x_j),
+
+    i.e. the harmonic equation written at x with x's weights to the graph
+    (Delalleau, Bengio & Le Roux, "Efficient non-parametric function
+    induction in semi-supervised learning", AISTATS 2005). The weights are
+    those of ``labelprop.graph.knn_graph`` with the same ``sigma`` and
+    ``kernel``; with ``sigma=None`` f(x) is the plain mean of the k
+    neighbours.
+
+    The ratio does not change if all weights of x are multiplied by the same
+    constant, so they are computed **relative to the nearest neighbour**
+    (distance d_min): exp(-(d^2 - d_min^2)/sigma^2) for the Gaussian kernel,
+    exp(-(d - d_min)/sigma) for Laplace (Cauchy weights do not underflow and
+    are used as they are). The nearest neighbour then has weight 1, so
+    nothing underflows even for points very far from the graph (e.g. 15 m):
+    such a point with the Gaussian kernel copies its nearest neighbour.
+
+    Parameters
+    ----------
+    Z_graph : ndarray (n, p)
+        Points of the graph (same representation as Z_new).
+    F_graph : ndarray (n, C)
+        Values on the graph points, e.g. the output of ``harmonic_function``.
+        NaN rows propagate to the new points that use them.
+    Z_new : ndarray (m, p)
+        New points.
+    k : int
+        Number of graph neighbours of each new point, 1 <= k <= n.
+    sigma : float or None
+        Length scale; None for equal weights.
+    kernel : {"gaussian", "laplace", "cauchy"}
+
+    Returns
+    -------
+    F_new : ndarray (m, C)
+        Each row is a convex combination of rows of F_graph, so it sums to 1
+        when they do.
+    """
+    Z_graph = np.asarray(Z_graph, dtype=float)
+    Z_new = np.asarray(Z_new, dtype=float)
+    F_graph = np.asarray(F_graph, dtype=float)
+    if F_graph.ndim == 1:
+        F_graph = F_graph[:, None]
+    n = Z_graph.shape[0]
+    if F_graph.shape[0] != n:
+        raise ValueError("F_graph must have one row per graph point")
+    if Z_new.ndim != 2 or Z_new.shape[1] != Z_graph.shape[1]:
+        raise ValueError("Z_new must have the same number of columns as Z_graph")
+    if not 1 <= k <= n:
+        raise ValueError(f"k must satisfy 1 <= k <= n = {n}, got {k}")
+    if sigma is not None and not sigma > 0:
+        raise ValueError(f"sigma must be positive or None, got {sigma}")
+    if kernel not in KERNELS:
+        raise ValueError(f"unknown kernel {kernel!r}; choose one of {KERNELS}")
+
+    nn = NearestNeighbors(n_neighbors=k, algorithm="kd_tree").fit(Z_graph)
+    dist, ind = nn.kneighbors(Z_new)                       # (m, k), sorted: dist[:, 0] = d_min
+    d_min = dist[:, :1]
+
+    if sigma is None:
+        w = np.ones_like(dist)
+    elif kernel == "gaussian":
+        w = np.exp(-(dist**2 - d_min**2) / sigma**2)
+    elif kernel == "laplace":
+        w = np.exp(-(dist - d_min) / sigma)
+    else:                                                  # cauchy
+        w = 1.0 / (1.0 + (dist / sigma) ** 2)
+
+    return np.einsum("mk,mkc->mc", w, F_graph[ind]) / w.sum(axis=1, keepdims=True)

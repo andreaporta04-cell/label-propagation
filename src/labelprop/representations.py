@@ -45,6 +45,34 @@ def zscore(M):
     return (M - M.mean(axis=0)) / M.std(axis=0)
 
 
+def outlier_mask(Z, z_max=5.0):
+    """Grains with at least one coordinate beyond ``z_max`` standard deviations.
+
+    Parameters
+    ----------
+    Z : ndarray (n, p)
+        A standardized representation (columns with mean 0 and std 1), e.g.
+        ``make_representation("R2")``.
+    z_max : float
+        Threshold on |z|.
+
+    Returns
+    -------
+    mask : ndarray (n,), bool
+        True where max_k |Z_ik| > z_max. No labels are used.
+
+    Notes
+    -----
+    On R2 (and on R2-noExtent) with z_max = 5 this gives the 83 outlying
+    grains used in notebook 05 (64 via ShapeFactor4, 57 via Solidity, 12 via
+    roundness; a grain can exceed in several coordinates).
+    """
+    Z = np.asarray(Z, dtype=float)
+    if Z.ndim != 2:
+        raise ValueError(f"Z must be 2-D, got shape {Z.shape}")
+    return np.abs(Z).max(axis=1) > z_max
+
+
 def representation_columns(name):
     """Names of the columns of ``make_representation(name)``, in order."""
     name = _ALIASES.get(name, name)
