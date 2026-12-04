@@ -127,6 +127,11 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-04 — `05_drybean_graph` steps 2–4 (no labels): **σ = m = median
+  edge length** of the kNN graph (R2: m = 0.422, mean/median 1.16, longest
+  edge 21.6 m). σ = m: 1 component on w > 0, but nodes 271 and 11839 have
+  weighted degree ~1e-103 / 1e-73. σ = 0.1 m: 2,616 weights underflow to 0,
+  120 components (101 singletons). Sensitivity grid σ ∈ {0.1, 0.5, 1, 2, 10}·m.
 - 2026-12-04 — `04_drybean_1` step 15 (uses labels, descriptive only):
   ellipse with class-mean L, l per variety at the same pixel scale + mean
   Solidity / roundness / SF4 (`results/figures/04_class_mean_ellipses.png`).
@@ -172,9 +177,10 @@ adding files there.
 - Dry Bean: decide the **test split** (next discussion), then how to pick
   fitting and validation labels, and the feature scaling.
 - Notebook 04: add the interpretation markdown of steps 5–7.
-- Notebook 05: graph diagnostics (connected components; in R2, 83 grains have
-  |z| > 5, mostly via Solidity/SF4; in R1 BOMBAY is a separate cluster), choice
-  of σ, then harmonic solution, CMN, 1-NN baseline.
+- Notebook 05 step D: the isolated grains (in R2, 83 grains have |z| > 5,
+  mostly via Solidity/SF4; near-zero weighted degree at σ = m; singletons at
+  σ = 0.1 m) and how to handle them; check components in R1 (BOMBAY separate
+  cluster). Then harmonic solution, CMN, 1-NN baseline.
 - Labelled-set sampling with imbalanced classes: proposal A (resample until
   every class is present, as in the paper) + B (balanced) as comparison.
 - Move the harmonic solver and CMN into `src/labelprop/propagation.py` and test
