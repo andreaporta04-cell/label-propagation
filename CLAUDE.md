@@ -22,7 +22,7 @@ explored first (notebook 03, archived) and then abandoned.
 |---|---|
 | `docs/` | Study notes, paper summaries, project decisions. Index in `docs/README.md`. Main notes: `docs/notes_label_propagation.md` |
 | `reference/zhu_matlab/` | Zhu's original MATLAB code (unchanged, not ours, not MIT). Ground truth for our implementation |
-| `src/labelprop/` | Our Python package (reusable code): `datasets.py` (`load_drybean`), `representations.py` (R1, R2, R2-noExtent, R2⊥), `graph.py` (`knn_graph`). Planned: `propagation.py`. No other files in `src/` |
+| `src/labelprop/` | Our Python package (reusable code): `datasets.py` (`load_drybean`), `representations.py` (R1, R2, R2-noExtent, R2⊥), `graph.py` (`knn_graph`), `propagation.py` (`harmonic_function`). No other files in `src/` |
 | `tests/` | pytest tests of the package (`python -m pytest tests`); real-data tests skip if `data/raw` is empty |
 | `notebooks/` | Experiments, numbered `NN_description.ipynb` |
 | `data/raw/`, `data/processed/` | Datasets. **Contents are not tracked by git** |
@@ -127,6 +127,11 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-04 — `src/labelprop/propagation.py`: `harmonic_function(W,
+  labeled_idx, y_labeled, n_classes)`, eq. (5) in normalized form
+  (I − P_UU) F_U = P_UL Y_L, sparse (spsolve) or dense (solve); NaN + warning
+  for components without labels. `tests/test_propagation.py` (matches Zhu's
+  formula, sparse = dense, rows sum to 1, scale invariance); 33 tests pass.
 - 2026-12-04 — `05_drybean_graph` step 6 (no labels; step 5 also got a
   descriptive class table of the subsample): kernels on R2, 10NN-OR, σ = m.
   Median n_eff Gaussian 11 / Laplace 12.4 / Cauchy 12.5 / unweighted 13;
@@ -197,8 +202,10 @@ adding files there.
   cluster). Then harmonic solution, CMN, 1-NN baseline.
 - Labelled-set sampling with imbalanced classes: proposal A (resample until
   every class is present, as in the paper) + B (balanced) as comparison.
-- Move the harmonic solver and CMN into `src/labelprop/propagation.py` and test
-  it against `reference/zhu_matlab/harmonic_function.m`.
+- Add CMN (eq. 9) to `propagation.py`.
+- Near-disconnected outlier clusters (Gaussian, σ = m: nodes 5713, 5646,
+  6077, 6095) make I − P_UU ill-conditioned: row sums of F off by 4e-6
+  (1e-14 with Laplace/Cauchy). Decide in step D how to handle/check them.
 - Add `pandas` to `pyproject.toml` when the first notebook needs it.
 
 ## Keeping this file up to date (mandatory)
