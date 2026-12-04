@@ -22,7 +22,7 @@ explored first (notebook 03, archived) and then abandoned.
 |---|---|
 | `docs/` | Study notes, paper summaries, project decisions. Index in `docs/README.md`. Main notes: `docs/notes_label_propagation.md` |
 | `reference/zhu_matlab/` | Zhu's original MATLAB code (unchanged, not ours, not MIT). Ground truth for our implementation |
-| `src/labelprop/` | Our Python package (reusable code): `datasets.py` (`load_drybean`), `representations.py` (R1, R2, R2-noExtent, R2⊥). Planned: `graph.py`, `propagation.py` |
+| `src/labelprop/` | Our Python package (reusable code): `datasets.py` (`load_drybean`), `representations.py` (R1, R2, R2-noExtent, R2⊥), `graph.py` (`knn_graph`). Planned: `propagation.py`. No other files in `src/` |
 | `tests/` | pytest tests of the package (`python -m pytest tests`); real-data tests skip if `data/raw` is empty |
 | `notebooks/` | Experiments, numbered `NN_description.ipynb` |
 | `data/raw/`, `data/processed/` | Datasets. **Contents are not tracked by git** |
@@ -127,6 +127,11 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-04 — `src/labelprop/graph.py`: `knn_graph(Z, k=10, sigma=None)`,
+  symmetric kNN with OR rule, unit or Gaussian weights, sparse CSR
+  (`tests/test_graph.py`, 19 tests pass in total). New notebook
+  `05_drybean_graph` (04 stays the EDA) step 1: R2, k=10, unweighted: 90,955
+  edges, 2.2 MB, degree min 10 / median 13 / max 26.
 - 2026-12-03 — Representation decided (R2 main, 4 frozen candidates, see
   Dry Bean facts). New `src/labelprop/datasets.py` (`load_drybean()` → X, y,
   row_id), `representations.py`, `tests/test_representations.py` (13 pass).
@@ -163,10 +168,10 @@ adding files there.
 
 - Dry Bean: decide the **test split** (next discussion), then how to pick
   fitting and validation labels, and the feature scaling.
-- Notebook 04: add the interpretation markdown of steps 5–7. Then graph + diagnostics (in R2, 83
-  grains have |z| > 5, mostly via Solidity/SF4: check isolated nodes; in R1
-  BOMBAY is a separate cluster: check components), harmonic solution, CMN,
-  1-NN baseline.
+- Notebook 04: add the interpretation markdown of steps 5–7.
+- Notebook 05: graph diagnostics (connected components; in R2, 83 grains have
+  |z| > 5, mostly via Solidity/SF4; in R1 BOMBAY is a separate cluster), choice
+  of σ, then harmonic solution, CMN, 1-NN baseline.
 - Labelled-set sampling with imbalanced classes: proposal A (resample until
   every class is present, as in the paper) + B (balanced) as comparison.
 - Move the harmonic solver and CMN into `src/labelprop/propagation.py` and test
