@@ -127,6 +127,11 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-04 — `04_drybean_eda` step 16 (no labels): the 83 R2 outliers
+  form one connected, sparse group (71% of their 10-NN are outliers; 10NN-OR
+  restricted: components 82 + 1; edges median 4.5 m), all on the low side of
+  SF4 / Solidity / roundness; somewhat larger than typical (median Area
+  percentile 69%) but not the largest. Figures `04_outliers_*`.
 - 2026-12-04 — Notebook 04 renamed `04_drybean_eda.ipynb`. CMN (eq. 9) as in
   Zhu's code: q = labelled counts per class + 1 (`zhu_class_prior`), column k
   of F_U × q_k / Σ_i F_ik (`class_mass_normalization`, returns the factors
