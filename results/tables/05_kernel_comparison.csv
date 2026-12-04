@@ -1,0 +1,7 @@
+metric,gaussian,laplace,cauchy,unweighted
+min weighted degree,8.25964e-103,3.63346e-07,0.0284169,10
+median weighted degree,4.68486,4.77108,6.48031,13
+nodes with d_i < 1e-10 x median,9,0,0,0
+median n_eff,10.9569,12.3821,12.5205,13
+n_eff of the 10 nodes: median,1.0467,6.35906,9.73573,10
+n_eff of the 10 nodes: min,1,2.30975,9.19109,10

@@ -127,6 +127,12 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-04 — `05_drybean_graph` step 6 (no labels; step 5 also got a
+  descriptive class table of the subsample): kernels on R2, 10NN-OR, σ = m.
+  Median n_eff Gaussian 11 / Laplace 12.4 / Cauchy 12.5 / unweighted 13;
+  kernels differ mainly on the tails: 9 nodes numerically disconnected
+  (d_i < 1e-10·median) with the Gaussian, 0 with the others
+  (`results/tables/05_kernel_comparison.csv`).
 - 2026-12-04 — `knn_graph(..., kernel=)`: "gaussian" (default) exp(−(d/σ)²),
   "laplace" exp(−d/σ), "cauchy" 1/(1+(d/σ)²); sigma=None stays unweighted;
   unknown kernel → ValueError. 25 tests pass.
