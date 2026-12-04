@@ -127,6 +127,11 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-04 — `05_drybean_graph` step 5 (no labels): effective number of
+  neighbours n_eff = (Σw)²/Σw² on a 3,000-grain subsample (seed 412), full
+  Gaussian vs 10NN-OR, σ ∈ {0.1…10}·m. Median n_eff full / 10NN: 1/1, 3/3,
+  25/9, 303/12, 2680/13 (`results/*/05_neff_vs_sigma.*`). Subsample 10NN
+  edges are 1.32 m long (sparser than the full data).
 - 2026-12-04 — `05_drybean_graph` steps 2–4 (no labels): **σ = m = median
   edge length** of the kNN graph (R2: m = 0.422, mean/median 1.16, longest
   edge 21.6 m). σ = m: 1 component on w > 0, but nodes 271 and 11839 have
