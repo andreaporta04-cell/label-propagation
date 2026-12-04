@@ -127,6 +127,10 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-04 — `harmonic_function` warns (RuntimeWarning, F not corrected)
+  if max |Σ_k F_ik − 1| > 1e-8: likely nearly closed group. Test with a
+  synthetic triangle tied by weights 1e-12; all tests in
+  `test_propagation.py` fail on unexpected warning. 34 tests pass.
 - 2026-12-04 — `05_drybean_graph` step 7 (no labels): nearly closed groups
   (edges with relative weight < 1e-10 removed). Gaussian σ = m: one group of
   3 outliers {5646, 5713, 6077} (escape prob. 2.3e-12, 5.8 m from the rest:
@@ -209,7 +213,8 @@ adding files there.
   every class is present, as in the paper) + B (balanced) as comparison.
 - Add CMN (eq. 9) to `propagation.py`.
 - Decide how to handle the nearly closed group {5646, 5713, 6077} of the
-  Gaussian graph (σ = m), e.g. prefer Laplace/Cauchy, or check row sums of F.
+  Gaussian graph (σ = m), e.g. prefer Laplace/Cauchy (`harmonic_function`
+  now warns when row sums of F deviate from 1 by > 1e-8).
 - Add `pandas` to `pyproject.toml` when the first notebook needs it.
 
 ## Keeping this file up to date (mandatory)

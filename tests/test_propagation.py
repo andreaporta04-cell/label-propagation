@@ -7,6 +7,10 @@ from scipy import sparse
 from labelprop.graph import knn_graph
 from labelprop.propagation import harmonic_function
 
+# Every test in this module fails if the row-sum warning appears unexpectedly
+# (pytest.warns blocks still capture it where it is expected).
+pytestmark = pytest.mark.filterwarnings("error:Rows of F do not sum to 1:RuntimeWarning")
+
 
 @pytest.fixture(scope="module")
 def blobs():
@@ -80,6 +84,26 @@ def test_component_without_labels_gives_nan_and_warning():
         assert np.isnan(F[[4, 5]]).all()
         # On a path with unit weights the harmonic function is linear: 2/3, 1/3 for class 0
         np.testing.assert_allclose(F[[1, 2]], [[2 / 3, 1 / 3], [1 / 3, 2 / 3]])
+
+
+def test_nearly_closed_group_warns():
+    """Path 0-1-2-3-4-5 (labels on 0 and 5) and an unlabelled triangle 6-7-8 tied to the path by two
+    edges of weight 1e-12: the walk leaves the triangle with probability ~1e-12 per step, so
+    I - P_UU is ill-conditioned and the rows of the triangle do not sum to 1 within 1e-8.
+    (Over 400 random variants of the weights the smallest deviation was 1.7e-7.)"""
+    W = np.zeros((9, 9))
+    edges = [(0, 1, 1.0), (1, 2, 0.8), (2, 3, 1.2), (3, 4, 0.9), (4, 5, 1.1),
+             (6, 7, 1.0), (7, 8, 0.7), (6, 8, 1.3),
+             (2, 6, 1e-12), (3, 8, 2e-12)]
+    for i, j, w in edges:
+        W[i, j] = W[j, i] = w
+    for Wx in (W, sparse.csr_matrix(W)):
+        with pytest.warns(RuntimeWarning, match="nearly closed group") as rec:
+            F = harmonic_function(Wx, [0, 5], [0, 1])
+        msg = str(rec[0].message)
+        assert "Rows of F do not sum to 1" in msg and "max deviation" in msg
+        assert np.isfinite(F).all()                           # reported, not corrected
+        assert np.abs(F[[6, 7, 8]].sum(axis=1) - 1).max() > 1e-8
 
 
 def test_n_classes_adds_empty_columns(blobs):

@@ -12,6 +12,8 @@ from scipy import sparse
 from scipy.sparse.csgraph import connected_components
 from scipy.sparse.linalg import spsolve
 
+ROW_SUM_TOL = 1e-8          # warn if some row of F_U deviates more than this from summing to 1
+
 
 def harmonic_function(W, labeled_idx, y_labeled, n_classes=None):
     """Multiclass harmonic solution, eq. (5) of the paper.
@@ -32,6 +34,12 @@ def harmonic_function(W, labeled_idx, y_labeled, n_classes=None):
     Nodes in a connected component without labelled nodes have no harmonic
     solution (L_UU is singular there): their rows are NaN and a warning
     gives their number. Components are computed on the edges with w > 0.
+
+    Check: exact harmonic rows sum to 1. If some non-NaN row deviates by more
+    than ``ROW_SUM_TOL`` = 1e-8, a RuntimeWarning reports how many rows and
+    the largest deviation (F is not corrected). The usual cause is a nearly
+    closed group of unlabelled nodes: a random walk leaves it with probability
+    eps per step, so the condition number of I - P_UU is about 1/eps.
 
     Parameters
     ----------
@@ -105,4 +113,14 @@ def harmonic_function(W, labeled_idx, y_labeled, n_classes=None):
         B = P_U[:, labeled_idx] @ Y_L
         F_U = np.linalg.solve(A, B)
     F[U] = np.asarray(F_U).reshape(len(U), C)
+
+    # Numerical check: exact harmonic rows sum to 1. A larger deviation means an ill-conditioned
+    # system, typically a nearly closed group of unlabelled nodes. F is reported, not corrected.
+    dev = np.abs(F[U].sum(axis=1) - 1.0)
+    bad_rows = dev > ROW_SUM_TOL
+    if bad_rows.any():
+        warnings.warn(f"Rows of F do not sum to 1 ({int(bad_rows.sum())} rows with deviation > "
+                      f"{ROW_SUM_TOL:g}, max deviation {dev.max():.2e}); the system (I - P_UU) is "
+                      "probably ill-conditioned because of a nearly closed group of unlabelled nodes",
+                      RuntimeWarning, stacklevel=2)
     return F
