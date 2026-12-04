@@ -22,7 +22,7 @@ explored first (notebook 03, archived) and then abandoned.
 |---|---|
 | `docs/` | Study notes, paper summaries, project decisions. Index in `docs/README.md`. Main notes: `docs/notes_label_propagation.md` |
 | `reference/zhu_matlab/` | Zhu's original MATLAB code (unchanged, not ours, not MIT). Ground truth for our implementation |
-| `src/labelprop/` | Our Python package (reusable code): `datasets.py` (`load_drybean`), `representations.py` (R1, R2, R2-noExtent, R2⊥, `outlier_mask`), `graph.py` (`knn_graph`), `propagation.py` (`harmonic_function`, `extend_harmonic`, `class_mass_normalization`, `zhu_class_prior`). No other files in `src/` |
+| `src/labelprop/` | Our Python package (reusable code): `datasets.py` (`load_drybean`), `representations.py` (R1, R2, R2-noExtent, R2⊥, `outlier_mask`), `graph.py` (`knn_graph`), `propagation.py` (`harmonic_function`, `extend_harmonic`, `class_mass_normalization`, `zhu_class_prior`, `label_entropy_and_grad`, `learn_sigmas`). No other files in `src/` |
 | `tests/` | pytest tests of the package (`python -m pytest tests`); real-data tests skip if `data/raw` is empty |
 | `notebooks/` | Experiments, numbered `NN_description.ipynb` |
 | `data/raw/`, `data/processed/` | Datasets. **Contents are not tracked by git** |
@@ -127,6 +127,12 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-04 — Entropy minimization of σ_d (paper §6), dense:
+  `label_entropy_and_grad` (smoothed P~ = ε/n·11ᵀ + (1−ε)P, exact gradient
+  in log σ, one LU) and `learn_sigmas` (L-BFGS-B, paper uses gradient
+  descent). Gradient = finite differences; ε = 0 matches harmonic_function;
+  ε > 0 cures ill-conditioning at small σ. ~3.5 s per evaluation at
+  n = 3000, D = 6. 60 tests pass.
 - 2026-12-04 — `04_drybean_eda` step 16 (no labels): the 83 R2 outliers
   form one connected, sparse group (71% of their 10-NN are outliers; 10NN-OR
   restricted: components 82 + 1; edges median 4.5 m), all on the low side of

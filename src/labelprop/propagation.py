@@ -9,6 +9,8 @@ import warnings
 
 import numpy as np
 from scipy import sparse
+from scipy.linalg import lu_factor, lu_solve
+from scipy.optimize import minimize
 from scipy.sparse.csgraph import connected_components
 from scipy.sparse.linalg import spsolve
 from sklearn.neighbors import NearestNeighbors
@@ -281,3 +283,152 @@ def class_mass_normalization(F_U, q):
         warnings.warn(f"classes {np.flatnonzero(zero).tolist()} have mass 0 in F_U (no labelled node?): "
                       "their CMN columns are set to 0", RuntimeWarning, stacklevel=2)
     return F_U * factors, factors
+
+
+# --- learning the length scales sigma_d by entropy minimization (dense) ------
+
+def _gaussian_weights_dense(Z, A, sigma):
+    """W_ij = A_ij exp(-sum_d (z_id - z_jd)^2 / sigma_d^2), built one dimension at a time."""
+    n, D = Z.shape
+    S = np.zeros((n, n))
+    for d in range(D):
+        S += (Z[:, d, None] - Z[None, :, d]) ** 2 / sigma[d] ** 2
+    return np.where(A, np.exp(-S), 0.0)
+
+
+def label_entropy_and_grad(Z, A, labeled_idx, y_labeled, log_sigma, eps, n_classes=None):
+    """Mean label entropy of the smoothed harmonic solution and its gradient in log sigma.
+
+    Section 6 of Zhu, Ghahramani & Lafferty (ICML 2003). With one length scale
+    per dimension, w_ij = A_ij exp(-sum_d (z_id - z_jd)^2 / sigma_d^2),
+    P = D^{-1} W and the smoothed transition matrix
+
+        P~ = eps (1/n) 1 1^T + (1 - eps) P,
+
+    F_U solves (I - P~_UU) F_U = P~_UL Y_L and
+
+        H = -(1/u) sum_{i in U} sum_k F_ik log F_ik     (0 log 0 = 0).
+
+    The smoothing (eps > 0) is the paper's remedy for the degenerate minimum
+    H -> 0 as sigma -> 0, where every unlabelled point copies its nearest
+    labelled neighbour. Gradient, with theta_d = log sigma_d and
+    Delta_d^2 = (z_id - z_jd)^2:
+
+        dW/dtheta_d  = 2 W o Delta_d^2 / sigma_d^2
+        dP/dtheta_d  = D^{-1} (dW - diag(dW 1) P),     dP~ = (1 - eps) dP
+        dF_U         = (I - P~_UU)^{-1} (dP~_UU F_U + dP~_UL Y_L)
+        dH           = -(1/u) sum_{i,k} log F_ik dF_ik
+
+    (the "+1" of d(F log F) drops out because the rows of dF_U sum to 0).
+    One LU factorization of I - P~_UU serves the solve and all D derivatives;
+    Delta_d^2 is computed one dimension at a time (memory O(n^2), not n^2 D).
+
+    Parameters
+    ----------
+    Z : ndarray (n, D)
+    A : ndarray (n, n), bool
+        Graph structure: True off the diagonal for the full graph, or e.g.
+        ``knn_graph(Z, k).toarray() > 0``. The diagonal is ignored.
+    labeled_idx, y_labeled : arrays of int (l,)
+        Labelled nodes and their classes in 0, ..., C - 1.
+    log_sigma : float or array (D,)
+        log sigma_d.
+    eps : float in [0, 1)
+        Smoothing weight of the uniform matrix.
+    n_classes : int, optional
+        C; default ``max(y_labeled) + 1``.
+
+    Returns
+    -------
+    H : float
+    grad : ndarray (D,)
+        dH / d log sigma_d.
+    F_U : ndarray (u, C)
+        Rows for the unlabelled nodes in increasing index order
+        (``np.setdiff1d(np.arange(n), labeled_idx)``).
+    """
+    Z = np.asarray(Z, dtype=float)
+    n, D = Z.shape
+    A = np.asarray(A, dtype=bool)
+    if A.shape != (n, n):
+        raise ValueError(f"A must have shape {(n, n)}, got {A.shape}")
+    A = A & ~np.eye(n, dtype=bool)
+    if not 0 <= eps < 1:
+        raise ValueError(f"eps must be in [0, 1), got {eps}")
+    sigma = np.broadcast_to(np.exp(np.asarray(log_sigma, dtype=float)), (D,)).copy()
+    labeled_idx = np.asarray(labeled_idx, dtype=int)
+    y_labeled = np.asarray(y_labeled, dtype=int)
+    C = int(y_labeled.max()) + 1 if n_classes is None else int(n_classes)
+    U = np.setdiff1d(np.arange(n), labeled_idx)
+    u = len(U)
+    Y_L = np.zeros((len(labeled_idx), C))
+    Y_L[np.arange(len(labeled_idx)), y_labeled] = 1.0
+
+    W = _gaussian_weights_dense(Z, A, sigma)
+    deg = W.sum(axis=1)
+    if np.any(deg[U] <= 0):
+        raise ValueError("some unlabelled node has weighted degree 0 (all its weights underflow)")
+    P_U = W[U] / deg[U, None]                              # rows of P for the nodes of U
+    Pt_U = eps / n + (1 - eps) * P_U                       # rows of P~
+    lu = lu_factor(np.eye(u) - Pt_U[:, U])
+    F_U = lu_solve(lu, Pt_U[:, labeled_idx] @ Y_L)
+
+    logF = np.log(np.where(F_U > 0, F_U, 1.0))             # 0 log 0 = 0
+    H = -np.sum(F_U * logF) / u
+
+    grad = np.zeros(D)
+    for d in range(D):
+        delta2_U = (Z[U, d, None] - Z[None, :, d]) ** 2    # (u, n), one dimension at a time
+        dW_U = 2 * W[U] * delta2_U / sigma[d] ** 2
+        dP_U = (dW_U - dW_U.sum(axis=1, keepdims=True) * P_U) / deg[U, None]
+        dPt_U = (1 - eps) * dP_U
+        dF_U = lu_solve(lu, dPt_U[:, U] @ F_U + dPt_U[:, labeled_idx] @ Y_L)
+        grad[d] = -np.sum(logF * dF_U) / u
+    return H, grad, F_U
+
+
+def learn_sigmas(Z, A, labeled_idx, y_labeled, sigma0, eps, n_classes=None, maxiter=50):
+    """Learn one length scale sigma_d per dimension by minimizing the label entropy H.
+
+    Section 6 of Zhu, Ghahramani & Lafferty (ICML 2003): minimize the mean
+    entropy of the (smoothed) harmonic solution on the unlabelled nodes over
+    log sigma_d. The paper uses gradient descent; here we use L-BFGS-B
+    (``scipy.optimize.minimize(method="L-BFGS-B", jac=True)``) with the exact
+    gradient of :func:`label_entropy_and_grad`. Dense: memory O(n^2).
+
+    Parameters
+    ----------
+    Z, A, labeled_idx, y_labeled, eps, n_classes
+        As in :func:`label_entropy_and_grad`.
+    sigma0 : float or array (D,)
+        Starting length scale(s).
+    maxiter : int
+        Maximum number of L-BFGS-B iterations.
+
+    Returns
+    -------
+    sigma : ndarray (D,)
+        Learned sigma_d.
+    history : ndarray
+        H at the starting point and after each iteration.
+    """
+    Z = np.asarray(Z, dtype=float)
+    D = Z.shape[1]
+    x0 = np.log(np.broadcast_to(np.asarray(sigma0, dtype=float), (D,)).copy())
+    if not np.all(np.isfinite(x0)):
+        raise ValueError("sigma0 must be positive")
+    cache = {}
+
+    def fun(x):
+        H, g, _ = label_entropy_and_grad(Z, A, labeled_idx, y_labeled, x, eps, n_classes)
+        cache[x.tobytes()] = H
+        return H, g
+
+    def H_at(x):
+        x = np.asarray(x, dtype=float)
+        return cache[x.tobytes()] if x.tobytes() in cache else fun(x)[0]
+
+    history = [fun(x0)[0]]
+    res = minimize(fun, x0, jac=True, method="L-BFGS-B", options={"maxiter": maxiter},
+                   callback=lambda xk: history.append(H_at(xk)))
+    return np.exp(res.x), np.array(history)

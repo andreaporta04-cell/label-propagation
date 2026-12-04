@@ -9,6 +9,8 @@ from labelprop.propagation import (
     class_mass_normalization,
     extend_harmonic,
     harmonic_function,
+    label_entropy_and_grad,
+    learn_sigmas,
     zhu_class_prior,
 )
 
@@ -250,3 +252,87 @@ def test_cmn_invalid_q():
         class_mass_normalization(fu, [1.0, 2.0])
     with pytest.raises(ValueError):
         class_mass_normalization(fu, [1.0, -2.0, 1.0])
+
+
+# --- entropy minimization of sigma_d (section 6 of the paper) -----------------
+
+@pytest.fixture(scope="module")
+def entropy_problem():
+    """n = 30 points in D = 3 with different scales per dimension, 3 classes, 6 labels."""
+    rng = np.random.default_rng(412)
+    centres = np.array([[0, 0, 0], [2, 0, 0], [0, 2, 0]])
+    Z = np.vstack([c + rng.normal(scale=[0.7, 0.7, 2.0], size=(10, 3)) for c in centres])
+    y = np.repeat([0, 1, 2], 10)
+    lab = np.array([0, 4, 12, 15, 21, 27])
+    A_full = ~np.eye(len(Z), dtype=bool)
+    A_knn = knn_graph(Z, k=5).toarray() > 0
+    return Z, y, lab, A_full, A_knn
+
+
+def _finite_diff_grad(Z, A, lab, yl, x, eps, h=1e-6):
+    g = np.zeros_like(x)
+    for d in range(len(x)):
+        e = np.zeros_like(x)
+        e[d] = h
+        Hp = label_entropy_and_grad(Z, A, lab, yl, x + e, eps, 3)[0]
+        Hm = label_entropy_and_grad(Z, A, lab, yl, x - e, eps, 3)[0]
+        g[d] = (Hp - Hm) / (2 * h)
+    return g
+
+
+@pytest.mark.parametrize("eps", [0.0, 0.1])
+@pytest.mark.parametrize("graph", ["full", "knn"])
+def test_entropy_gradient_matches_finite_differences(entropy_problem, eps, graph):
+    Z, y, lab, A_full, A_knn = entropy_problem
+    A = A_full if graph == "full" else A_knn
+    x = np.log([0.8, 1.2, 1.5])
+    H, grad, F_U = label_entropy_and_grad(Z, A, lab, y[lab], x, eps, 3)
+    fd = _finite_diff_grad(Z, A, lab, y[lab], x, eps)
+    assert np.abs(grad).max() > 1e-4                          # the test is not trivial
+    np.testing.assert_allclose(grad, fd, rtol=1e-5, atol=1e-9)
+
+
+@pytest.mark.parametrize("graph", ["full", "knn"])
+def test_entropy_eps0_matches_harmonic_function(entropy_problem, graph):
+    Z, y, lab, A_full, A_knn = entropy_problem
+    A = A_full if graph == "full" else A_knn
+    sigma = np.array([0.8, 1.2, 1.5])
+    _, _, F_U = label_entropy_and_grad(Z, A, lab, y[lab], np.log(sigma), 0.0, 3)
+    S = sum((Z[:, d, None] - Z[None, :, d]) ** 2 / sigma[d] ** 2 for d in range(3))
+    W = np.where(A, np.exp(-S), 0.0)
+    F = harmonic_function(W, lab, y[lab], 3)
+    unl = np.setdiff1d(np.arange(len(Z)), lab)
+    np.testing.assert_allclose(F_U, F[unl], rtol=1e-10, atol=1e-12)
+
+
+@pytest.mark.parametrize("eps", [0.0, 0.1])
+def test_entropy_is_between_0_and_log_C(entropy_problem, eps):
+    Z, y, lab, A_full, _ = entropy_problem
+    for x in (np.log([0.6, 0.6, 0.6]), np.log([1.0, 1.0, 1.0]), np.log([5.0, 5.0, 5.0])):
+        H, _, F_U = label_entropy_and_grad(Z, A_full, lab, y[lab], x, eps, 3)
+        assert 0 <= H <= np.log(3) + 1e-12
+        np.testing.assert_allclose(F_U.sum(axis=1), 1, rtol=1e-10)
+
+
+def test_learn_sigmas_does_not_increase_entropy(entropy_problem):
+    Z, y, lab, _, A_knn = entropy_problem
+    sigma0, eps = 1.0, 0.05
+    sigma, history = learn_sigmas(Z, A_knn, lab, y[lab], sigma0, eps, 3, maxiter=20)
+    H0 = label_entropy_and_grad(Z, A_knn, lab, y[lab], np.log([sigma0] * 3), eps, 3)[0]
+    H1 = label_entropy_and_grad(Z, A_knn, lab, y[lab], np.log(sigma), eps, 3)[0]
+    assert sigma.shape == (3,) and np.all(sigma > 0)
+    np.testing.assert_allclose(history[0], H0)
+    assert H1 <= H0 + 1e-12
+    assert history[-1] <= history[0] + 1e-12
+
+
+def test_smoothing_cures_ill_conditioning(entropy_problem):
+    """At sigma = 0.3 (eps = 0) I - P_UU has condition number ~1e14 and the rows of F_U do not
+    sum to 1 (harmonic_function warns as well); with eps = 0.01 the system is well conditioned."""
+    Z, y, lab, A_full, _ = entropy_problem
+    x = np.log([0.3, 0.3, 0.3])
+    _, _, F_U0 = label_entropy_and_grad(Z, A_full, lab, y[lab], x, 0.0, 3)
+    H, _, F_U = label_entropy_and_grad(Z, A_full, lab, y[lab], x, 0.01, 3)
+    assert np.abs(F_U0.sum(axis=1) - 1).max() > 1e-8
+    np.testing.assert_allclose(F_U.sum(axis=1), 1, rtol=1e-12)
+    assert 0 <= H <= np.log(3)
