@@ -127,6 +127,9 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-04 — `04_drybean_1` step 15 (uses labels, descriptive only):
+  ellipse with class-mean L, l per variety at the same pixel scale + mean
+  Solidity / roundness / SF4 (`results/figures/04_class_mean_ellipses.png`).
 - 2026-12-04 — `src/labelprop/graph.py`: `knn_graph(Z, k=10, sigma=None)`,
   symmetric kNN with OR rule, unit or Gaussian weights, sparse CSR
   (`tests/test_graph.py`, 19 tests pass in total). New notebook
