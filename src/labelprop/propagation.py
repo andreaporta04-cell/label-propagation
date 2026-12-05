@@ -492,7 +492,7 @@ def learn_sigmas(Z, A, labeled_idx, y_labeled, sigma0, eps, n_classes=None, maxi
 
 # --- leave-one-out on the labelled nodes ------------------------------------------
 
-def loo_harmonic(W, labeled_idx, y_labeled, n_classes=None):
+def loo_harmonic(W, labeled_idx, y_labeled, n_classes=None, components=None):
     """Leave-one-out harmonic predictions on the labelled nodes, without one solve per node.
 
     For each labelled node j, f_j^(-j) is the harmonic value at j when its own
@@ -523,6 +523,10 @@ def loo_harmonic(W, labeled_idx, y_labeled, n_classes=None):
         Symmetric non-negative weights, zero diagonal.
     labeled_idx, y_labeled : arrays of int (l,)
     n_classes : int, optional
+    components : array of int (n,), optional
+        Connected-component label of every node on the edges with w > 0, as
+        in ``harmonic_function``; pass it to avoid recomputing the components
+        when the same W is used for several labelled sets.
 
     Returns
     -------
@@ -553,9 +557,14 @@ def loo_harmonic(W, labeled_idx, y_labeled, n_classes=None):
     F_loo = np.full((l, C), np.nan)
 
     # Unlabelled nodes in components that contain a labelled node (edges with w > 0)
-    W_pos = W.copy() if is_sparse else sparse.csr_matrix(W)
-    W_pos.eliminate_zeros()
-    _, comp = connected_components(W_pos, directed=False)
+    if components is None:
+        W_pos = W.copy() if is_sparse else sparse.csr_matrix(W)
+        W_pos.eliminate_zeros()
+        _, comp = connected_components(W_pos, directed=False)
+    else:
+        comp = np.asarray(components, dtype=int)
+        if comp.shape != (n,):
+            raise ValueError(f"components must have shape ({n},), got {comp.shape}")
     solvable = np.isin(comp[unl], comp[labeled_idx])
     U = unl[solvable]
     if (~solvable).any():

@@ -491,3 +491,13 @@ def test_precomputed_components(loo_problem):
                                   harmonic_function(W, lab, y[lab], 3))
     with pytest.raises(ValueError):
         harmonic_function(W, lab, y[lab], 3, components=comp[:-1])
+
+
+def test_loo_precomputed_components(loo_problem):
+    from scipy.sparse.csgraph import connected_components
+    W, y, lab = loo_problem
+    comp = connected_components(W, directed=False)[1]
+    for u, v in zip(loo_harmonic(W, lab, y[lab], 3, components=comp), loo_harmonic(W, lab, y[lab], 3)):
+        np.testing.assert_array_equal(u, v)
+    with pytest.raises(ValueError):
+        loo_harmonic(W, lab, y[lab], 3, components=comp[:-1])

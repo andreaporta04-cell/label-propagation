@@ -127,6 +127,11 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-06 — Notebook 06 step CV2 (`06_loo.npz`, sparse LOO on 13,460, 10
+  draws, l ∈ {35, 140, 700}, 13 σ): σ ≤ 0.32 m not computable, 0.46 m valid in
+  4–5/10 draws (X2 at 0.5 m valid, row dev ≤ 8e-4). l = 35: σ_LOO median 0.68 m,
+  0.664 vs 0.641 at m; l = 140 ≈ best; l = 700 picks large σ (0.900).
+  `loo_harmonic(..., components=)` (79 tests).
 - 2026-12-05 — Notebook 07 step T (`07_theory_checks.npz`): LOO criteria
   e_LOO, s_β (β = 1, 4, 16), LOO log-loss, ρ̄, confidence. Lemma 2 and Thm 1
   never violated (360 valid evals) but Thm 1 bound rarely < 1 (ρ̄ ≈ 0.96–1:
