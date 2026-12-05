@@ -127,6 +127,13 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-05 — Notebook 06: wording fixed (no test split / development
+  results), variety names printed as str. Step X2 sensitivity on 13,460
+  grains (`06_sensitivity.npz`, figures `06_sensitivity_sigma_*.png`): 10NN
+  flat from 0.5 m for l ≥ 140; l = 35 peak at 0.5 m; l = 7 argmax grows with
+  σ. Kernels differ ≤ 0.02 for l ≥ 35. σ = 0.1 m: 100% NaN rows (75
+  components, singular). `harmonic_function(..., components=)` to reuse
+  precomputed components (78 tests).
 - 2026-12-05 — `loo_harmonic` (leave-one-out on the labelled nodes via Schur
   complement, one factorization; tested against direct recomputation; 77
   tests). Notebook 07 step CV (10 draws, l ∈ {7, 35, 150}, `07_loo.npz`,

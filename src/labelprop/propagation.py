@@ -22,7 +22,7 @@ ROW_SUM_TOL = 1e-8          # warn if some row of F_U deviates more than this fr
 ENTROPY_VALID_TOL = 1e-3    # label_entropy_and_grad: F_U invalid (all NaN) beyond this row-sum deviation
 
 
-def harmonic_function(W, labeled_idx, y_labeled, n_classes=None):
+def harmonic_function(W, labeled_idx, y_labeled, n_classes=None, components=None):
     """Multiclass harmonic solution, eq. (5) of the paper.
 
     The harmonic function f is fixed on the labelled nodes and satisfies
@@ -65,6 +65,11 @@ def harmonic_function(W, labeled_idx, y_labeled, n_classes=None):
         Classes of the labelled nodes, in 0, ..., C - 1.
     n_classes : int, optional
         Number of classes C; default ``max(y_labeled) + 1``.
+    components : array of int (n,), optional
+        Connected-component label of every node, computed on the edges with
+        w > 0 (e.g. ``connected_components(W_pos, directed=False)[1]``). Pass
+        it to avoid recomputing the components when the same W is solved for
+        many labelled sets; default: computed here.
 
     Returns
     -------
@@ -95,9 +100,14 @@ def harmonic_function(W, labeled_idx, y_labeled, n_classes=None):
     Y_L[np.arange(len(labeled_idx)), y_labeled] = 1.0
 
     # Connected components on the edges with w > 0; nodes in components without labels
-    W_pos = W.copy() if is_sparse else sparse.csr_matrix(W)
-    W_pos.eliminate_zeros()
-    _, comp = connected_components(W_pos, directed=False)
+    if components is None:
+        W_pos = W.copy() if is_sparse else sparse.csr_matrix(W)
+        W_pos.eliminate_zeros()
+        _, comp = connected_components(W_pos, directed=False)
+    else:
+        comp = np.asarray(components, dtype=int)
+        if comp.shape != (n,):
+            raise ValueError(f"components must have shape ({n},), got {comp.shape}")
     labelled_comp = np.zeros(comp.max() + 1, dtype=bool)
     labelled_comp[comp[labeled_idx]] = True
     is_labeled = np.zeros(n, dtype=bool)

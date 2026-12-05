@@ -482,3 +482,12 @@ def test_loo_singular_system_gives_nan(as_sparse):
         F_loo, F_U = loo_harmonic(Wx, [0], [0], n_classes=2)
     assert np.isnan(F_loo).all() and np.isnan(F_U).all()
 
+
+def test_precomputed_components(loo_problem):
+    from scipy.sparse.csgraph import connected_components
+    W, y, lab = loo_problem
+    comp = connected_components(W, directed=False)[1]
+    np.testing.assert_array_equal(harmonic_function(W, lab, y[lab], 3, components=comp),
+                                  harmonic_function(W, lab, y[lab], 3))
+    with pytest.raises(ValueError):
+        harmonic_function(W, lab, y[lab], 3, components=comp[:-1])
