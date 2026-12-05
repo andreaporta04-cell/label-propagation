@@ -127,6 +127,11 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-05 — Notebook 07 step T (`07_theory_checks.npz`): LOO criteria
+  e_LOO, s_β (β = 1, 4, 16), LOO log-loss, ρ̄, confidence. Lemma 2 and Thm 1
+  never violated (360 valid evals) but Thm 1 bound rarely < 1 (ρ̄ ≈ 0.96–1:
+  max over j; mean ρ 0.25–0.55 on 10NN). All LOO criteria pick near-best σ
+  (s_4 best on 10NN); σ_H fails at l = 35. LOO predictions under-confident.
 - 2026-12-05 — Notebook 06 step E3 (`06_vary_u.npz`): fixed l, nested
   subsamples 500 ⊂ 1000 ⊂ 3000 ⊂ 13,460 containing L, accuracy on the same
   points (unlabelled of S_500). Argmax falls with n: l = 7 0.54 → 0.25 in every
