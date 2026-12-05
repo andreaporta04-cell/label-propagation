@@ -127,6 +127,14 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-04 — `06_drybean_experiments` (first with labels, **development
+  results**): R2, 83 outliers out of the graph (extend_harmonic), 10NN-OR
+  Gaussian σ = m = 0.420. Shared label draws `results/tables/06_label_draws.npz`
+  (R = 20, seed 412, nested l ∈ {7…700}, first 7 cover all classes). Accuracy
+  on unlabelled graph nodes at l = 7 / 70 / 700: harmonic 0.26 / 0.77 / 0.90,
+  CMN Zhu q 0.71 / 0.78 / 0.90, CMN known proportions (oracle) 0.38 / 0.82 /
+  0.90. Few labels → nearly flat F_U; CMN fixes masses, not predicted shares.
+  Outliers 0.08–0.41. No warnings.
 - 2026-12-04 — Entropy minimization of σ_d (paper §6), dense:
   `label_entropy_and_grad` (smoothed P~ = ε/n·11ᵀ + (1−ε)P, exact gradient
   in log σ, one LU) and `learn_sigmas` (L-BFGS-B, paper uses gradient
@@ -231,8 +239,9 @@ adding files there.
   mostly via Solidity/SF4; near-zero weighted degree at σ = m; singletons at
   σ = 0.1 m) and how to handle them; check components in R1 (BOMBAY separate
   cluster). Then harmonic solution, CMN, 1-NN baseline.
-- Labelled-set sampling with imbalanced classes: proposal A (resample until
-  every class is present, as in the paper) + B (balanced) as comparison.
+- Labelled-set sampling: A (resample until every class is present) is
+  implemented in notebook 06; B (balanced) still open as a comparison.
+- Notebook 06: 1-NN / k-NN baselines on the same draws (missing).
 - Decide how to handle the nearly closed group {5646, 5713, 6077} of the
   Gaussian graph (σ = m), e.g. prefer Laplace/Cauchy (`harmonic_function`
   now warns when row sums of F deviate from 1 by > 1e-8).
