@@ -45,18 +45,19 @@ adding files there.
 
 ## Scientific protocol (do not break these)
 
-- **Transductive setting**: all inputs (labelled and unlabelled) are nodes of
-  the graph; validation and evaluation *hide labels*, they never remove nodes.
-  The graph is rebuilt only when its hyperparameters change.
-- **Three label roles**, kept separate in every experiment:
-  *fitting* labels (clamped in the harmonic solve), *validation* labels (only
-  to choose hyperparameters), *evaluation* labels (only to measure, after all
-  choices are frozen). Validation labels count in the supervision budget.
-- Never choose a hyperparameter by looking at evaluation results. Results
-  obtained on data whose labels were already inspected are *development*
-  results and must be described as such.
-- Always compare against simple baselines (1-NN / k-NN on the same fitting
-  labels) and report CMN separately from the basic threshold/argmax rule.
+- **Transductive setting, no test split** (there is none and there will be
+  none): all grains are nodes of the graph; evaluation *hides labels*, it never
+  removes nodes. The graph is rebuilt only when its hyperparameters change.
+- **Evaluation**: accuracy on the unlabelled nodes, over repeated random label
+  draws, **the same draws for every method** (`results/tables/06_label_draws.npz`).
+- **Which labels may drive choices**: only the labels of the labelled set of
+  each draw (e.g. Zhu's q for CMN, entropy minimization, leave-one-out on the
+  labelled nodes). No hyperparameter is ever chosen with the labels of the
+  evaluated (unlabelled) points. Label use for description only (EDA) is
+  marked as such.
+- Report CMN separately from the basic argmax rule. Supervised baselines
+  (1-NN / k-NN on the same draws) belong to the comparisons (section 7 of the
+  plan).
 - Check numerics separately from accuracy (residual of the linear system,
   scores in [0, 1], every connected component has a labelled node).
 - Use `numpy.linalg.solve` (or sparse solvers), never an explicit inverse.
@@ -65,7 +66,7 @@ adding files there.
 
 - UCI id 602 (Koklu & Ozkan, 2020): 13,611 bean grains, 16 numeric shape
   features (Area and ConvexArea integer pixel counts, the rest real), 7
-  classes. No official train/test split. Read from the ARFF with
+  classes. No official split (none is needed: transductive protocol). Read from the ARFF with
   `scipy.io.arff` (raw files in `data/raw/DryBeanDataset/`, notebook 04).
 - Classes are imbalanced: DERMASON 3,546 … BOMBAY 522 (ratio 6.8).
 - No missing values; **68 exact duplicate rows**, all HOROZ pairs (same
@@ -91,13 +92,12 @@ adding files there.
   its residual on [1, log Area], then z-score; introduced *after* step 12,
   which used labels, so not a label-free choice). Code:
   `labelprop.representations.make_representation(name)`. Steps 10 and 12 use
-  the labels (development diagnostics, marked as such).
+  the labels (descriptive diagnostics, marked as such).
 - Traps: features on very different scales (Area ~1e4–1e5, ShapeFactor1–2
   ~1e-3), so Euclidean distances need a scaling decision; many features are
   deterministic functions of each other (Area, ConvexArea, EquivDiameter,
   Perimeter, axes, ratios), so redundant directions weigh more in distances.
-- **The test split is not decided yet**: discuss it before any modelling, and
-  never look at test results to make choices once it exists.
+- **No test split**: the protocol is transductive (see Scientific protocol).
 
 ## Working style
 
@@ -127,8 +127,12 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
-- 2026-12-04 — `06_drybean_experiments` (first with labels, **development
-  results**): R2, 83 outliers out of the graph (extend_harmonic), 10NN-OR
+- 2026-12-05 — **Protocol clarified** (Andrea): no test split, ever;
+  transductive evaluation on the unlabelled nodes over the shared repeated
+  draws; hyperparameters only from labelled-set labels. "Development results"
+  wording dropped. Supervised baselines → comparisons (another member).
+- 2026-12-04 — `06_drybean_experiments` (first with labels; transductive
+  accuracy on the unlabelled nodes): R2, 83 outliers out of the graph (extend_harmonic), 10NN-OR
   Gaussian σ = m = 0.420. Shared label draws `results/tables/06_label_draws.npz`
   (R = 20, seed 412, nested l ∈ {7…700}, first 7 cover all classes). Accuracy
   on unlabelled graph nodes at l = 7 / 70 / 700: harmonic 0.26 / 0.77 / 0.90,
@@ -216,7 +220,7 @@ adding files there.
   Dry Bean facts).
 - 2026-12-01 — `04_drybean_eda` steps 1–3: download, loading, removal of the 68
   duplicate rows (all HOROZ). Decided: label-free EDA (feature meaning,
-  scales, histograms) before discussing representation and the test split.
+  scales, histograms) before discussing the representation.
 - 2026-12-01 — **Dataset changed from HAR to Dry Bean** (Andrea). HAR was
   explored in `notebooks/03_HAR_1.ipynb` (train partition only, all 21
   subjects; 10-NN table: 92.6% same-activity neighbours, strong same-subject
@@ -232,19 +236,19 @@ adding files there.
 
 ## Open decisions / next steps
 
-- Dry Bean: decide the **test split** (next discussion), then how to pick
-  fitting and validation labels, and the feature scaling.
+- Hyperparameters (k, σ, kernel, representation among the frozen candidates)
+  may be selected only with the labels of the labelled set (e.g. leave-one-out
+  on the labelled nodes, entropy minimization), never with evaluated labels.
 - Notebook 04: add the interpretation markdown of steps 5–7.
-- Notebook 05 step D: the isolated grains (in R2, 83 grains have |z| > 5,
-  mostly via Solidity/SF4; near-zero weighted degree at σ = m; singletons at
-  σ = 0.1 m) and how to handle them; check components in R1 (BOMBAY separate
-  cluster). Then harmonic solution, CMN, 1-NN baseline.
+- Check the connected components of the graph in R1 (BOMBAY separate cluster).
 - Labelled-set sampling: A (resample until every class is present) is
   implemented in notebook 06; B (balanced) still open as a comparison.
-- Notebook 06: 1-NN / k-NN baselines on the same draws (missing).
-- Decide how to handle the nearly closed group {5646, 5713, 6077} of the
-  Gaussian graph (σ = m), e.g. prefer Laplace/Cauchy (`harmonic_function`
-  now warns when row sums of F deviate from 1 by > 1e-8).
+- Supervised 1-NN / k-NN baselines on the same draws
+  (`06_label_draws.npz`): part of the comparisons (section 7 of the plan),
+  done by another team member.
+- The nearly closed group {5646, 5713, 6077} is made of outliers: gone when
+  the 83 outliers are kept out of the graph (notebook 06). If they are kept
+  in, prefer Laplace/Cauchy (`harmonic_function` warns on row sums).
 - Add `pandas` to `pyproject.toml` when the first notebook needs it.
 
 ## Keeping this file up to date (mandatory)
