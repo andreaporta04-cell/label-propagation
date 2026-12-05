@@ -127,6 +127,14 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-05 — `07_drybean_sigma_map`: reference accuracy map over σ (not
+  for choosing σ). 2,978 grains = 3,000 of notebook 05 step 5 (reproduced)
+  minus 22 outliers (`results/tables/07_subsample.npz`); m₃₀₀₀ = 0.555; draws
+  `07_label_draws.npz` (l ∈ {7…150}); map `07_accuracy_map.npz`. Full graph:
+  narrow peak at 0.5 m, collapses for σ ≥ 2 m; 10NN: flat for σ ≥ 0.5 m,
+  = unweighted at 10 m. σ = 0.1 m numerically broken (6–10% solves with
+  I − P_UU exactly singular → counted as errors). κ(L_UU) ~1e9 vs
+  κ(I − P_UU) 2.5e3.
 - 2026-12-05 — **Protocol clarified** (Andrea): no test split, ever;
   transductive evaluation on the unlabelled nodes over the shared repeated
   draws; hyperparameters only from labelled-set labels. "Development results"
