@@ -127,6 +127,13 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-05 — Notebook 07 step G2b: learned σ_d (learn_sigmas, ε = 1e-2,
+  l = 150, 5 draws, start σ_H; `07_learned_sigmas.npz`, figure
+  `07_learned_sigmas.png`). Small σ_d: Area, AspectRation (then roundness);
+  SF4, Solidity, Extent down-weighted (median 1.4–3.4 m, sometimes off);
+  Extent not singled out. 10NN: unsmoothed accuracy 0.875 (σ_H) → 0.896,
+  gain in every draw. Full: unsmoothed solution at learned σ_d invalid in
+  4/5 draws (needs smoothing).
 - 2026-12-05 — `label_entropy_and_grad`: degree-0 node, exactly singular
   system or invalid F_U (row sums off by > 1e-3) → H, grad, F_U NaN +
   warning (no exception). 70 tests pass. Notebook 07 G2a: σ_H from the smoothed
