@@ -127,6 +127,9 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-05 — Notebook 06 X2: σ = 0.1 m (100% NaN rows) shown as "not
+  computable" (left out of the curves, annotated; "n.c." in tables), no
+  recomputation; new per-σ table `06_sensitivity_sigma.csv`.
 - 2026-12-05 — Notebook 06: wording fixed (no test split / development
   results), variety names printed as str. Step X2 sensitivity on 13,460
   grains (`06_sensitivity.npz`, figures `06_sensitivity_sigma_*.png`): 10NN

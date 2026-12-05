@@ -1,0 +1,49 @@
+graph,method,l,computable,mean,sd,nan_row_fraction
+gaussian 0.1m,harmonic (argmax),7,0,,,1
+gaussian 0.1m,harmonic (argmax),35,0,,,1
+gaussian 0.1m,harmonic (argmax),140,0,,,1
+gaussian 0.1m,harmonic (argmax),700,0,,,1
+gaussian 0.5m,harmonic (argmax),7,1,0.259102,0.0673975,0
+gaussian 0.5m,harmonic (argmax),35,1,0.671844,0.103606,0
+gaussian 0.5m,harmonic (argmax),140,1,0.836517,0.0455319,0
+gaussian 0.5m,harmonic (argmax),700,1,0.893162,0.00298054,0
+gaussian 1m,harmonic (argmax),7,1,0.257299,0.059329,0
+gaussian 1m,harmonic (argmax),35,1,0.624678,0.0777182,0
+gaussian 1m,harmonic (argmax),140,1,0.839576,0.0419425,0
+gaussian 1m,harmonic (argmax),700,1,0.898076,0.00298331,0
+gaussian 2m,harmonic (argmax),7,1,0.349881,0.0904844,0
+gaussian 2m,harmonic (argmax),35,1,0.610987,0.0745454,0
+gaussian 2m,harmonic (argmax),140,1,0.835248,0.0410186,0
+gaussian 2m,harmonic (argmax),700,1,0.899604,0.00279374,0
+gaussian 10m,harmonic (argmax),7,1,0.421482,0.0997058,0
+gaussian 10m,harmonic (argmax),35,1,0.61006,0.0746876,0
+gaussian 10m,harmonic (argmax),140,1,0.831029,0.0413794,0
+gaussian 10m,harmonic (argmax),700,1,0.90058,0.00254169,0
+unweighted,harmonic (argmax),7,1,0.42744,0.0986521,0
+unweighted,harmonic (argmax),35,1,0.610346,0.07455,0
+unweighted,harmonic (argmax),140,1,0.830646,0.0413966,0
+unweighted,harmonic (argmax),700,1,0.900611,0.00251615,0
+gaussian 0.1m,CMN (Zhu q),7,0,,,1
+gaussian 0.1m,CMN (Zhu q),35,0,,,1
+gaussian 0.1m,CMN (Zhu q),140,0,,,1
+gaussian 0.1m,CMN (Zhu q),700,0,,,1
+gaussian 0.5m,CMN (Zhu q),7,1,0.674556,0.0757819,0
+gaussian 0.5m,CMN (Zhu q),35,1,0.754827,0.0538097,0
+gaussian 0.5m,CMN (Zhu q),140,1,0.84167,0.0410319,0
+gaussian 0.5m,CMN (Zhu q),700,1,0.892743,0.00369118,0
+gaussian 1m,CMN (Zhu q),7,1,0.705917,0.0616214,0
+gaussian 1m,CMN (Zhu q),35,1,0.712182,0.0715251,0
+gaussian 1m,CMN (Zhu q),140,1,0.835169,0.0438638,0
+gaussian 1m,CMN (Zhu q),700,1,0.897649,0.00369123,0
+gaussian 2m,CMN (Zhu q),7,1,0.693745,0.0587698,0
+gaussian 2m,CMN (Zhu q),35,1,0.670674,0.0727096,0
+gaussian 2m,CMN (Zhu q),140,1,0.829366,0.0439601,0
+gaussian 2m,CMN (Zhu q),700,1,0.898746,0.00358334,0
+gaussian 10m,CMN (Zhu q),7,1,0.674779,0.0577951,0
+gaussian 10m,CMN (Zhu q),35,1,0.641404,0.0717115,0
+gaussian 10m,CMN (Zhu q),140,1,0.824377,0.0436441,0
+gaussian 10m,CMN (Zhu q),700,1,0.899647,0.00311509,0
+unweighted,CMN (Zhu q),7,1,0.673288,0.0578542,0
+unweighted,CMN (Zhu q),35,1,0.639844,0.0713561,0
+unweighted,CMN (Zhu q),140,1,0.823825,0.0434709,0
+unweighted,CMN (Zhu q),700,1,0.899757,0.00315391,0
