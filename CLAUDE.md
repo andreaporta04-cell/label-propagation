@@ -127,7 +127,11 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
-- 2026-12-05 — `07_drybean_sigma_map`: reference accuracy map over σ (not
+- 2026-12-05 — `harmonic_function`: a singular I − P_UU (LinAlgError dense,
+  MatrixRankWarning sparse) no longer raises: unlabelled rows NaN + warning.
+  `label_entropy_and_grad(..., compute_grad=True)`: False → only H, F_U
+  (grad None); singular system (ε = 0) → H = NaN + warning. 65 tests pass.
+- 2026-12-05 — `07_drybean_experiments_3000` (renamed from `07_drybean_sigma_map`): reference accuracy map over σ (not
   for choosing σ). 2,978 grains = 3,000 of notebook 05 step 5 (reproduced)
   minus 22 outliers (`results/tables/07_subsample.npz`); m₃₀₀₀ = 0.555; draws
   `07_label_draws.npz` (l ∈ {7…150}); map `07_accuracy_map.npz`. Full graph:

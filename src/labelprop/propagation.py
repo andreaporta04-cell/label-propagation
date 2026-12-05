@@ -12,7 +12,8 @@ from scipy import sparse
 from scipy.linalg import lu_factor, lu_solve
 from scipy.optimize import minimize
 from scipy.sparse.csgraph import connected_components
-from scipy.sparse.linalg import spsolve
+from scipy.linalg import LinAlgWarning
+from scipy.sparse.linalg import MatrixRankWarning, spsolve
 from sklearn.neighbors import NearestNeighbors
 
 from labelprop.graph import KERNELS
@@ -46,6 +47,12 @@ def harmonic_function(W, labeled_idx, y_labeled, n_classes=None):
     closed group of unlabelled nodes: a random walk leaves it with probability
     eps per step, so the condition number of I - P_UU is about 1/eps.
 
+    If that probability is below machine precision, I - P_UU is *exactly*
+    singular in double precision even though the graph is connected. The
+    solver error (``LinAlgError`` for dense W, ``MatrixRankWarning`` for
+    sparse W) is not propagated: all unlabelled rows are NaN and a
+    RuntimeWarning says so.
+
     Parameters
     ----------
     W : scipy sparse matrix or ndarray (n, n)
@@ -62,7 +69,8 @@ def harmonic_function(W, labeled_idx, y_labeled, n_classes=None):
     -------
     F : ndarray (n, C)
         Labelled rows: one-hot labels. Unlabelled rows: harmonic solution
-        (each row in [0, 1], summing to 1); NaN in unlabelled components.
+        (each row in [0, 1], summing to 1); NaN in unlabelled components,
+        and in every unlabelled row if I - P_UU is singular.
         The predicted class is ``F.argmax(axis=1)``.
     """
     is_sparse = sparse.issparse(W)
@@ -111,12 +119,22 @@ def harmonic_function(W, labeled_idx, y_labeled, n_classes=None):
         P_U = sparse.diags(inv_d_U) @ W[U]                 # rows of P = D^{-1} W for the nodes of U
         A = (sparse.identity(len(U), format="csc") - P_U[:, U]).tocsc()
         B = P_U[:, labeled_idx] @ Y_L
-        F_U = spsolve(A, B)
     else:
         P_U = inv_d_U[:, None] * W[U]
         A = np.eye(len(U)) - P_U[:, U]
         B = P_U[:, labeled_idx] @ Y_L
-        F_U = np.linalg.solve(A, B)
+    try:
+        if is_sparse:
+            with warnings.catch_warnings():
+                warnings.simplefilter("error", MatrixRankWarning)
+                F_U = spsolve(A, B)
+        else:
+            F_U = np.linalg.solve(A, B)
+    except (np.linalg.LinAlgError, MatrixRankWarning):
+        warnings.warn(f"I - P_UU is singular in double precision: all {len(U)} unlabelled rows of F are "
+                      "NaN. Probably a group of unlabelled nodes that the random walk leaves with "
+                      "probability below machine precision", RuntimeWarning, stacklevel=2)
+        return F                                           # F[U] is still NaN
     F[U] = np.asarray(F_U).reshape(len(U), C)
 
     # Numerical check: exact harmonic rows sum to 1. A larger deviation means an ill-conditioned
@@ -296,7 +314,7 @@ def _gaussian_weights_dense(Z, A, sigma):
     return np.where(A, np.exp(-S), 0.0)
 
 
-def label_entropy_and_grad(Z, A, labeled_idx, y_labeled, log_sigma, eps, n_classes=None):
+def label_entropy_and_grad(Z, A, labeled_idx, y_labeled, log_sigma, eps, n_classes=None, compute_grad=True):
     """Mean label entropy of the smoothed harmonic solution and its gradient in log sigma.
 
     Section 6 of Zhu, Ghahramani & Lafferty (ICML 2003). With one length scale
@@ -323,6 +341,10 @@ def label_entropy_and_grad(Z, A, labeled_idx, y_labeled, log_sigma, eps, n_class
     One LU factorization of I - P~_UU serves the solve and all D derivatives;
     Delta_d^2 is computed one dimension at a time (memory O(n^2), not n^2 D).
 
+    If I - P~_UU is singular in double precision (possible with eps = 0), the
+    function warns and returns H = NaN, a NaN gradient and NaN F_U instead of
+    raising.
+
     Parameters
     ----------
     Z : ndarray (n, D)
@@ -337,12 +359,15 @@ def label_entropy_and_grad(Z, A, labeled_idx, y_labeled, log_sigma, eps, n_class
         Smoothing weight of the uniform matrix.
     n_classes : int, optional
         C; default ``max(y_labeled) + 1``.
+    compute_grad : bool
+        If False, only H and F_U are computed (no derivatives) and the
+        gradient is returned as None.
 
     Returns
     -------
     H : float
-    grad : ndarray (D,)
-        dH / d log sigma_d.
+    grad : ndarray (D,) or None
+        dH / d log sigma_d (None if ``compute_grad`` is False).
     F_U : ndarray (u, C)
         Rows for the unlabelled nodes in increasing index order
         (``np.setdiff1d(np.arange(n), labeled_idx)``).
@@ -370,11 +395,20 @@ def label_entropy_and_grad(Z, A, labeled_idx, y_labeled, log_sigma, eps, n_class
         raise ValueError("some unlabelled node has weighted degree 0 (all its weights underflow)")
     P_U = W[U] / deg[U, None]                              # rows of P for the nodes of U
     Pt_U = eps / n + (1 - eps) * P_U                       # rows of P~
-    lu = lu_factor(np.eye(u) - Pt_U[:, U])
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", LinAlgWarning)     # singularity is checked just below
+        lu = lu_factor(np.eye(u) - Pt_U[:, U])
+    if np.any(np.diag(lu[0]) == 0):
+        warnings.warn("I - P~_UU is singular in double precision (eps = 0 and a group of unlabelled "
+                      "nodes that the walk leaves with probability below machine precision?): "
+                      "H, gradient and F_U are NaN", RuntimeWarning, stacklevel=2)
+        return np.nan, (np.full(D, np.nan) if compute_grad else None), np.full((u, C), np.nan)
     F_U = lu_solve(lu, Pt_U[:, labeled_idx] @ Y_L)
 
     logF = np.log(np.where(F_U > 0, F_U, 1.0))             # 0 log 0 = 0
     H = -np.sum(F_U * logF) / u
+    if not compute_grad:
+        return H, None, F_U
 
     grad = np.zeros(D)
     for d in range(D):

@@ -336,3 +336,58 @@ def test_smoothing_cures_ill_conditioning(entropy_problem):
     assert np.abs(F_U0.sum(axis=1) - 1).max() > 1e-8
     np.testing.assert_allclose(F_U.sum(axis=1), 1, rtol=1e-12)
     assert 0 <= H <= np.log(3)
+
+
+# --- singular systems -----------------------------------------------------------
+
+def _singular_W():
+    """Labelled node 0 - node 1 (weight 1); unlabelled pair 2-3 (weight 1) tied to node 1 by 1e-20.
+
+    For node 2, P_23 = 1 / (1 + 1e-20) = 1.0 exactly in double precision, so the escape probability
+    of the pair is lost: I - P_UU (U = {1, 2, 3}) is exactly singular although the graph is connected.
+    """
+    W = np.zeros((4, 4))
+    for i, j, w in [(0, 1, 1.0), (2, 3, 1.0), (1, 2, 1e-20)]:
+        W[i, j] = W[j, i] = w
+    return W
+
+
+@pytest.mark.parametrize("as_sparse", [False, True])
+def test_singular_system_gives_nan_and_warning(as_sparse):
+    W = _singular_W()
+    Wx = sparse.csr_matrix(W) if as_sparse else W
+    with pytest.warns(RuntimeWarning, match="singular in double precision"):
+        F = harmonic_function(Wx, [0], [0], n_classes=2)
+    np.testing.assert_array_equal(F[0], [1, 0])                 # labelled row kept
+    assert np.isnan(F[1:]).all()                                 # every unlabelled row is NaN
+
+
+# --- label_entropy_and_grad: compute_grad and singular case ----------------------
+
+@pytest.mark.parametrize("eps", [0.0, 0.1])
+def test_entropy_without_gradient_is_identical(entropy_problem, eps):
+    Z, y, lab, A_full, A_knn = entropy_problem
+    x = np.log([0.8, 1.2, 1.5])
+    for A in (A_full, A_knn):
+        H1, g1, F1 = label_entropy_and_grad(Z, A, lab, y[lab], x, eps, 3)
+        H2, g2, F2 = label_entropy_and_grad(Z, A, lab, y[lab], x, eps, 3, compute_grad=False)
+        assert g1.shape == (3,) and g2 is None
+        assert H1 == H2
+        np.testing.assert_array_equal(F1, F2)
+
+
+def test_entropy_singular_with_eps0_gives_nan():
+    """Two labelled points near 0 and an unlabelled pair at distance 100: with sigma = 1 the weights
+    to the pair underflow to 0, so with eps = 0 the system is singular; eps > 0 makes it regular."""
+    Z = np.array([[0.0], [0.1], [0.2], [100.0], [100.1]])
+    A = ~np.eye(5, dtype=bool)
+    lab, yl = np.array([0, 1]), np.array([0, 1])
+    with pytest.warns(RuntimeWarning, match="singular in double precision"):
+        H, g, F_U = label_entropy_and_grad(Z, A, lab, yl, 0.0, 0.0, 2)
+    assert np.isnan(H) and np.isnan(g).all() and np.isnan(F_U).all()
+    with pytest.warns(RuntimeWarning, match="singular"):
+        H, g, _ = label_entropy_and_grad(Z, A, lab, yl, 0.0, 0.0, 2, compute_grad=False)
+    assert np.isnan(H) and g is None
+    H, g, F_U = label_entropy_and_grad(Z, A, lab, yl, 0.0, 0.1, 2)
+    assert np.isfinite(H) and np.isfinite(g).all()
+    np.testing.assert_allclose(F_U.sum(axis=1), 1)
