@@ -127,6 +127,11 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-05 — Notebook 06 step E3 (`06_vary_u.npz`): fixed l, nested
+  subsamples 500 ⊂ 1000 ⊂ 3000 ⊂ 13,460 containing L, accuracy on the same
+  points (unlabelled of S_500). Argmax falls with n: l = 7 0.54 → 0.25 in every
+  draw (degenerate regime, also with 10NN k fixed), l = 35 0.74 → 0.62, l = 140
+  −0.02. CMN at l = 7 rises (0.68 → 0.71). σ = m(sub) and σ fixed alike.
 - 2026-12-05 — Notebook 07 step K3 (`07_kernels.npz`, 10 draws, l ∈ {7, 35,
   150}): full graph, kernel decisive via n_eff (Gaussian peak 0.5 m, Laplace
   0.1 m = best full point 0.86 at l = 150, Cauchy never > 0.28: n_eff ≥ 929);
