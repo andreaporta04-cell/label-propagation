@@ -327,13 +327,15 @@ def test_learn_sigmas_does_not_increase_entropy(entropy_problem):
 
 
 def test_smoothing_cures_ill_conditioning(entropy_problem):
-    """At sigma = 0.3 (eps = 0) I - P_UU has condition number ~1e14 and the rows of F_U do not
-    sum to 1 (harmonic_function warns as well); with eps = 0.01 the system is well conditioned."""
+    """At sigma = 0.3 (eps = 0) I - P_UU has condition number ~1e14 and the rows of F_U are off by
+    ~2e-3 (harmonic_function warns as well): beyond 1e-3, so label_entropy_and_grad returns NaN with a
+    warning. With eps = 0.01 the system is well conditioned."""
     Z, y, lab, A_full, _ = entropy_problem
     x = np.log([0.3, 0.3, 0.3])
-    _, _, F_U0 = label_entropy_and_grad(Z, A_full, lab, y[lab], x, 0.0, 3)
+    with pytest.warns(RuntimeWarning, match="numerically invalid"):
+        H0, _, F_U0 = label_entropy_and_grad(Z, A_full, lab, y[lab], x, 0.0, 3)
+    assert np.isnan(H0) and np.isnan(F_U0).all()
     H, _, F_U = label_entropy_and_grad(Z, A_full, lab, y[lab], x, 0.01, 3)
-    assert np.abs(F_U0.sum(axis=1) - 1).max() > 1e-8
     np.testing.assert_allclose(F_U.sum(axis=1), 1, rtol=1e-12)
     assert 0 <= H <= np.log(3)
 
@@ -391,3 +393,29 @@ def test_entropy_singular_with_eps0_gives_nan():
     H, g, F_U = label_entropy_and_grad(Z, A, lab, yl, 0.0, 0.1, 2)
     assert np.isfinite(H) and np.isfinite(g).all()
     np.testing.assert_allclose(F_U.sum(axis=1), 1)
+
+
+@pytest.mark.parametrize("eps", [0.0, 0.1])
+@pytest.mark.parametrize("compute_grad", [True, False])
+def test_entropy_degree_zero_gives_nan(eps, compute_grad):
+    """An unlabelled point at distance 100 with sigma = 1: all its weights underflow to 0."""
+    Z = np.array([[0.0], [0.1], [0.2], [100.0]])
+    A = ~np.eye(4, dtype=bool)
+    with pytest.warns(RuntimeWarning, match="weighted degree 0"):
+        H, g, F_U = label_entropy_and_grad(Z, A, [0, 1], [0, 1], 0.0, eps, 2, compute_grad=compute_grad)
+    assert np.isnan(H) and np.isnan(F_U).all() and F_U.shape == (2, 2)
+    assert g is None if not compute_grad else np.isnan(g).all()
+
+
+def test_entropy_invalid_F_gives_nan():
+    """Unlabelled pair 6.6 away from the labelled points, sigma = 1, eps = 0: links ~1e-18, I - P~_UU
+    is not exactly singular but so ill-conditioned that the rows of F_U are off by ~1 and the raw H
+    is wrong (0.17); the probe over gaps 6.4-7.0 always gave deviations ~1. With eps = 0.01 it is fine."""
+    Z = np.array([[0.0], [0.1], [0.2], [6.6], [6.65], [6.7]])
+    A = ~np.eye(6, dtype=bool)
+    with pytest.warns(RuntimeWarning, match="numerically invalid"):
+        H, g, F_U = label_entropy_and_grad(Z, A, [0, 1], [0, 1], 0.0, 0.0, 2)
+    assert np.isnan(H) and np.isnan(g).all() and np.isnan(F_U).all()
+    H, g, F_U = label_entropy_and_grad(Z, A, [0, 1], [0, 1], 0.0, 0.01, 2)
+    assert np.isfinite(H) and np.isfinite(g).all()
+    np.testing.assert_allclose(F_U.sum(axis=1), 1, atol=1e-10)

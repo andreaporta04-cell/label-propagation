@@ -127,6 +127,12 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-05 — `label_entropy_and_grad`: degree-0 node, exactly singular
+  system or invalid F_U (row sums off by > 1e-3) → H, grad, F_U NaN +
+  warning (no exception). 70 tests pass. Notebook 07 G2a: σ_H from the smoothed
+  H, accuracy of the unsmoothed solution at σ_H (`07_sigma_H_unsmoothed.csv`):
+  ≈ best of grid at l = 150; at l = 35 σ_H is in the invalid region at ε = 0.
+  Hypothesis (2 points only): the minimal ε scales as ε·l/n.
 - 2026-12-05 — `07_drybean_experiments_3000` step G2a: label entropy H(σ) on
   a 13-point grid 0.1–10 m₃₀₀₀, ε ∈ {0, 1e-3, 1e-2, 1e-1}, 5 draws,
   l ∈ {35, 150} (`07_entropy_curves.npz`, `07_sigma_H.csv`, figure
@@ -269,10 +275,6 @@ adding files there.
 - The nearly closed group {5646, 5713, 6077} is made of outliers: gone when
   the 83 outliers are kept out of the graph (notebook 06). If they are kept
   in, prefer Laplace/Cauchy (`harmonic_function` warns on row sums).
-- `label_entropy_and_grad` raises ValueError when an unlabelled node has
-  weighted degree 0 (σ ≤ 0.15 m on the subsample); notebook 07 treats it as
-  missing. Decide whether the package should return NaN instead, and whether
-  it should flag numerically invalid F_U (rows not summing to 1).
 - Add `pandas` to `pyproject.toml` when the first notebook needs it.
 
 ## Keeping this file up to date (mandatory)

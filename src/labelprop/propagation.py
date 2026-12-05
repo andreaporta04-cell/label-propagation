@@ -19,6 +19,7 @@ from sklearn.neighbors import NearestNeighbors
 from labelprop.graph import KERNELS
 
 ROW_SUM_TOL = 1e-8          # warn if some row of F_U deviates more than this from summing to 1
+ENTROPY_VALID_TOL = 1e-3    # label_entropy_and_grad: F_U invalid (all NaN) beyond this row-sum deviation
 
 
 def harmonic_function(W, labeled_idx, y_labeled, n_classes=None):
@@ -341,9 +342,13 @@ def label_entropy_and_grad(Z, A, labeled_idx, y_labeled, log_sigma, eps, n_class
     One LU factorization of I - P~_UU serves the solve and all D derivatives;
     Delta_d^2 is computed one dimension at a time (memory O(n^2), not n^2 D).
 
-    If I - P~_UU is singular in double precision (possible with eps = 0), the
-    function warns and returns H = NaN, a NaN gradient and NaN F_U instead of
-    raising.
+    Numerical failures do not raise: the function warns and returns H = NaN,
+    a NaN gradient (or None) and NaN F_U when (i) an unlabelled node has
+    weighted degree 0 (all its weights underflow, P undefined on its row),
+    (ii) I - P~_UU is exactly singular in double precision (possible with
+    eps = 0), or (iii) F_U is numerically invalid: some row deviates from
+    summing to 1 by more than ``ENTROPY_VALID_TOL`` = 1e-3 (a badly
+    ill-conditioned system, where H can even come out negative).
 
     Parameters
     ----------
@@ -389,21 +394,28 @@ def label_entropy_and_grad(Z, A, labeled_idx, y_labeled, log_sigma, eps, n_class
     Y_L = np.zeros((len(labeled_idx), C))
     Y_L[np.arange(len(labeled_idx)), y_labeled] = 1.0
 
+    def nan_result(reason):
+        warnings.warn(f"{reason}: H, gradient and F_U are NaN", RuntimeWarning, stacklevel=3)
+        return np.nan, (np.full(D, np.nan) if compute_grad else None), np.full((u, C), np.nan)
+
     W = _gaussian_weights_dense(Z, A, sigma)
     deg = W.sum(axis=1)
     if np.any(deg[U] <= 0):
-        raise ValueError("some unlabelled node has weighted degree 0 (all its weights underflow)")
+        return nan_result(f"{int(np.sum(deg[U] <= 0))} unlabelled nodes have weighted degree 0 "
+                          "(all their weights underflow)")
     P_U = W[U] / deg[U, None]                              # rows of P for the nodes of U
     Pt_U = eps / n + (1 - eps) * P_U                       # rows of P~
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", LinAlgWarning)     # singularity is checked just below
         lu = lu_factor(np.eye(u) - Pt_U[:, U])
     if np.any(np.diag(lu[0]) == 0):
-        warnings.warn("I - P~_UU is singular in double precision (eps = 0 and a group of unlabelled "
-                      "nodes that the walk leaves with probability below machine precision?): "
-                      "H, gradient and F_U are NaN", RuntimeWarning, stacklevel=2)
-        return np.nan, (np.full(D, np.nan) if compute_grad else None), np.full((u, C), np.nan)
+        return nan_result("I - P~_UU is singular in double precision (eps = 0 and a group of unlabelled "
+                          "nodes that the walk leaves with probability below machine precision?)")
     F_U = lu_solve(lu, Pt_U[:, labeled_idx] @ Y_L)
+    dev = np.abs(F_U.sum(axis=1) - 1).max()
+    if not dev <= ENTROPY_VALID_TOL:                       # also catches NaN / inf
+        return nan_result(f"F_U is numerically invalid (max row-sum deviation {dev:.1e} > "
+                          f"{ENTROPY_VALID_TOL:g}; badly ill-conditioned I - P~_UU)")
 
     logF = np.log(np.where(F_U > 0, F_U, 1.0))             # 0 log 0 = 0
     H = -np.sum(F_U * logF) / u
