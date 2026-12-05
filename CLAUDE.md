@@ -22,7 +22,7 @@ explored first (notebook 03, archived) and then abandoned.
 |---|---|
 | `docs/` | Study notes, paper summaries, project decisions. Index in `docs/README.md`. Main notes: `docs/notes_label_propagation.md` |
 | `reference/zhu_matlab/` | Zhu's original MATLAB code (unchanged, not ours, not MIT). Ground truth for our implementation |
-| `src/labelprop/` | Our Python package (reusable code): `datasets.py` (`load_drybean`), `representations.py` (R1, R2, R2-noExtent, R2⊥, `outlier_mask`), `graph.py` (`knn_graph`), `propagation.py` (`harmonic_function`, `extend_harmonic`, `class_mass_normalization`, `zhu_class_prior`, `label_entropy_and_grad`, `learn_sigmas`). No other files in `src/` |
+| `src/labelprop/` | Our Python package (reusable code): `datasets.py` (`load_drybean`), `representations.py` (R1, R2, R2-noExtent, R2⊥, `outlier_mask`), `graph.py` (`knn_graph`), `propagation.py` (`harmonic_function`, `extend_harmonic`, `class_mass_normalization`, `zhu_class_prior`, `label_entropy_and_grad`, `learn_sigmas`, `loo_harmonic`). No other files in `src/` |
 | `tests/` | pytest tests of the package (`python -m pytest tests`); real-data tests skip if `data/raw` is empty |
 | `notebooks/` | Experiments, numbered `NN_description.ipynb` |
 | `data/raw/`, `data/processed/` | Datasets. **Contents are not tracked by git** |
@@ -127,6 +127,13 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-05 — `loo_harmonic` (leave-one-out on the labelled nodes via Schur
+  complement, one factorization; tested against direct recomputation; 77
+  tests). Notebook 07 step CV (10 draws, l ∈ {7, 35, 150}, `07_loo.npz`,
+  `07_sigma_loo.csv`, `07_loo_vs_sigma.png`): l = 7 LOO = 0 by construction
+  (one label per class) → σ_LOO undefined; l = 35 and 150 σ_LOO within 0.003
+  of the best of the grid (full l = 35: 0.688 vs 0.473 at m), works where the
+  entropy failed.
 - 2026-12-05 — Notebook 07 step G2b: learned σ_d (learn_sigmas, ε = 1e-2,
   l = 150, 5 draws, start σ_H; `07_learned_sigmas.npz`, figure
   `07_learned_sigmas.png`). Small σ_d: Area, AspectRation (then roundness);

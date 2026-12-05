@@ -11,6 +11,7 @@ from labelprop.propagation import (
     harmonic_function,
     label_entropy_and_grad,
     learn_sigmas,
+    loo_harmonic,
     zhu_class_prior,
 )
 
@@ -419,3 +420,65 @@ def test_entropy_invalid_F_gives_nan():
     H, g, F_U = label_entropy_and_grad(Z, A, [0, 1], [0, 1], 0.0, 0.01, 2)
     assert np.isfinite(H) and np.isfinite(g).all()
     np.testing.assert_allclose(F_U.sum(axis=1), 1, atol=1e-10)
+
+
+# --- leave-one-out on the labelled nodes ---------------------------------------------
+
+@pytest.fixture(scope="module")
+def loo_problem(blobs):
+    Z, y, _ = blobs
+    lab = np.array([3, 8, 17, 25, 33, 40, 55, 62, 71, 80, 88])      # several labels per class
+    return knn_graph(Z, k=6, sigma=1.0), y, lab
+
+
+def _loo_direct(W, y, lab, C=3):
+    """For every labelled j: remove its label and solve the harmonic problem again."""
+    out = np.zeros((len(lab), C))
+    for t, j in enumerate(lab):
+        rest = np.delete(lab, t)
+        out[t] = harmonic_function(W, rest, y[rest], n_classes=C)[j]
+    return out
+
+
+@pytest.mark.parametrize("dense", [False, True])
+def test_loo_matches_direct_computation(loo_problem, dense):
+    W, y, lab = loo_problem
+    Wx = W.toarray() if dense else W
+    F_loo, F_U = loo_harmonic(Wx, lab, y[lab], n_classes=3)
+    np.testing.assert_allclose(F_loo, _loo_direct(Wx, y, lab), rtol=1e-9, atol=1e-12)
+    np.testing.assert_allclose(F_loo.sum(axis=1), 1, rtol=1e-10)
+    unl = np.setdiff1d(np.arange(W.shape[0]), lab)
+    np.testing.assert_allclose(F_U, harmonic_function(Wx, lab, y[lab], n_classes=3)[unl], rtol=1e-10, atol=1e-12)
+
+
+def test_loo_sparse_equals_dense(loo_problem):
+    W, y, lab = loo_problem
+    a = loo_harmonic(W, lab, y[lab], 3)
+    b = loo_harmonic(W.toarray(), lab, y[lab], 3)
+    for u, v in zip(a, b):
+        np.testing.assert_allclose(u, v, rtol=1e-10, atol=1e-12)
+
+
+@pytest.mark.parametrize("as_sparse", [False, True])
+def test_loo_nonpositive_denominator_gives_nan(as_sparse):
+    """Path 0-1-2 (labels on 0 and 2) and edge 3-4 with a label only on 3: removing the label of 3
+    leaves its component without labels, so its denominator is 0 -> NaN row and a warning."""
+    W = np.zeros((5, 5))
+    for i, j in [(0, 1), (1, 2), (3, 4)]:
+        W[i, j] = W[j, i] = 1.0
+    Wx = sparse.csr_matrix(W) if as_sparse else W
+    with pytest.warns(RuntimeWarning, match="denominator <= 0"):
+        F_loo, F_U = loo_harmonic(Wx, [0, 2, 3], [0, 1, 1], n_classes=2)
+    assert np.isnan(F_loo[2]).all()
+    np.testing.assert_allclose(F_loo[0], [0, 1])               # node 0 without its label: only node 1 -> 2
+    np.testing.assert_allclose(F_U, [[0.5, 0.5], [0, 1]])      # nodes 1 and 4
+
+
+@pytest.mark.parametrize("as_sparse", [False, True])
+def test_loo_singular_system_gives_nan(as_sparse):
+    W = _singular_W()
+    Wx = sparse.csr_matrix(W) if as_sparse else W
+    with pytest.warns(RuntimeWarning, match="singular in double precision"):
+        F_loo, F_U = loo_harmonic(Wx, [0], [0], n_classes=2)
+    assert np.isnan(F_loo).all() and np.isnan(F_U).all()
+

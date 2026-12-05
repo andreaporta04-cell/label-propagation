@@ -13,7 +13,7 @@ from scipy.linalg import lu_factor, lu_solve
 from scipy.optimize import minimize
 from scipy.sparse.csgraph import connected_components
 from scipy.linalg import LinAlgWarning
-from scipy.sparse.linalg import MatrixRankWarning, spsolve
+from scipy.sparse.linalg import MatrixRankWarning, splu, spsolve
 from sklearn.neighbors import NearestNeighbors
 
 from labelprop.graph import KERNELS
@@ -478,3 +478,117 @@ def learn_sigmas(Z, A, labeled_idx, y_labeled, sigma0, eps, n_classes=None, maxi
     res = minimize(fun, x0, jac=True, method="L-BFGS-B", options={"maxiter": maxiter},
                    callback=lambda xk: history.append(H_at(xk)))
     return np.exp(res.x), np.array(history)
+
+
+# --- leave-one-out on the labelled nodes ------------------------------------------
+
+def loo_harmonic(W, labeled_idx, y_labeled, n_classes=None):
+    """Leave-one-out harmonic predictions on the labelled nodes, without one solve per node.
+
+    For each labelled node j, f_j^(-j) is the harmonic value at j when its own
+    label is removed (j becomes unlabelled, the other labels stay). With
+    A = L_UU^{-1} W_UL (u x l), Y_L one-hot and d_j the full weighted degree
+    of j, a Schur-complement argument gives
+
+        f_j^(-j) = [ sum_{k in L, k != j} w_jk y_k + w_jU (A Y_L - A[:, j] y_j^T) ]
+                   / ( d_j - w_jU A[:, j] ).
+
+    (Write f_U = A Y_L - A[:, j] y_j^T + A[:, j] f_j^T and solve the harmonic
+    equation at j for f_j.) The denominator is d_j times the probability that
+    a random walk from j reaches another labelled node before returning to j.
+    A is computed once, from the normalized system (I - P_UU) A = P_UL, which
+    gives the same A as L_UU^{-1} W_UL (one LU factorization for dense W,
+    ``splu`` for sparse W, with l right-hand sides). F_U = A Y_L is the
+    ordinary harmonic solution and is returned as well.
+
+    Nodes in connected components without labelled nodes (edges with w > 0)
+    are left out of U: their rows of F_U are NaN. If I - P_UU is singular in
+    double precision, everything is NaN; if the denominator of node j is
+    <= 0 (e.g. no other labelled node in its component, or degree 0), its
+    leave-one-out row is NaN. Both cases give a RuntimeWarning.
+
+    Parameters
+    ----------
+    W : scipy sparse matrix or ndarray (n, n)
+        Symmetric non-negative weights, zero diagonal.
+    labeled_idx, y_labeled : arrays of int (l,)
+    n_classes : int, optional
+
+    Returns
+    -------
+    F_loo : ndarray (l, C)
+        Row j: leave-one-out harmonic values at labeled_idx[j].
+    F_U : ndarray (u, C)
+        Harmonic solution on the unlabelled nodes, rows in increasing index
+        order (``np.setdiff1d(np.arange(n), labeled_idx)``).
+    """
+    is_sparse = sparse.issparse(W)
+    n = W.shape[0]
+    labeled_idx = np.asarray(labeled_idx, dtype=int)
+    y_labeled = np.asarray(y_labeled, dtype=int)
+    if labeled_idx.ndim != 1 or labeled_idx.shape != y_labeled.shape or len(labeled_idx) == 0:
+        raise ValueError("labeled_idx and y_labeled must be non-empty 1-D arrays of the same length")
+    if len(np.unique(labeled_idx)) != len(labeled_idx):
+        raise ValueError("labeled_idx contains repeated nodes")
+    C = int(y_labeled.max()) + 1 if n_classes is None else int(n_classes)
+    if y_labeled.min() < 0 or y_labeled.max() >= C:
+        raise ValueError(f"labels must be in 0, ..., {C - 1}")
+    l = len(labeled_idx)
+    W = sparse.csr_matrix(W, dtype=float) if is_sparse else np.asarray(W, dtype=float)
+    Y_L = np.zeros((l, C))
+    Y_L[np.arange(l), y_labeled] = 1.0
+
+    unl = np.setdiff1d(np.arange(n), labeled_idx)
+    F_U = np.full((len(unl), C), np.nan)
+    F_loo = np.full((l, C), np.nan)
+
+    # Unlabelled nodes in components that contain a labelled node (edges with w > 0)
+    W_pos = W.copy() if is_sparse else sparse.csr_matrix(W)
+    W_pos.eliminate_zeros()
+    _, comp = connected_components(W_pos, directed=False)
+    solvable = np.isin(comp[unl], comp[labeled_idx])
+    U = unl[solvable]
+    if (~solvable).any():
+        warnings.warn(f"{int((~solvable).sum())} unlabelled nodes are in connected components without "
+                      "labelled nodes: their rows of F_U are NaN", RuntimeWarning, stacklevel=2)
+
+    d = np.asarray(W.sum(axis=1)).ravel()
+    W_LU = W[labeled_idx][:, U]
+    W_LL = W[labeled_idx][:, labeled_idx]
+    if is_sparse:
+        W_LU, W_LL = W_LU.toarray(), W_LL.toarray()
+
+    A = np.zeros((len(U), l))
+    if len(U) > 0:
+        if is_sparse:
+            P_U = sparse.diags(1.0 / d[U]) @ W[U]
+            M = (sparse.identity(len(U), format="csc") - P_U[:, U]).tocsc()
+            B = P_U[:, labeled_idx].toarray()
+            try:
+                A = splu(M).solve(B)
+            except RuntimeError:                               # "Factor is exactly singular"
+                A = None
+        else:
+            P_U = W[U] / d[U, None]
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", LinAlgWarning)
+                lu = lu_factor(np.eye(len(U)) - P_U[:, U])
+            A = None if np.any(np.diag(lu[0]) == 0) else lu_solve(lu, P_U[:, labeled_idx])
+        if A is None:
+            warnings.warn("I - P_UU is singular in double precision: F_loo and F_U are NaN. Probably a group "
+                          "of unlabelled nodes that the random walk leaves with probability below machine "
+                          "precision", RuntimeWarning, stacklevel=2)
+            return F_loo, F_U
+        F_U[solvable] = A @ Y_L
+
+    F_Usolv = A @ Y_L                                          # (|U|, C)
+    c = np.einsum("ju,uj->j", W_LU, A)                         # w_jU A[:, j]
+    numer = W_LL @ Y_L + W_LU @ F_Usolv - c[:, None] * Y_L     # (W_LL has zero diagonal: k != j)
+    denom = d[labeled_idx] - c
+    ok = denom > 0
+    F_loo[ok] = numer[ok] / denom[ok, None]
+    if (~ok).any():
+        warnings.warn(f"{int((~ok).sum())} labelled nodes have a leave-one-out denominator <= 0 (no other "
+                      "labelled node reachable, or degree 0): their rows of F_loo are NaN", RuntimeWarning,
+                      stacklevel=2)
+    return F_loo, F_U
