@@ -127,6 +127,11 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-05 — Notebook 07 step K3 (`07_kernels.npz`, 10 draws, l ∈ {7, 35,
+  150}): full graph, kernel decisive via n_eff (Gaussian peak 0.5 m, Laplace
+  0.1 m = best full point 0.86 at l = 150, Cauchy never > 0.28: n_eff ≥ 929);
+  10NN: kernels within 0.01 for l ≥ 35. σ = 0.1 m: Gaussian n.c. (invalid
+  solves = missing), Laplace/Cauchy computable.
 - 2026-12-05 — Notebook 06 step X4 (sensitivity, not selection; R2 stays
   main): R1 / R2 / R2-noExtent / R2⊥ on the 13,460 nodes, σ = m of each
   (0.569 / 0.420 / 0.281 / 0.443), `06_representations.npz`. R1 and
