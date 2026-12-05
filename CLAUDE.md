@@ -127,6 +127,14 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-05 — `07_drybean_experiments_3000` step G2a: label entropy H(σ) on
+  a 13-point grid 0.1–10 m₃₀₀₀, ε ∈ {0, 1e-3, 1e-2, 1e-1}, 5 draws,
+  l ∈ {35, 150} (`07_entropy_curves.npz`, `07_sigma_H.csv`, figure
+  `07_entropy_vs_sigma.png`). σ ≤ 0.15 m: degree-0 nodes; ε = 0 at 0.22–0.32 m
+  numerically invalid (raw H ~ −1e132) → σ_H = 0.46 m = edge of the computable
+  region (trivial minimum). Interior minimum from ε = 1e-3 (l = 150) / 1e-2
+  (l = 35). σ_H in the high-accuracy zone at l = 150, not at l = 35 (falls on
+  the steep small-σ side). Large ε lowers the accuracy of the smoothed F_U.
 - 2026-12-05 — `harmonic_function`: a singular I − P_UU (LinAlgError dense,
   MatrixRankWarning sparse) no longer raises: unlabelled rows NaN + warning.
   `label_entropy_and_grad(..., compute_grad=True)`: False → only H, F_U
@@ -261,6 +269,10 @@ adding files there.
 - The nearly closed group {5646, 5713, 6077} is made of outliers: gone when
   the 83 outliers are kept out of the graph (notebook 06). If they are kept
   in, prefer Laplace/Cauchy (`harmonic_function` warns on row sums).
+- `label_entropy_and_grad` raises ValueError when an unlabelled node has
+  weighted degree 0 (σ ≤ 0.15 m on the subsample); notebook 07 treats it as
+  missing. Decide whether the package should return NaN instead, and whether
+  it should flag numerically invalid F_U (rows not summing to 1).
 - Add `pandas` to `pyproject.toml` when the first notebook needs it.
 
 ## Keeping this file up to date (mandatory)
