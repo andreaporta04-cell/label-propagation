@@ -127,6 +127,11 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-05 — Notebook 06 step X4 (sensitivity, not selection; R2 stays
+  main): R1 / R2 / R2-noExtent / R2⊥ on the 13,460 nodes, σ = m of each
+  (0.569 / 0.420 / 0.281 / 0.443), `06_representations.npz`. R1 and
+  R2-noExtent beat R2 at every l (argmax l = 7: 0.40 / 0.26 / 0.39; l = 700:
+  0.913 / 0.898 / 0.906); R2⊥ ≈ R2. Consistent with G2b σ_d (Extent etc. down).
 - 2026-12-05 — Notebook 06 X2: σ = 0.1 m (100% NaN rows) shown as "not
   computable" (left out of the curves, annotated; "n.c." in tables), no
   recomputation; new per-σ table `06_sensitivity_sigma.csv`.
@@ -286,6 +291,8 @@ adding files there.
 
 ## Open decisions / next steps
 
+- X4: R2 is beaten by R1 and R2-noExtent on evaluated labels; any change of
+  representation/weights must be decided by LOO or entropy on labelled sets.
 - Hyperparameters (k, σ, kernel, representation among the frozen candidates)
   may be selected only with the labels of the labelled set (e.g. leave-one-out
   on the labelled nodes, entropy minimization), never with evaluated labels.
