@@ -1,0 +1,49 @@
+representation,labels,method,contrast,metric,valid_pairs,declared_pairs,mean_delta,sd_delta,wins,ties
+R2-noExtent,35,harmonic,ZGL learned minus sigma=m,accuracy,0,5,nan,nan,0,0
+R2-noExtent,35,harmonic,ZGL learned minus sigma=m,balanced_accuracy,0,5,nan,nan,0,0
+R2-noExtent,35,harmonic,ZGL learned minus sigma=m,sira_recall,0,5,nan,nan,0,0
+R2-noExtent,35,CMN (Zhu q),ZGL learned minus sigma=m,accuracy,0,5,nan,nan,0,0
+R2-noExtent,35,CMN (Zhu q),ZGL learned minus sigma=m,balanced_accuracy,0,5,nan,nan,0,0
+R2-noExtent,35,CMN (Zhu q),ZGL learned minus sigma=m,sira_recall,0,5,nan,nan,0,0
+R2-noExtent,35,harmonic,scale-free learned minus scale-free equal,accuracy,5,5,0.01746517159361194,0.03129992800945531,3,0
+R2-noExtent,35,harmonic,scale-free learned minus scale-free equal,balanced_accuracy,5,5,0.013037817235105331,0.031587845665566466,3,0
+R2-noExtent,35,harmonic,scale-free learned minus scale-free equal,sira_recall,5,5,0.009237266843803405,0.005862575359649867,5,0
+R2-noExtent,35,CMN (Zhu q),scale-free learned minus scale-free equal,accuracy,5,5,0.003329935440027176,0.02107159638531644,4,0
+R2-noExtent,35,CMN (Zhu q),scale-free learned minus scale-free equal,balanced_accuracy,5,5,-0.00023158649238179673,0.02810543101866924,4,0
+R2-noExtent,35,CMN (Zhu q),scale-free learned minus scale-free equal,sira_recall,5,5,0.01916123552805483,0.01479256123191304,5,0
+R2-noExtent,150,harmonic,ZGL learned minus sigma=m,accuracy,5,5,0.010183875530410136,0.0027775582583671157,5,0
+R2-noExtent,150,harmonic,ZGL learned minus sigma=m,balanced_accuracy,5,5,0.00834043101935673,0.0029535036869791395,5,0
+R2-noExtent,150,harmonic,ZGL learned minus sigma=m,sira_recall,5,5,0.01639278013183256,0.006134135175069249,5,0
+R2-noExtent,150,CMN (Zhu q),ZGL learned minus sigma=m,accuracy,5,5,0.010183875530410202,0.00796753860767437,5,0
+R2-noExtent,150,CMN (Zhu q),ZGL learned minus sigma=m,balanced_accuracy,5,5,0.008287544646296862,0.008192250408587783,5,0
+R2-noExtent,150,CMN (Zhu q),ZGL learned minus sigma=m,sira_recall,5,5,0.027363500898225767,0.018799401290530617,5,0
+R2-noExtent,150,harmonic,scale-free learned minus scale-free equal,accuracy,5,5,0.009759547383309775,0.0032176274868677313,5,0
+R2-noExtent,150,harmonic,scale-free learned minus scale-free equal,balanced_accuracy,5,5,0.008949696840033394,0.0032553331361121897,5,0
+R2-noExtent,150,harmonic,scale-free learned minus scale-free equal,sira_recall,5,5,0.01139131975667842,0.005895117430693658,5,0
+R2-noExtent,150,CMN (Zhu q),scale-free learned minus scale-free equal,accuracy,5,5,0.010608203677510608,0.005729084775820268,5,0
+R2-noExtent,150,CMN (Zhu q),scale-free learned minus scale-free equal,balanced_accuracy,5,5,0.009529984769622347,0.00518160167733295,5,0
+R2-noExtent,150,CMN (Zhu q),scale-free learned minus scale-free equal,sira_recall,5,5,0.020937980531323806,0.01852856290378972,5,0
+R2,35,harmonic,ZGL learned minus sigma=m,accuracy,0,5,nan,nan,0,0
+R2,35,harmonic,ZGL learned minus sigma=m,balanced_accuracy,0,5,nan,nan,0,0
+R2,35,harmonic,ZGL learned minus sigma=m,sira_recall,0,5,nan,nan,0,0
+R2,35,CMN (Zhu q),ZGL learned minus sigma=m,accuracy,0,5,nan,nan,0,0
+R2,35,CMN (Zhu q),ZGL learned minus sigma=m,balanced_accuracy,0,5,nan,nan,0,0
+R2,35,CMN (Zhu q),ZGL learned minus sigma=m,sira_recall,0,5,nan,nan,0,0
+R2,35,harmonic,scale-free learned minus scale-free equal,accuracy,5,5,0.02127081209650017,0.03037800231608692,4,0
+R2,35,harmonic,scale-free learned minus scale-free equal,balanced_accuracy,5,5,0.01887260128091972,0.037284818548902435,4,0
+R2,35,harmonic,scale-free learned minus scale-free equal,sira_recall,5,5,0.0051446890637601925,0.010648479561662228,4,0
+R2,35,CMN (Zhu q),scale-free learned minus scale-free equal,accuracy,5,5,0.008494733265375486,0.017352559068710426,4,0
+R2,35,CMN (Zhu q),scale-free learned minus scale-free equal,balanced_accuracy,5,5,0.007398654623564571,0.02273394632517938,4,0
+R2,35,CMN (Zhu q),scale-free learned minus scale-free equal,sira_recall,5,5,-0.0006778202633552471,0.02627599715825035,4,0
+R2,150,harmonic,ZGL learned minus sigma=m,accuracy,5,5,0.019589816124469573,0.0077172200795816845,5,0
+R2,150,harmonic,ZGL learned minus sigma=m,balanced_accuracy,5,5,0.0183602158662856,0.007065412909513652,5,0
+R2,150,harmonic,ZGL learned minus sigma=m,sira_recall,5,5,0.05939075295102101,0.04411441302551936,5,0
+R2,150,CMN (Zhu q),ZGL learned minus sigma=m,accuracy,5,5,0.019519094766619526,0.00837309218981801,5,0
+R2,150,CMN (Zhu q),ZGL learned minus sigma=m,balanced_accuracy,5,5,0.017889591615491064,0.008389984185668062,5,0
+R2,150,CMN (Zhu q),ZGL learned minus sigma=m,sira_recall,5,5,0.06796430760456866,0.04000383193705739,5,0
+R2,150,harmonic,scale-free learned minus scale-free equal,accuracy,5,5,0.019589816124469594,0.007545176788334113,5,0
+R2,150,harmonic,scale-free learned minus scale-free equal,balanced_accuracy,5,5,0.019344266422932122,0.006721912475144032,5,0
+R2,150,harmonic,scale-free learned minus scale-free equal,sira_recall,5,5,0.031699219031868606,0.01962552528996143,5,0
+R2,150,CMN (Zhu q),scale-free learned minus scale-free equal,accuracy,5,5,0.020579915134370564,0.009835736677963277,5,0
+R2,150,CMN (Zhu q),scale-free learned minus scale-free equal,balanced_accuracy,5,5,0.019221968207545227,0.009436625193497122,5,0
+R2,150,CMN (Zhu q),scale-free learned minus scale-free equal,sira_recall,5,5,0.04121375463835435,0.03010455671181732,5,0

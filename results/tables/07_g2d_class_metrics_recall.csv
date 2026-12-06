@@ -1,0 +1,1401 @@
+representation,labels,case,method,draw,class_name,valid,recall
+R2-noExtent,35,sigma=m,harmonic,0,BARBUNYA,True,0.3535031847133758
+R2-noExtent,35,sigma=m,harmonic,0,BOMBAY,True,1.0
+R2-noExtent,35,sigma=m,harmonic,0,CALI,True,0.9166666666666666
+R2-noExtent,35,sigma=m,harmonic,0,DERMASON,True,0.9731182795698925
+R2-noExtent,35,sigma=m,harmonic,0,HOROZ,True,0.8788659793814433
+R2-noExtent,35,sigma=m,harmonic,0,SEKER,True,0.9135254988913526
+R2-noExtent,35,sigma=m,harmonic,0,SIRA,True,0.12157534246575342
+R2-noExtent,35,sigma=m,harmonic,1,BARBUNYA,True,0.5714285714285714
+R2-noExtent,35,sigma=m,harmonic,1,BOMBAY,True,1.0
+R2-noExtent,35,sigma=m,harmonic,1,CALI,True,0.9221902017291066
+R2-noExtent,35,sigma=m,harmonic,1,DERMASON,True,0.9919028340080972
+R2-noExtent,35,sigma=m,harmonic,1,HOROZ,True,0.8615384615384616
+R2-noExtent,35,sigma=m,harmonic,1,SEKER,True,0.8511111111111112
+R2-noExtent,35,sigma=m,harmonic,1,SIRA,True,0.0034071550255536627
+R2-noExtent,35,sigma=m,harmonic,2,BARBUNYA,True,0.8511326860841424
+R2-noExtent,35,sigma=m,harmonic,2,BOMBAY,True,1.0
+R2-noExtent,35,sigma=m,harmonic,2,CALI,True,0.8885714285714286
+R2-noExtent,35,sigma=m,harmonic,2,DERMASON,True,0.8998664886515354
+R2-noExtent,35,sigma=m,harmonic,2,HOROZ,True,0.8974358974358975
+R2-noExtent,35,sigma=m,harmonic,2,SEKER,True,0.9266666666666666
+R2-noExtent,35,sigma=m,harmonic,2,SIRA,True,0.8298969072164949
+R2-noExtent,35,sigma=m,harmonic,3,BARBUNYA,True,0.8070739549839229
+R2-noExtent,35,sigma=m,harmonic,3,BOMBAY,True,1.0
+R2-noExtent,35,sigma=m,harmonic,3,CALI,True,0.76
+R2-noExtent,35,sigma=m,harmonic,3,DERMASON,True,0.28342245989304815
+R2-noExtent,35,sigma=m,harmonic,3,HOROZ,True,0.9025641025641026
+R2-noExtent,35,sigma=m,harmonic,3,SEKER,True,0.9309576837416481
+R2-noExtent,35,sigma=m,harmonic,3,SIRA,True,0.9554030874785592
+R2-noExtent,35,sigma=m,harmonic,4,BARBUNYA,True,0.49044585987261147
+R2-noExtent,35,sigma=m,harmonic,4,BOMBAY,True,1.0
+R2-noExtent,35,sigma=m,harmonic,4,CALI,True,0.9367816091954023
+R2-noExtent,35,sigma=m,harmonic,4,DERMASON,True,0.9358288770053476
+R2-noExtent,35,sigma=m,harmonic,4,HOROZ,True,0.8888888888888888
+R2-noExtent,35,sigma=m,harmonic,4,SEKER,True,0.9485458612975392
+R2-noExtent,35,sigma=m,harmonic,4,SIRA,True,0.7337883959044369
+R2-noExtent,35,sigma=m,CMN (Zhu q),0,BARBUNYA,True,0.6624203821656051
+R2-noExtent,35,sigma=m,CMN (Zhu q),0,BOMBAY,True,1.0
+R2-noExtent,35,sigma=m,CMN (Zhu q),0,CALI,True,0.9252873563218391
+R2-noExtent,35,sigma=m,CMN (Zhu q),0,DERMASON,True,0.946236559139785
+R2-noExtent,35,sigma=m,CMN (Zhu q),0,HOROZ,True,0.8917525773195877
+R2-noExtent,35,sigma=m,CMN (Zhu q),0,SEKER,True,0.9201773835920177
+R2-noExtent,35,sigma=m,CMN (Zhu q),0,SIRA,True,0.2208904109589041
+R2-noExtent,35,sigma=m,CMN (Zhu q),1,BARBUNYA,True,0.6571428571428571
+R2-noExtent,35,sigma=m,CMN (Zhu q),1,BOMBAY,True,1.0
+R2-noExtent,35,sigma=m,CMN (Zhu q),1,CALI,True,0.9365994236311239
+R2-noExtent,35,sigma=m,CMN (Zhu q),1,DERMASON,True,0.9838056680161943
+R2-noExtent,35,sigma=m,CMN (Zhu q),1,HOROZ,True,0.8589743589743589
+R2-noExtent,35,sigma=m,CMN (Zhu q),1,SEKER,True,0.9044444444444445
+R2-noExtent,35,sigma=m,CMN (Zhu q),1,SIRA,True,0.010221465076660987
+R2-noExtent,35,sigma=m,CMN (Zhu q),2,BARBUNYA,True,0.8996763754045307
+R2-noExtent,35,sigma=m,CMN (Zhu q),2,BOMBAY,True,1.0
+R2-noExtent,35,sigma=m,CMN (Zhu q),2,CALI,True,0.8885714285714286
+R2-noExtent,35,sigma=m,CMN (Zhu q),2,DERMASON,True,0.8477970627503337
+R2-noExtent,35,sigma=m,CMN (Zhu q),2,HOROZ,True,0.8948717948717949
+R2-noExtent,35,sigma=m,CMN (Zhu q),2,SEKER,True,0.9444444444444444
+R2-noExtent,35,sigma=m,CMN (Zhu q),2,SIRA,True,0.8539518900343642
+R2-noExtent,35,sigma=m,CMN (Zhu q),3,BARBUNYA,True,0.8971061093247589
+R2-noExtent,35,sigma=m,CMN (Zhu q),3,BOMBAY,True,1.0
+R2-noExtent,35,sigma=m,CMN (Zhu q),3,CALI,True,0.8685714285714285
+R2-noExtent,35,sigma=m,CMN (Zhu q),3,DERMASON,True,0.8516042780748663
+R2-noExtent,35,sigma=m,CMN (Zhu q),3,HOROZ,True,0.8871794871794871
+R2-noExtent,35,sigma=m,CMN (Zhu q),3,SEKER,True,0.9354120267260579
+R2-noExtent,35,sigma=m,CMN (Zhu q),3,SIRA,True,0.8301886792452831
+R2-noExtent,35,sigma=m,CMN (Zhu q),4,BARBUNYA,True,0.6656050955414012
+R2-noExtent,35,sigma=m,CMN (Zhu q),4,BOMBAY,True,1.0
+R2-noExtent,35,sigma=m,CMN (Zhu q),4,CALI,True,0.9454022988505747
+R2-noExtent,35,sigma=m,CMN (Zhu q),4,DERMASON,True,0.9171122994652406
+R2-noExtent,35,sigma=m,CMN (Zhu q),4,HOROZ,True,0.9328165374677002
+R2-noExtent,35,sigma=m,CMN (Zhu q),4,SEKER,True,0.9642058165548099
+R2-noExtent,35,sigma=m,CMN (Zhu q),4,SIRA,True,0.2525597269624573
+R2-noExtent,35,sigma_H,harmonic,0,BARBUNYA,False,nan
+R2-noExtent,35,sigma_H,harmonic,0,BOMBAY,False,nan
+R2-noExtent,35,sigma_H,harmonic,0,CALI,False,nan
+R2-noExtent,35,sigma_H,harmonic,0,DERMASON,False,nan
+R2-noExtent,35,sigma_H,harmonic,0,HOROZ,False,nan
+R2-noExtent,35,sigma_H,harmonic,0,SEKER,False,nan
+R2-noExtent,35,sigma_H,harmonic,0,SIRA,False,nan
+R2-noExtent,35,sigma_H,harmonic,1,BARBUNYA,False,nan
+R2-noExtent,35,sigma_H,harmonic,1,BOMBAY,False,nan
+R2-noExtent,35,sigma_H,harmonic,1,CALI,False,nan
+R2-noExtent,35,sigma_H,harmonic,1,DERMASON,False,nan
+R2-noExtent,35,sigma_H,harmonic,1,HOROZ,False,nan
+R2-noExtent,35,sigma_H,harmonic,1,SEKER,False,nan
+R2-noExtent,35,sigma_H,harmonic,1,SIRA,False,nan
+R2-noExtent,35,sigma_H,harmonic,2,BARBUNYA,False,nan
+R2-noExtent,35,sigma_H,harmonic,2,BOMBAY,False,nan
+R2-noExtent,35,sigma_H,harmonic,2,CALI,False,nan
+R2-noExtent,35,sigma_H,harmonic,2,DERMASON,False,nan
+R2-noExtent,35,sigma_H,harmonic,2,HOROZ,False,nan
+R2-noExtent,35,sigma_H,harmonic,2,SEKER,False,nan
+R2-noExtent,35,sigma_H,harmonic,2,SIRA,False,nan
+R2-noExtent,35,sigma_H,harmonic,3,BARBUNYA,False,nan
+R2-noExtent,35,sigma_H,harmonic,3,BOMBAY,False,nan
+R2-noExtent,35,sigma_H,harmonic,3,CALI,False,nan
+R2-noExtent,35,sigma_H,harmonic,3,DERMASON,False,nan
+R2-noExtent,35,sigma_H,harmonic,3,HOROZ,False,nan
+R2-noExtent,35,sigma_H,harmonic,3,SEKER,False,nan
+R2-noExtent,35,sigma_H,harmonic,3,SIRA,False,nan
+R2-noExtent,35,sigma_H,harmonic,4,BARBUNYA,False,nan
+R2-noExtent,35,sigma_H,harmonic,4,BOMBAY,False,nan
+R2-noExtent,35,sigma_H,harmonic,4,CALI,False,nan
+R2-noExtent,35,sigma_H,harmonic,4,DERMASON,False,nan
+R2-noExtent,35,sigma_H,harmonic,4,HOROZ,False,nan
+R2-noExtent,35,sigma_H,harmonic,4,SEKER,False,nan
+R2-noExtent,35,sigma_H,harmonic,4,SIRA,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),0,BARBUNYA,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),0,BOMBAY,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),0,CALI,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),0,DERMASON,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),0,HOROZ,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),0,SEKER,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),0,SIRA,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),1,BARBUNYA,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),1,BOMBAY,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),1,CALI,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),1,DERMASON,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),1,HOROZ,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),1,SEKER,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),1,SIRA,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),2,BARBUNYA,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),2,BOMBAY,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),2,CALI,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),2,DERMASON,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),2,HOROZ,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),2,SEKER,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),2,SIRA,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),3,BARBUNYA,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),3,BOMBAY,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),3,CALI,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),3,DERMASON,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),3,HOROZ,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),3,SEKER,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),3,SIRA,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),4,BARBUNYA,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),4,BOMBAY,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),4,CALI,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),4,DERMASON,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),4,HOROZ,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),4,SEKER,False,nan
+R2-noExtent,35,sigma_H,CMN (Zhu q),4,SIRA,False,nan
+R2-noExtent,35,ZGL learned,harmonic,0,BARBUNYA,False,nan
+R2-noExtent,35,ZGL learned,harmonic,0,BOMBAY,False,nan
+R2-noExtent,35,ZGL learned,harmonic,0,CALI,False,nan
+R2-noExtent,35,ZGL learned,harmonic,0,DERMASON,False,nan
+R2-noExtent,35,ZGL learned,harmonic,0,HOROZ,False,nan
+R2-noExtent,35,ZGL learned,harmonic,0,SEKER,False,nan
+R2-noExtent,35,ZGL learned,harmonic,0,SIRA,False,nan
+R2-noExtent,35,ZGL learned,harmonic,1,BARBUNYA,False,nan
+R2-noExtent,35,ZGL learned,harmonic,1,BOMBAY,False,nan
+R2-noExtent,35,ZGL learned,harmonic,1,CALI,False,nan
+R2-noExtent,35,ZGL learned,harmonic,1,DERMASON,False,nan
+R2-noExtent,35,ZGL learned,harmonic,1,HOROZ,False,nan
+R2-noExtent,35,ZGL learned,harmonic,1,SEKER,False,nan
+R2-noExtent,35,ZGL learned,harmonic,1,SIRA,False,nan
+R2-noExtent,35,ZGL learned,harmonic,2,BARBUNYA,False,nan
+R2-noExtent,35,ZGL learned,harmonic,2,BOMBAY,False,nan
+R2-noExtent,35,ZGL learned,harmonic,2,CALI,False,nan
+R2-noExtent,35,ZGL learned,harmonic,2,DERMASON,False,nan
+R2-noExtent,35,ZGL learned,harmonic,2,HOROZ,False,nan
+R2-noExtent,35,ZGL learned,harmonic,2,SEKER,False,nan
+R2-noExtent,35,ZGL learned,harmonic,2,SIRA,False,nan
+R2-noExtent,35,ZGL learned,harmonic,3,BARBUNYA,False,nan
+R2-noExtent,35,ZGL learned,harmonic,3,BOMBAY,False,nan
+R2-noExtent,35,ZGL learned,harmonic,3,CALI,False,nan
+R2-noExtent,35,ZGL learned,harmonic,3,DERMASON,False,nan
+R2-noExtent,35,ZGL learned,harmonic,3,HOROZ,False,nan
+R2-noExtent,35,ZGL learned,harmonic,3,SEKER,False,nan
+R2-noExtent,35,ZGL learned,harmonic,3,SIRA,False,nan
+R2-noExtent,35,ZGL learned,harmonic,4,BARBUNYA,False,nan
+R2-noExtent,35,ZGL learned,harmonic,4,BOMBAY,False,nan
+R2-noExtent,35,ZGL learned,harmonic,4,CALI,False,nan
+R2-noExtent,35,ZGL learned,harmonic,4,DERMASON,False,nan
+R2-noExtent,35,ZGL learned,harmonic,4,HOROZ,False,nan
+R2-noExtent,35,ZGL learned,harmonic,4,SEKER,False,nan
+R2-noExtent,35,ZGL learned,harmonic,4,SIRA,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),0,BARBUNYA,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),0,BOMBAY,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),0,CALI,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),0,DERMASON,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),0,HOROZ,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),0,SEKER,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),0,SIRA,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),1,BARBUNYA,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),1,BOMBAY,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),1,CALI,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),1,DERMASON,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),1,HOROZ,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),1,SEKER,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),1,SIRA,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),2,BARBUNYA,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),2,BOMBAY,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),2,CALI,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),2,DERMASON,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),2,HOROZ,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),2,SEKER,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),2,SIRA,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),3,BARBUNYA,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),3,BOMBAY,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),3,CALI,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),3,DERMASON,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),3,HOROZ,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),3,SEKER,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),3,SIRA,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),4,BARBUNYA,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),4,BOMBAY,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),4,CALI,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),4,DERMASON,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),4,HOROZ,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),4,SEKER,False,nan
+R2-noExtent,35,ZGL learned,CMN (Zhu q),4,SIRA,False,nan
+R2-noExtent,35,scale-free equal,harmonic,0,BARBUNYA,True,0.42356687898089174
+R2-noExtent,35,scale-free equal,harmonic,0,BOMBAY,True,1.0
+R2-noExtent,35,scale-free equal,harmonic,0,CALI,True,0.9281609195402298
+R2-noExtent,35,scale-free equal,harmonic,0,DERMASON,True,0.9717741935483871
+R2-noExtent,35,scale-free equal,harmonic,0,HOROZ,True,0.8814432989690721
+R2-noExtent,35,scale-free equal,harmonic,0,SEKER,True,0.9068736141906873
+R2-noExtent,35,scale-free equal,harmonic,0,SIRA,True,0.125
+R2-noExtent,35,scale-free equal,harmonic,1,BARBUNYA,True,0.3333333333333333
+R2-noExtent,35,scale-free equal,harmonic,1,BOMBAY,True,1.0
+R2-noExtent,35,scale-free equal,harmonic,1,CALI,True,0.930835734870317
+R2-noExtent,35,scale-free equal,harmonic,1,DERMASON,True,0.9878542510121457
+R2-noExtent,35,scale-free equal,harmonic,1,HOROZ,True,0.8512820512820513
+R2-noExtent,35,scale-free equal,harmonic,1,SEKER,True,0.8444444444444444
+R2-noExtent,35,scale-free equal,harmonic,1,SIRA,True,0.0
+R2-noExtent,35,scale-free equal,harmonic,2,BARBUNYA,True,0.8478964401294499
+R2-noExtent,35,scale-free equal,harmonic,2,BOMBAY,True,1.0
+R2-noExtent,35,scale-free equal,harmonic,2,CALI,True,0.6057142857142858
+R2-noExtent,35,scale-free equal,harmonic,2,DERMASON,True,0.8785046728971962
+R2-noExtent,35,scale-free equal,harmonic,2,HOROZ,True,0.9256410256410257
+R2-noExtent,35,scale-free equal,harmonic,2,SEKER,True,0.9288888888888889
+R2-noExtent,35,scale-free equal,harmonic,2,SIRA,True,0.845360824742268
+R2-noExtent,35,scale-free equal,harmonic,3,BARBUNYA,True,0.8167202572347267
+R2-noExtent,35,scale-free equal,harmonic,3,BOMBAY,True,1.0
+R2-noExtent,35,scale-free equal,harmonic,3,CALI,True,0.7285714285714285
+R2-noExtent,35,scale-free equal,harmonic,3,DERMASON,True,0.2967914438502674
+R2-noExtent,35,scale-free equal,harmonic,3,HOROZ,True,0.8974358974358975
+R2-noExtent,35,scale-free equal,harmonic,3,SEKER,True,0.9354120267260579
+R2-noExtent,35,scale-free equal,harmonic,3,SIRA,True,0.9416809605488851
+R2-noExtent,35,scale-free equal,harmonic,4,BARBUNYA,True,0.589171974522293
+R2-noExtent,35,scale-free equal,harmonic,4,BOMBAY,True,1.0
+R2-noExtent,35,scale-free equal,harmonic,4,CALI,True,0.9425287356321839
+R2-noExtent,35,scale-free equal,harmonic,4,DERMASON,True,0.946524064171123
+R2-noExtent,35,scale-free equal,harmonic,4,HOROZ,True,0.8992248062015504
+R2-noExtent,35,scale-free equal,harmonic,4,SEKER,True,0.9507829977628636
+R2-noExtent,35,scale-free equal,harmonic,4,SIRA,True,0.5597269624573379
+R2-noExtent,35,scale-free equal,CMN (Zhu q),0,BARBUNYA,True,0.6656050955414012
+R2-noExtent,35,scale-free equal,CMN (Zhu q),0,BOMBAY,True,1.0
+R2-noExtent,35,scale-free equal,CMN (Zhu q),0,CALI,True,0.9281609195402298
+R2-noExtent,35,scale-free equal,CMN (Zhu q),0,DERMASON,True,0.9475806451612904
+R2-noExtent,35,scale-free equal,CMN (Zhu q),0,HOROZ,True,0.8917525773195877
+R2-noExtent,35,scale-free equal,CMN (Zhu q),0,SEKER,True,0.9135254988913526
+R2-noExtent,35,scale-free equal,CMN (Zhu q),0,SIRA,True,0.2191780821917808
+R2-noExtent,35,scale-free equal,CMN (Zhu q),1,BARBUNYA,True,0.6190476190476191
+R2-noExtent,35,scale-free equal,CMN (Zhu q),1,BOMBAY,True,1.0
+R2-noExtent,35,scale-free equal,CMN (Zhu q),1,CALI,True,0.9394812680115274
+R2-noExtent,35,scale-free equal,CMN (Zhu q),1,DERMASON,True,0.979757085020243
+R2-noExtent,35,scale-free equal,CMN (Zhu q),1,HOROZ,True,0.8435897435897436
+R2-noExtent,35,scale-free equal,CMN (Zhu q),1,SEKER,True,0.9
+R2-noExtent,35,scale-free equal,CMN (Zhu q),1,SIRA,True,0.01192504258943782
+R2-noExtent,35,scale-free equal,CMN (Zhu q),2,BARBUNYA,True,0.919093851132686
+R2-noExtent,35,scale-free equal,CMN (Zhu q),2,BOMBAY,True,1.0
+R2-noExtent,35,scale-free equal,CMN (Zhu q),2,CALI,True,0.44285714285714284
+R2-noExtent,35,scale-free equal,CMN (Zhu q),2,DERMASON,True,0.8384512683578104
+R2-noExtent,35,scale-free equal,CMN (Zhu q),2,HOROZ,True,0.9076923076923077
+R2-noExtent,35,scale-free equal,CMN (Zhu q),2,SEKER,True,0.9444444444444444
+R2-noExtent,35,scale-free equal,CMN (Zhu q),2,SIRA,True,0.8591065292096219
+R2-noExtent,35,scale-free equal,CMN (Zhu q),3,BARBUNYA,True,0.9003215434083601
+R2-noExtent,35,scale-free equal,CMN (Zhu q),3,BOMBAY,True,1.0
+R2-noExtent,35,scale-free equal,CMN (Zhu q),3,CALI,True,0.8542857142857143
+R2-noExtent,35,scale-free equal,CMN (Zhu q),3,DERMASON,True,0.8582887700534759
+R2-noExtent,35,scale-free equal,CMN (Zhu q),3,HOROZ,True,0.8897435897435897
+R2-noExtent,35,scale-free equal,CMN (Zhu q),3,SEKER,True,0.9398663697104677
+R2-noExtent,35,scale-free equal,CMN (Zhu q),3,SIRA,True,0.8267581475128645
+R2-noExtent,35,scale-free equal,CMN (Zhu q),4,BARBUNYA,True,0.6656050955414012
+R2-noExtent,35,scale-free equal,CMN (Zhu q),4,BOMBAY,True,1.0
+R2-noExtent,35,scale-free equal,CMN (Zhu q),4,CALI,True,0.9367816091954023
+R2-noExtent,35,scale-free equal,CMN (Zhu q),4,DERMASON,True,0.9024064171122995
+R2-noExtent,35,scale-free equal,CMN (Zhu q),4,HOROZ,True,0.9431524547803618
+R2-noExtent,35,scale-free equal,CMN (Zhu q),4,SEKER,True,0.9642058165548099
+R2-noExtent,35,scale-free equal,CMN (Zhu q),4,SIRA,True,0.2645051194539249
+R2-noExtent,35,scale-free learned,harmonic,0,BARBUNYA,True,0.4426751592356688
+R2-noExtent,35,scale-free learned,harmonic,0,BOMBAY,True,1.0
+R2-noExtent,35,scale-free learned,harmonic,0,CALI,True,0.9339080459770115
+R2-noExtent,35,scale-free learned,harmonic,0,DERMASON,True,0.9771505376344086
+R2-noExtent,35,scale-free learned,harmonic,0,HOROZ,True,0.9123711340206185
+R2-noExtent,35,scale-free learned,harmonic,0,SEKER,True,0.9223946784922394
+R2-noExtent,35,scale-free learned,harmonic,0,SIRA,True,0.1386986301369863
+R2-noExtent,35,scale-free learned,harmonic,1,BARBUNYA,True,0.10158730158730159
+R2-noExtent,35,scale-free learned,harmonic,1,BOMBAY,True,1.0
+R2-noExtent,35,scale-free learned,harmonic,1,CALI,True,0.968299711815562
+R2-noExtent,35,scale-free learned,harmonic,1,DERMASON,True,0.9932523616734144
+R2-noExtent,35,scale-free learned,harmonic,1,HOROZ,True,0.8897435897435897
+R2-noExtent,35,scale-free learned,harmonic,1,SEKER,True,0.8533333333333334
+R2-noExtent,35,scale-free learned,harmonic,1,SIRA,True,0.0034071550255536627
+R2-noExtent,35,scale-free learned,harmonic,2,BARBUNYA,True,0.86084142394822
+R2-noExtent,35,scale-free learned,harmonic,2,BOMBAY,True,1.0
+R2-noExtent,35,scale-free learned,harmonic,2,CALI,True,0.8171428571428572
+R2-noExtent,35,scale-free learned,harmonic,2,DERMASON,True,0.8865153538050734
+R2-noExtent,35,scale-free learned,harmonic,2,HOROZ,True,0.941025641025641
+R2-noExtent,35,scale-free learned,harmonic,2,SEKER,True,0.9333333333333333
+R2-noExtent,35,scale-free learned,harmonic,2,SIRA,True,0.8505154639175257
+R2-noExtent,35,scale-free learned,harmonic,3,BARBUNYA,True,0.8617363344051447
+R2-noExtent,35,scale-free learned,harmonic,3,BOMBAY,True,1.0
+R2-noExtent,35,scale-free learned,harmonic,3,CALI,True,0.8828571428571429
+R2-noExtent,35,scale-free learned,harmonic,3,DERMASON,True,0.446524064171123
+R2-noExtent,35,scale-free learned,harmonic,3,HOROZ,True,0.9051282051282051
+R2-noExtent,35,scale-free learned,harmonic,3,SEKER,True,0.933184855233853
+R2-noExtent,35,scale-free learned,harmonic,3,SIRA,True,0.9485420240137221
+R2-noExtent,35,scale-free learned,harmonic,4,BARBUNYA,True,0.42356687898089174
+R2-noExtent,35,scale-free learned,harmonic,4,BOMBAY,True,1.0
+R2-noExtent,35,scale-free learned,harmonic,4,CALI,True,0.9568965517241379
+R2-noExtent,35,scale-free learned,harmonic,4,DERMASON,True,0.9505347593582888
+R2-noExtent,35,scale-free learned,harmonic,4,HOROZ,True,0.9147286821705426
+R2-noExtent,35,scale-free learned,harmonic,4,SEKER,True,0.9507829977628636
+R2-noExtent,35,scale-free learned,harmonic,4,SIRA,True,0.5767918088737202
+R2-noExtent,35,scale-free learned,CMN (Zhu q),0,BARBUNYA,True,0.6878980891719745
+R2-noExtent,35,scale-free learned,CMN (Zhu q),0,BOMBAY,True,1.0
+R2-noExtent,35,scale-free learned,CMN (Zhu q),0,CALI,True,0.9339080459770115
+R2-noExtent,35,scale-free learned,CMN (Zhu q),0,DERMASON,True,0.9529569892473119
+R2-noExtent,35,scale-free learned,CMN (Zhu q),0,HOROZ,True,0.9201030927835051
+R2-noExtent,35,scale-free learned,CMN (Zhu q),0,SEKER,True,0.926829268292683
+R2-noExtent,35,scale-free learned,CMN (Zhu q),0,SIRA,True,0.2345890410958904
+R2-noExtent,35,scale-free learned,CMN (Zhu q),1,BARBUNYA,True,0.18095238095238095
+R2-noExtent,35,scale-free learned,CMN (Zhu q),1,BOMBAY,True,1.0
+R2-noExtent,35,scale-free learned,CMN (Zhu q),1,CALI,True,0.962536023054755
+R2-noExtent,35,scale-free learned,CMN (Zhu q),1,DERMASON,True,0.99055330634278
+R2-noExtent,35,scale-free learned,CMN (Zhu q),1,HOROZ,True,0.8769230769230769
+R2-noExtent,35,scale-free learned,CMN (Zhu q),1,SEKER,True,0.9155555555555556
+R2-noExtent,35,scale-free learned,CMN (Zhu q),1,SIRA,True,0.015332197614991482
+R2-noExtent,35,scale-free learned,CMN (Zhu q),2,BARBUNYA,True,0.9255663430420712
+R2-noExtent,35,scale-free learned,CMN (Zhu q),2,BOMBAY,True,1.0
+R2-noExtent,35,scale-free learned,CMN (Zhu q),2,CALI,True,0.4685714285714286
+R2-noExtent,35,scale-free learned,CMN (Zhu q),2,DERMASON,True,0.8464619492656876
+R2-noExtent,35,scale-free learned,CMN (Zhu q),2,HOROZ,True,0.9153846153846154
+R2-noExtent,35,scale-free learned,CMN (Zhu q),2,SEKER,True,0.9511111111111111
+R2-noExtent,35,scale-free learned,CMN (Zhu q),2,SIRA,True,0.8711340206185567
+R2-noExtent,35,scale-free learned,CMN (Zhu q),3,BARBUNYA,True,0.9228295819935691
+R2-noExtent,35,scale-free learned,CMN (Zhu q),3,BOMBAY,True,1.0
+R2-noExtent,35,scale-free learned,CMN (Zhu q),3,CALI,True,0.8628571428571429
+R2-noExtent,35,scale-free learned,CMN (Zhu q),3,DERMASON,True,0.8542780748663101
+R2-noExtent,35,scale-free learned,CMN (Zhu q),3,HOROZ,True,0.9102564102564102
+R2-noExtent,35,scale-free learned,CMN (Zhu q),3,SEKER,True,0.9420935412026726
+R2-noExtent,35,scale-free learned,CMN (Zhu q),3,SIRA,True,0.8490566037735849
+R2-noExtent,35,scale-free learned,CMN (Zhu q),4,BARBUNYA,True,0.7165605095541401
+R2-noExtent,35,scale-free learned,CMN (Zhu q),4,BOMBAY,True,1.0
+R2-noExtent,35,scale-free learned,CMN (Zhu q),4,CALI,True,0.9511494252873564
+R2-noExtent,35,scale-free learned,CMN (Zhu q),4,DERMASON,True,0.9090909090909091
+R2-noExtent,35,scale-free learned,CMN (Zhu q),4,HOROZ,True,0.9431524547803618
+R2-noExtent,35,scale-free learned,CMN (Zhu q),4,SEKER,True,0.9642058165548099
+R2-noExtent,35,scale-free learned,CMN (Zhu q),4,SIRA,True,0.30716723549488056
+R2-noExtent,150,sigma=m,harmonic,0,BARBUNYA,True,0.8844884488448845
+R2-noExtent,150,sigma=m,harmonic,0,BOMBAY,True,1.0
+R2-noExtent,150,sigma=m,harmonic,0,CALI,True,0.9035087719298246
+R2-noExtent,150,sigma=m,harmonic,0,DERMASON,True,0.9211267605633803
+R2-noExtent,150,sigma=m,harmonic,0,HOROZ,True,0.8858695652173914
+R2-noExtent,150,sigma=m,harmonic,0,SEKER,True,0.9288990825688074
+R2-noExtent,150,sigma=m,harmonic,0,SIRA,True,0.7985739750445633
+R2-noExtent,150,sigma=m,harmonic,1,BARBUNYA,True,0.755700325732899
+R2-noExtent,150,sigma=m,harmonic,1,BOMBAY,True,1.0
+R2-noExtent,150,sigma=m,harmonic,1,CALI,True,0.9367469879518072
+R2-noExtent,150,sigma=m,harmonic,1,DERMASON,True,0.9338028169014084
+R2-noExtent,150,sigma=m,harmonic,1,HOROZ,True,0.9122340425531915
+R2-noExtent,150,sigma=m,harmonic,1,SEKER,True,0.92
+R2-noExtent,150,sigma=m,harmonic,1,SIRA,True,0.8028169014084507
+R2-noExtent,150,sigma=m,harmonic,2,BARBUNYA,True,0.8956228956228957
+R2-noExtent,150,sigma=m,harmonic,2,BOMBAY,True,1.0
+R2-noExtent,150,sigma=m,harmonic,2,CALI,True,0.9032258064516129
+R2-noExtent,150,sigma=m,harmonic,2,DERMASON,True,0.8722222222222222
+R2-noExtent,150,sigma=m,harmonic,2,HOROZ,True,0.9153005464480874
+R2-noExtent,150,sigma=m,harmonic,2,SEKER,True,0.9221967963386728
+R2-noExtent,150,sigma=m,harmonic,2,SIRA,True,0.8799283154121864
+R2-noExtent,150,sigma=m,harmonic,3,BARBUNYA,True,0.896551724137931
+R2-noExtent,150,sigma=m,harmonic,3,BOMBAY,True,1.0
+R2-noExtent,150,sigma=m,harmonic,3,CALI,True,0.9032258064516129
+R2-noExtent,150,sigma=m,harmonic,3,DERMASON,True,0.8865836791147994
+R2-noExtent,150,sigma=m,harmonic,3,HOROZ,True,0.9100817438692098
+R2-noExtent,150,sigma=m,harmonic,3,SEKER,True,0.89749430523918
+R2-noExtent,150,sigma=m,harmonic,3,SIRA,True,0.8482142857142857
+R2-noExtent,150,sigma=m,harmonic,4,BARBUNYA,True,0.8566666666666667
+R2-noExtent,150,sigma=m,harmonic,4,BOMBAY,True,1.0
+R2-noExtent,150,sigma=m,harmonic,4,CALI,True,0.9176470588235294
+R2-noExtent,150,sigma=m,harmonic,4,DERMASON,True,0.8222222222222222
+R2-noExtent,150,sigma=m,harmonic,4,HOROZ,True,0.9086021505376344
+R2-noExtent,150,sigma=m,harmonic,4,SEKER,True,0.9264367816091954
+R2-noExtent,150,sigma=m,harmonic,4,SIRA,True,0.9350180505415162
+R2-noExtent,150,sigma=m,CMN (Zhu q),0,BARBUNYA,True,0.8844884488448845
+R2-noExtent,150,sigma=m,CMN (Zhu q),0,BOMBAY,True,1.0
+R2-noExtent,150,sigma=m,CMN (Zhu q),0,CALI,True,0.8713450292397661
+R2-noExtent,150,sigma=m,CMN (Zhu q),0,DERMASON,True,0.9295774647887324
+R2-noExtent,150,sigma=m,CMN (Zhu q),0,HOROZ,True,0.9211956521739131
+R2-noExtent,150,sigma=m,CMN (Zhu q),0,SEKER,True,0.926605504587156
+R2-noExtent,150,sigma=m,CMN (Zhu q),0,SIRA,True,0.7914438502673797
+R2-noExtent,150,sigma=m,CMN (Zhu q),1,BARBUNYA,True,0.6807817589576547
+R2-noExtent,150,sigma=m,CMN (Zhu q),1,BOMBAY,True,1.0
+R2-noExtent,150,sigma=m,CMN (Zhu q),1,CALI,True,0.9427710843373494
+R2-noExtent,150,sigma=m,CMN (Zhu q),1,DERMASON,True,0.9478873239436619
+R2-noExtent,150,sigma=m,CMN (Zhu q),1,HOROZ,True,0.9095744680851063
+R2-noExtent,150,sigma=m,CMN (Zhu q),1,SEKER,True,0.9411764705882353
+R2-noExtent,150,sigma=m,CMN (Zhu q),1,SIRA,True,0.7077464788732394
+R2-noExtent,150,sigma=m,CMN (Zhu q),2,BARBUNYA,True,0.9158249158249159
+R2-noExtent,150,sigma=m,CMN (Zhu q),2,BOMBAY,True,1.0
+R2-noExtent,150,sigma=m,CMN (Zhu q),2,CALI,True,0.8914956011730205
+R2-noExtent,150,sigma=m,CMN (Zhu q),2,DERMASON,True,0.8708333333333333
+R2-noExtent,150,sigma=m,CMN (Zhu q),2,HOROZ,True,0.9316939890710383
+R2-noExtent,150,sigma=m,CMN (Zhu q),2,SEKER,True,0.9221967963386728
+R2-noExtent,150,sigma=m,CMN (Zhu q),2,SIRA,True,0.8888888888888888
+R2-noExtent,150,sigma=m,CMN (Zhu q),3,BARBUNYA,True,0.9413793103448276
+R2-noExtent,150,sigma=m,CMN (Zhu q),3,BOMBAY,True,1.0
+R2-noExtent,150,sigma=m,CMN (Zhu q),3,CALI,True,0.8563049853372434
+R2-noExtent,150,sigma=m,CMN (Zhu q),3,DERMASON,True,0.8769017980636238
+R2-noExtent,150,sigma=m,CMN (Zhu q),3,HOROZ,True,0.9264305177111717
+R2-noExtent,150,sigma=m,CMN (Zhu q),3,SEKER,True,0.8929384965831435
+R2-noExtent,150,sigma=m,CMN (Zhu q),3,SIRA,True,0.8535714285714285
+R2-noExtent,150,sigma=m,CMN (Zhu q),4,BARBUNYA,True,0.88
+R2-noExtent,150,sigma=m,CMN (Zhu q),4,BOMBAY,True,1.0
+R2-noExtent,150,sigma=m,CMN (Zhu q),4,CALI,True,0.9029411764705882
+R2-noExtent,150,sigma=m,CMN (Zhu q),4,DERMASON,True,0.8347222222222223
+R2-noExtent,150,sigma=m,CMN (Zhu q),4,HOROZ,True,0.9220430107526881
+R2-noExtent,150,sigma=m,CMN (Zhu q),4,SEKER,True,0.9264367816091954
+R2-noExtent,150,sigma=m,CMN (Zhu q),4,SIRA,True,0.927797833935018
+R2-noExtent,150,sigma_H,harmonic,0,BARBUNYA,False,nan
+R2-noExtent,150,sigma_H,harmonic,0,BOMBAY,False,nan
+R2-noExtent,150,sigma_H,harmonic,0,CALI,False,nan
+R2-noExtent,150,sigma_H,harmonic,0,DERMASON,False,nan
+R2-noExtent,150,sigma_H,harmonic,0,HOROZ,False,nan
+R2-noExtent,150,sigma_H,harmonic,0,SEKER,False,nan
+R2-noExtent,150,sigma_H,harmonic,0,SIRA,False,nan
+R2-noExtent,150,sigma_H,harmonic,1,BARBUNYA,False,nan
+R2-noExtent,150,sigma_H,harmonic,1,BOMBAY,False,nan
+R2-noExtent,150,sigma_H,harmonic,1,CALI,False,nan
+R2-noExtent,150,sigma_H,harmonic,1,DERMASON,False,nan
+R2-noExtent,150,sigma_H,harmonic,1,HOROZ,False,nan
+R2-noExtent,150,sigma_H,harmonic,1,SEKER,False,nan
+R2-noExtent,150,sigma_H,harmonic,1,SIRA,False,nan
+R2-noExtent,150,sigma_H,harmonic,2,BARBUNYA,False,nan
+R2-noExtent,150,sigma_H,harmonic,2,BOMBAY,False,nan
+R2-noExtent,150,sigma_H,harmonic,2,CALI,False,nan
+R2-noExtent,150,sigma_H,harmonic,2,DERMASON,False,nan
+R2-noExtent,150,sigma_H,harmonic,2,HOROZ,False,nan
+R2-noExtent,150,sigma_H,harmonic,2,SEKER,False,nan
+R2-noExtent,150,sigma_H,harmonic,2,SIRA,False,nan
+R2-noExtent,150,sigma_H,harmonic,3,BARBUNYA,True,0.896551724137931
+R2-noExtent,150,sigma_H,harmonic,3,BOMBAY,True,1.0
+R2-noExtent,150,sigma_H,harmonic,3,CALI,True,0.9032258064516129
+R2-noExtent,150,sigma_H,harmonic,3,DERMASON,True,0.8865836791147994
+R2-noExtent,150,sigma_H,harmonic,3,HOROZ,True,0.9100817438692098
+R2-noExtent,150,sigma_H,harmonic,3,SEKER,True,0.89749430523918
+R2-noExtent,150,sigma_H,harmonic,3,SIRA,True,0.8482142857142857
+R2-noExtent,150,sigma_H,harmonic,4,BARBUNYA,False,nan
+R2-noExtent,150,sigma_H,harmonic,4,BOMBAY,False,nan
+R2-noExtent,150,sigma_H,harmonic,4,CALI,False,nan
+R2-noExtent,150,sigma_H,harmonic,4,DERMASON,False,nan
+R2-noExtent,150,sigma_H,harmonic,4,HOROZ,False,nan
+R2-noExtent,150,sigma_H,harmonic,4,SEKER,False,nan
+R2-noExtent,150,sigma_H,harmonic,4,SIRA,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),0,BARBUNYA,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),0,BOMBAY,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),0,CALI,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),0,DERMASON,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),0,HOROZ,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),0,SEKER,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),0,SIRA,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),1,BARBUNYA,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),1,BOMBAY,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),1,CALI,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),1,DERMASON,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),1,HOROZ,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),1,SEKER,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),1,SIRA,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),2,BARBUNYA,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),2,BOMBAY,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),2,CALI,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),2,DERMASON,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),2,HOROZ,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),2,SEKER,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),2,SIRA,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),3,BARBUNYA,True,0.9413793103448276
+R2-noExtent,150,sigma_H,CMN (Zhu q),3,BOMBAY,True,1.0
+R2-noExtent,150,sigma_H,CMN (Zhu q),3,CALI,True,0.8563049853372434
+R2-noExtent,150,sigma_H,CMN (Zhu q),3,DERMASON,True,0.8769017980636238
+R2-noExtent,150,sigma_H,CMN (Zhu q),3,HOROZ,True,0.9264305177111717
+R2-noExtent,150,sigma_H,CMN (Zhu q),3,SEKER,True,0.8929384965831435
+R2-noExtent,150,sigma_H,CMN (Zhu q),3,SIRA,True,0.8535714285714285
+R2-noExtent,150,sigma_H,CMN (Zhu q),4,BARBUNYA,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),4,BOMBAY,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),4,CALI,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),4,DERMASON,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),4,HOROZ,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),4,SEKER,False,nan
+R2-noExtent,150,sigma_H,CMN (Zhu q),4,SIRA,False,nan
+R2-noExtent,150,ZGL learned,harmonic,0,BARBUNYA,True,0.8778877887788779
+R2-noExtent,150,ZGL learned,harmonic,0,BOMBAY,True,1.0
+R2-noExtent,150,ZGL learned,harmonic,0,CALI,True,0.9152046783625731
+R2-noExtent,150,ZGL learned,harmonic,0,DERMASON,True,0.9352112676056338
+R2-noExtent,150,ZGL learned,harmonic,0,HOROZ,True,0.9103260869565217
+R2-noExtent,150,ZGL learned,harmonic,0,SEKER,True,0.9380733944954128
+R2-noExtent,150,ZGL learned,harmonic,0,SIRA,True,0.8092691622103387
+R2-noExtent,150,ZGL learned,harmonic,1,BARBUNYA,True,0.762214983713355
+R2-noExtent,150,ZGL learned,harmonic,1,BOMBAY,True,1.0
+R2-noExtent,150,ZGL learned,harmonic,1,CALI,True,0.9608433734939759
+R2-noExtent,150,ZGL learned,harmonic,1,DERMASON,True,0.9436619718309859
+R2-noExtent,150,ZGL learned,harmonic,1,HOROZ,True,0.925531914893617
+R2-noExtent,150,ZGL learned,harmonic,1,SEKER,True,0.9270588235294117
+R2-noExtent,150,ZGL learned,harmonic,1,SIRA,True,0.8257042253521126
+R2-noExtent,150,ZGL learned,harmonic,2,BARBUNYA,True,0.8922558922558923
+R2-noExtent,150,ZGL learned,harmonic,2,BOMBAY,True,1.0
+R2-noExtent,150,ZGL learned,harmonic,2,CALI,True,0.9266862170087976
+R2-noExtent,150,ZGL learned,harmonic,2,DERMASON,True,0.8847222222222222
+R2-noExtent,150,ZGL learned,harmonic,2,HOROZ,True,0.9180327868852459
+R2-noExtent,150,ZGL learned,harmonic,2,SEKER,True,0.931350114416476
+R2-noExtent,150,ZGL learned,harmonic,2,SIRA,True,0.899641577060932
+R2-noExtent,150,ZGL learned,harmonic,3,BARBUNYA,True,0.8689655172413793
+R2-noExtent,150,ZGL learned,harmonic,3,BOMBAY,True,1.0
+R2-noExtent,150,ZGL learned,harmonic,3,CALI,True,0.9149560117302052
+R2-noExtent,150,ZGL learned,harmonic,3,DERMASON,True,0.8879668049792531
+R2-noExtent,150,ZGL learned,harmonic,3,HOROZ,True,0.9182561307901907
+R2-noExtent,150,ZGL learned,harmonic,3,SEKER,True,0.9111617312072893
+R2-noExtent,150,ZGL learned,harmonic,3,SIRA,True,0.8678571428571429
+R2-noExtent,150,ZGL learned,harmonic,4,BARBUNYA,True,0.8566666666666667
+R2-noExtent,150,ZGL learned,harmonic,4,BOMBAY,True,1.0
+R2-noExtent,150,ZGL learned,harmonic,4,CALI,True,0.9323529411764706
+R2-noExtent,150,ZGL learned,harmonic,4,DERMASON,True,0.8347222222222223
+R2-noExtent,150,ZGL learned,harmonic,4,HOROZ,True,0.9166666666666666
+R2-noExtent,150,ZGL learned,harmonic,4,SEKER,True,0.9356321839080459
+R2-noExtent,150,ZGL learned,harmonic,4,SIRA,True,0.944043321299639
+R2-noExtent,150,ZGL learned,CMN (Zhu q),0,BARBUNYA,True,0.8745874587458746
+R2-noExtent,150,ZGL learned,CMN (Zhu q),0,BOMBAY,True,1.0
+R2-noExtent,150,ZGL learned,CMN (Zhu q),0,CALI,True,0.8888888888888888
+R2-noExtent,150,ZGL learned,CMN (Zhu q),0,DERMASON,True,0.9380281690140845
+R2-noExtent,150,ZGL learned,CMN (Zhu q),0,HOROZ,True,0.9320652173913043
+R2-noExtent,150,ZGL learned,CMN (Zhu q),0,SEKER,True,0.9380733944954128
+R2-noExtent,150,ZGL learned,CMN (Zhu q),0,SIRA,True,0.8092691622103387
+R2-noExtent,150,ZGL learned,CMN (Zhu q),1,BARBUNYA,True,0.742671009771987
+R2-noExtent,150,ZGL learned,CMN (Zhu q),1,BOMBAY,True,1.0
+R2-noExtent,150,ZGL learned,CMN (Zhu q),1,CALI,True,0.9608433734939759
+R2-noExtent,150,ZGL learned,CMN (Zhu q),1,DERMASON,True,0.9577464788732394
+R2-noExtent,150,ZGL learned,CMN (Zhu q),1,HOROZ,True,0.9281914893617021
+R2-noExtent,150,ZGL learned,CMN (Zhu q),1,SEKER,True,0.9341176470588235
+R2-noExtent,150,ZGL learned,CMN (Zhu q),1,SIRA,True,0.7640845070422535
+R2-noExtent,150,ZGL learned,CMN (Zhu q),2,BARBUNYA,True,0.898989898989899
+R2-noExtent,150,ZGL learned,CMN (Zhu q),2,BOMBAY,True,1.0
+R2-noExtent,150,ZGL learned,CMN (Zhu q),2,CALI,True,0.8973607038123167
+R2-noExtent,150,ZGL learned,CMN (Zhu q),2,DERMASON,True,0.8763888888888889
+R2-noExtent,150,ZGL learned,CMN (Zhu q),2,HOROZ,True,0.9289617486338798
+R2-noExtent,150,ZGL learned,CMN (Zhu q),2,SEKER,True,0.931350114416476
+R2-noExtent,150,ZGL learned,CMN (Zhu q),2,SIRA,True,0.910394265232975
+R2-noExtent,150,ZGL learned,CMN (Zhu q),3,BARBUNYA,True,0.9137931034482759
+R2-noExtent,150,ZGL learned,CMN (Zhu q),3,BOMBAY,True,1.0
+R2-noExtent,150,ZGL learned,CMN (Zhu q),3,CALI,True,0.8592375366568915
+R2-noExtent,150,ZGL learned,CMN (Zhu q),3,DERMASON,True,0.8699861687413555
+R2-noExtent,150,ZGL learned,CMN (Zhu q),3,HOROZ,True,0.9373297002724795
+R2-noExtent,150,ZGL learned,CMN (Zhu q),3,SEKER,True,0.9066059225512528
+R2-noExtent,150,ZGL learned,CMN (Zhu q),3,SIRA,True,0.8875
+R2-noExtent,150,ZGL learned,CMN (Zhu q),4,BARBUNYA,True,0.8733333333333333
+R2-noExtent,150,ZGL learned,CMN (Zhu q),4,BOMBAY,True,1.0
+R2-noExtent,150,ZGL learned,CMN (Zhu q),4,CALI,True,0.9088235294117647
+R2-noExtent,150,ZGL learned,CMN (Zhu q),4,DERMASON,True,0.8430555555555556
+R2-noExtent,150,ZGL learned,CMN (Zhu q),4,HOROZ,True,0.9247311827956989
+R2-noExtent,150,ZGL learned,CMN (Zhu q),4,SEKER,True,0.9356321839080459
+R2-noExtent,150,ZGL learned,CMN (Zhu q),4,SIRA,True,0.9350180505415162
+R2-noExtent,150,scale-free equal,harmonic,0,BARBUNYA,True,0.8745874587458746
+R2-noExtent,150,scale-free equal,harmonic,0,BOMBAY,True,1.0
+R2-noExtent,150,scale-free equal,harmonic,0,CALI,True,0.9093567251461988
+R2-noExtent,150,scale-free equal,harmonic,0,DERMASON,True,0.9267605633802817
+R2-noExtent,150,scale-free equal,harmonic,0,HOROZ,True,0.8858695652173914
+R2-noExtent,150,scale-free equal,harmonic,0,SEKER,True,0.9288990825688074
+R2-noExtent,150,scale-free equal,harmonic,0,SIRA,True,0.7896613190730838
+R2-noExtent,150,scale-free equal,harmonic,1,BARBUNYA,True,0.749185667752443
+R2-noExtent,150,scale-free equal,harmonic,1,BOMBAY,True,1.0
+R2-noExtent,150,scale-free equal,harmonic,1,CALI,True,0.9427710843373494
+R2-noExtent,150,scale-free equal,harmonic,1,DERMASON,True,0.9380281690140845
+R2-noExtent,150,scale-free equal,harmonic,1,HOROZ,True,0.9175531914893617
+R2-noExtent,150,scale-free equal,harmonic,1,SEKER,True,0.9176470588235294
+R2-noExtent,150,scale-free equal,harmonic,1,SIRA,True,0.7799295774647887
+R2-noExtent,150,scale-free equal,harmonic,2,BARBUNYA,True,0.9023569023569024
+R2-noExtent,150,scale-free equal,harmonic,2,BOMBAY,True,1.0
+R2-noExtent,150,scale-free equal,harmonic,2,CALI,True,0.906158357771261
+R2-noExtent,150,scale-free equal,harmonic,2,DERMASON,True,0.8680555555555556
+R2-noExtent,150,scale-free equal,harmonic,2,HOROZ,True,0.9234972677595629
+R2-noExtent,150,scale-free equal,harmonic,2,SEKER,True,0.9221967963386728
+R2-noExtent,150,scale-free equal,harmonic,2,SIRA,True,0.8924731182795699
+R2-noExtent,150,scale-free equal,harmonic,3,BARBUNYA,True,0.9172413793103448
+R2-noExtent,150,scale-free equal,harmonic,3,BOMBAY,True,1.0
+R2-noExtent,150,scale-free equal,harmonic,3,CALI,True,0.8944281524926686
+R2-noExtent,150,scale-free equal,harmonic,3,DERMASON,True,0.8810511756569848
+R2-noExtent,150,scale-free equal,harmonic,3,HOROZ,True,0.9182561307901907
+R2-noExtent,150,scale-free equal,harmonic,3,SEKER,True,0.8997722095671982
+R2-noExtent,150,scale-free equal,harmonic,3,SIRA,True,0.8517857142857143
+R2-noExtent,150,scale-free equal,harmonic,4,BARBUNYA,True,0.87
+R2-noExtent,150,scale-free equal,harmonic,4,BOMBAY,True,1.0
+R2-noExtent,150,scale-free equal,harmonic,4,CALI,True,0.9117647058823529
+R2-noExtent,150,scale-free equal,harmonic,4,DERMASON,True,0.8152777777777778
+R2-noExtent,150,scale-free equal,harmonic,4,HOROZ,True,0.9193548387096774
+R2-noExtent,150,scale-free equal,harmonic,4,SEKER,True,0.9264367816091954
+R2-noExtent,150,scale-free equal,harmonic,4,SIRA,True,0.9404332129963899
+R2-noExtent,150,scale-free equal,CMN (Zhu q),0,BARBUNYA,True,0.8877887788778878
+R2-noExtent,150,scale-free equal,CMN (Zhu q),0,BOMBAY,True,1.0
+R2-noExtent,150,scale-free equal,CMN (Zhu q),0,CALI,True,0.8567251461988304
+R2-noExtent,150,scale-free equal,CMN (Zhu q),0,DERMASON,True,0.9380281690140845
+R2-noExtent,150,scale-free equal,CMN (Zhu q),0,HOROZ,True,0.9266304347826086
+R2-noExtent,150,scale-free equal,CMN (Zhu q),0,SEKER,True,0.926605504587156
+R2-noExtent,150,scale-free equal,CMN (Zhu q),0,SIRA,True,0.7700534759358288
+R2-noExtent,150,scale-free equal,CMN (Zhu q),1,BARBUNYA,True,0.6905537459283387
+R2-noExtent,150,scale-free equal,CMN (Zhu q),1,BOMBAY,True,1.0
+R2-noExtent,150,scale-free equal,CMN (Zhu q),1,CALI,True,0.9487951807228916
+R2-noExtent,150,scale-free equal,CMN (Zhu q),1,DERMASON,True,0.9492957746478873
+R2-noExtent,150,scale-free equal,CMN (Zhu q),1,HOROZ,True,0.9122340425531915
+R2-noExtent,150,scale-free equal,CMN (Zhu q),1,SEKER,True,0.9364705882352942
+R2-noExtent,150,scale-free equal,CMN (Zhu q),1,SIRA,True,0.6866197183098591
+R2-noExtent,150,scale-free equal,CMN (Zhu q),2,BARBUNYA,True,0.9158249158249159
+R2-noExtent,150,scale-free equal,CMN (Zhu q),2,BOMBAY,True,1.0
+R2-noExtent,150,scale-free equal,CMN (Zhu q),2,CALI,True,0.8504398826979472
+R2-noExtent,150,scale-free equal,CMN (Zhu q),2,DERMASON,True,0.8694444444444445
+R2-noExtent,150,scale-free equal,CMN (Zhu q),2,HOROZ,True,0.9617486338797814
+R2-noExtent,150,scale-free equal,CMN (Zhu q),2,SEKER,True,0.919908466819222
+R2-noExtent,150,scale-free equal,CMN (Zhu q),2,SIRA,True,0.8888888888888888
+R2-noExtent,150,scale-free equal,CMN (Zhu q),3,BARBUNYA,True,0.9448275862068966
+R2-noExtent,150,scale-free equal,CMN (Zhu q),3,BOMBAY,True,1.0
+R2-noExtent,150,scale-free equal,CMN (Zhu q),3,CALI,True,0.8211143695014663
+R2-noExtent,150,scale-free equal,CMN (Zhu q),3,DERMASON,True,0.8741355463347165
+R2-noExtent,150,scale-free equal,CMN (Zhu q),3,HOROZ,True,0.9318801089918256
+R2-noExtent,150,scale-free equal,CMN (Zhu q),3,SEKER,True,0.8952164009111617
+R2-noExtent,150,scale-free equal,CMN (Zhu q),3,SIRA,True,0.8607142857142858
+R2-noExtent,150,scale-free equal,CMN (Zhu q),4,BARBUNYA,True,0.89
+R2-noExtent,150,scale-free equal,CMN (Zhu q),4,BOMBAY,True,1.0
+R2-noExtent,150,scale-free equal,CMN (Zhu q),4,CALI,True,0.9
+R2-noExtent,150,scale-free equal,CMN (Zhu q),4,DERMASON,True,0.8347222222222223
+R2-noExtent,150,scale-free equal,CMN (Zhu q),4,HOROZ,True,0.9274193548387096
+R2-noExtent,150,scale-free equal,CMN (Zhu q),4,SEKER,True,0.9264367816091954
+R2-noExtent,150,scale-free equal,CMN (Zhu q),4,SIRA,True,0.9350180505415162
+R2-noExtent,150,scale-free learned,harmonic,0,BARBUNYA,True,0.9075907590759076
+R2-noExtent,150,scale-free learned,harmonic,0,BOMBAY,True,1.0
+R2-noExtent,150,scale-free learned,harmonic,0,CALI,True,0.9093567251461988
+R2-noExtent,150,scale-free learned,harmonic,0,DERMASON,True,0.9394366197183098
+R2-noExtent,150,scale-free learned,harmonic,0,HOROZ,True,0.9130434782608695
+R2-noExtent,150,scale-free learned,harmonic,0,SEKER,True,0.9403669724770642
+R2-noExtent,150,scale-free learned,harmonic,0,SIRA,True,0.8003565062388592
+R2-noExtent,150,scale-free learned,harmonic,1,BARBUNYA,True,0.752442996742671
+R2-noExtent,150,scale-free learned,harmonic,1,BOMBAY,True,1.0
+R2-noExtent,150,scale-free learned,harmonic,1,CALI,True,0.9518072289156626
+R2-noExtent,150,scale-free learned,harmonic,1,DERMASON,True,0.9464788732394366
+R2-noExtent,150,scale-free learned,harmonic,1,HOROZ,True,0.9308510638297872
+R2-noExtent,150,scale-free learned,harmonic,1,SEKER,True,0.9270588235294117
+R2-noExtent,150,scale-free learned,harmonic,1,SIRA,True,0.7992957746478874
+R2-noExtent,150,scale-free learned,harmonic,2,BARBUNYA,True,0.9124579124579124
+R2-noExtent,150,scale-free learned,harmonic,2,BOMBAY,True,1.0
+R2-noExtent,150,scale-free learned,harmonic,2,CALI,True,0.9090909090909091
+R2-noExtent,150,scale-free learned,harmonic,2,DERMASON,True,0.8777777777777778
+R2-noExtent,150,scale-free learned,harmonic,2,HOROZ,True,0.9371584699453552
+R2-noExtent,150,scale-free learned,harmonic,2,SEKER,True,0.931350114416476
+R2-noExtent,150,scale-free learned,harmonic,2,SIRA,True,0.8960573476702509
+R2-noExtent,150,scale-free learned,harmonic,3,BARBUNYA,True,0.9103448275862069
+R2-noExtent,150,scale-free learned,harmonic,3,BOMBAY,True,1.0
+R2-noExtent,150,scale-free learned,harmonic,3,CALI,True,0.8914956011730205
+R2-noExtent,150,scale-free learned,harmonic,3,DERMASON,True,0.8782849239280774
+R2-noExtent,150,scale-free learned,harmonic,3,HOROZ,True,0.9400544959128065
+R2-noExtent,150,scale-free learned,harmonic,3,SEKER,True,0.9111617312072893
+R2-noExtent,150,scale-free learned,harmonic,3,SIRA,True,0.8660714285714286
+R2-noExtent,150,scale-free learned,harmonic,4,BARBUNYA,True,0.89
+R2-noExtent,150,scale-free learned,harmonic,4,BOMBAY,True,1.0
+R2-noExtent,150,scale-free learned,harmonic,4,CALI,True,0.9235294117647059
+R2-noExtent,150,scale-free learned,harmonic,4,DERMASON,True,0.8236111111111111
+R2-noExtent,150,scale-free learned,harmonic,4,HOROZ,True,0.9301075268817204
+R2-noExtent,150,scale-free learned,harmonic,4,SEKER,True,0.9379310344827586
+R2-noExtent,150,scale-free learned,harmonic,4,SIRA,True,0.9494584837545126
+R2-noExtent,150,scale-free learned,CMN (Zhu q),0,BARBUNYA,True,0.9075907590759076
+R2-noExtent,150,scale-free learned,CMN (Zhu q),0,BOMBAY,True,1.0
+R2-noExtent,150,scale-free learned,CMN (Zhu q),0,CALI,True,0.8771929824561403
+R2-noExtent,150,scale-free learned,CMN (Zhu q),0,DERMASON,True,0.9450704225352112
+R2-noExtent,150,scale-free learned,CMN (Zhu q),0,HOROZ,True,0.9320652173913043
+R2-noExtent,150,scale-free learned,CMN (Zhu q),0,SEKER,True,0.9403669724770642
+R2-noExtent,150,scale-free learned,CMN (Zhu q),0,SIRA,True,0.7896613190730838
+R2-noExtent,150,scale-free learned,CMN (Zhu q),1,BARBUNYA,True,0.7133550488599348
+R2-noExtent,150,scale-free learned,CMN (Zhu q),1,BOMBAY,True,1.0
+R2-noExtent,150,scale-free learned,CMN (Zhu q),1,CALI,True,0.9608433734939759
+R2-noExtent,150,scale-free learned,CMN (Zhu q),1,DERMASON,True,0.9549295774647887
+R2-noExtent,150,scale-free learned,CMN (Zhu q),1,HOROZ,True,0.9308510638297872
+R2-noExtent,150,scale-free learned,CMN (Zhu q),1,SEKER,True,0.9411764705882353
+R2-noExtent,150,scale-free learned,CMN (Zhu q),1,SIRA,True,0.7394366197183099
+R2-noExtent,150,scale-free learned,CMN (Zhu q),2,BARBUNYA,True,0.9259259259259259
+R2-noExtent,150,scale-free learned,CMN (Zhu q),2,BOMBAY,True,1.0
+R2-noExtent,150,scale-free learned,CMN (Zhu q),2,CALI,True,0.8709677419354839
+R2-noExtent,150,scale-free learned,CMN (Zhu q),2,DERMASON,True,0.8722222222222222
+R2-noExtent,150,scale-free learned,CMN (Zhu q),2,HOROZ,True,0.9480874316939891
+R2-noExtent,150,scale-free learned,CMN (Zhu q),2,SEKER,True,0.931350114416476
+R2-noExtent,150,scale-free learned,CMN (Zhu q),2,SIRA,True,0.8960573476702509
+R2-noExtent,150,scale-free learned,CMN (Zhu q),3,BARBUNYA,True,0.9310344827586207
+R2-noExtent,150,scale-free learned,CMN (Zhu q),3,BOMBAY,True,1.0
+R2-noExtent,150,scale-free learned,CMN (Zhu q),3,CALI,True,0.8211143695014663
+R2-noExtent,150,scale-free learned,CMN (Zhu q),3,DERMASON,True,0.8755186721991701
+R2-noExtent,150,scale-free learned,CMN (Zhu q),3,HOROZ,True,0.9482288828337875
+R2-noExtent,150,scale-free learned,CMN (Zhu q),3,SEKER,True,0.9020501138952164
+R2-noExtent,150,scale-free learned,CMN (Zhu q),3,SIRA,True,0.8767857142857143
+R2-noExtent,150,scale-free learned,CMN (Zhu q),4,BARBUNYA,True,0.9
+R2-noExtent,150,scale-free learned,CMN (Zhu q),4,BOMBAY,True,1.0
+R2-noExtent,150,scale-free learned,CMN (Zhu q),4,CALI,True,0.9147058823529411
+R2-noExtent,150,scale-free learned,CMN (Zhu q),4,DERMASON,True,0.8416666666666667
+R2-noExtent,150,scale-free learned,CMN (Zhu q),4,HOROZ,True,0.9408602150537635
+R2-noExtent,150,scale-free learned,CMN (Zhu q),4,SEKER,True,0.9379310344827586
+R2-noExtent,150,scale-free learned,CMN (Zhu q),4,SIRA,True,0.944043321299639
+R2,35,sigma=m,harmonic,0,BARBUNYA,True,0.27070063694267515
+R2,35,sigma=m,harmonic,0,BOMBAY,True,0.9912280701754386
+R2,35,sigma=m,harmonic,0,CALI,True,0.9051724137931034
+R2,35,sigma=m,harmonic,0,DERMASON,True,0.9637096774193549
+R2,35,sigma=m,harmonic,0,HOROZ,True,0.8505154639175257
+R2,35,sigma=m,harmonic,0,SEKER,True,0.926829268292683
+R2,35,sigma=m,harmonic,0,SIRA,True,0.11643835616438356
+R2,35,sigma=m,harmonic,1,BARBUNYA,True,0.13333333333333333
+R2,35,sigma=m,harmonic,1,BOMBAY,True,0.9646017699115044
+R2,35,sigma=m,harmonic,1,CALI,True,0.7867435158501441
+R2,35,sigma=m,harmonic,1,DERMASON,True,0.9946018893387314
+R2,35,sigma=m,harmonic,1,HOROZ,True,0.6153846153846154
+R2,35,sigma=m,harmonic,1,SEKER,True,0.8866666666666667
+R2,35,sigma=m,harmonic,1,SIRA,True,0.0
+R2,35,sigma=m,harmonic,2,BARBUNYA,True,0.8090614886731392
+R2,35,sigma=m,harmonic,2,BOMBAY,True,0.9911504424778761
+R2,35,sigma=m,harmonic,2,CALI,True,0.86
+R2,35,sigma=m,harmonic,2,DERMASON,True,0.8451268357810414
+R2,35,sigma=m,harmonic,2,HOROZ,True,0.2743589743589744
+R2,35,sigma=m,harmonic,2,SEKER,True,0.9377777777777778
+R2,35,sigma=m,harmonic,2,SIRA,True,0.7628865979381443
+R2,35,sigma=m,harmonic,3,BARBUNYA,True,0.6141479099678456
+R2,35,sigma=m,harmonic,3,BOMBAY,True,0.9910714285714286
+R2,35,sigma=m,harmonic,3,CALI,True,0.7285714285714285
+R2,35,sigma=m,harmonic,3,DERMASON,True,0.0855614973262032
+R2,35,sigma=m,harmonic,3,HOROZ,True,0.5333333333333333
+R2,35,sigma=m,harmonic,3,SEKER,True,0.9420935412026726
+R2,35,sigma=m,harmonic,3,SIRA,True,0.9639794168096055
+R2,35,sigma=m,harmonic,4,BARBUNYA,True,0.041401273885350316
+R2,35,sigma=m,harmonic,4,BOMBAY,True,1.0
+R2,35,sigma=m,harmonic,4,CALI,True,0.9511494252873564
+R2,35,sigma=m,harmonic,4,DERMASON,True,0.9478609625668449
+R2,35,sigma=m,harmonic,4,HOROZ,True,0.8010335917312662
+R2,35,sigma=m,harmonic,4,SEKER,True,0.9530201342281879
+R2,35,sigma=m,harmonic,4,SIRA,True,0.052901023890784986
+R2,35,sigma=m,CMN (Zhu q),0,BARBUNYA,True,0.6242038216560509
+R2,35,sigma=m,CMN (Zhu q),0,BOMBAY,True,0.9912280701754386
+R2,35,sigma=m,CMN (Zhu q),0,CALI,True,0.9195402298850575
+R2,35,sigma=m,CMN (Zhu q),0,DERMASON,True,0.9381720430107527
+R2,35,sigma=m,CMN (Zhu q),0,HOROZ,True,0.8634020618556701
+R2,35,sigma=m,CMN (Zhu q),0,SEKER,True,0.926829268292683
+R2,35,sigma=m,CMN (Zhu q),0,SIRA,True,0.2688356164383562
+R2,35,sigma=m,CMN (Zhu q),1,BARBUNYA,True,0.46984126984126984
+R2,35,sigma=m,CMN (Zhu q),1,BOMBAY,True,0.9911504424778761
+R2,35,sigma=m,CMN (Zhu q),1,CALI,True,0.9164265129682997
+R2,35,sigma=m,CMN (Zhu q),1,DERMASON,True,0.9865047233468286
+R2,35,sigma=m,CMN (Zhu q),1,HOROZ,True,0.7717948717948718
+R2,35,sigma=m,CMN (Zhu q),1,SEKER,True,0.9133333333333333
+R2,35,sigma=m,CMN (Zhu q),1,SIRA,True,0.018739352640545145
+R2,35,sigma=m,CMN (Zhu q),2,BARBUNYA,True,0.912621359223301
+R2,35,sigma=m,CMN (Zhu q),2,BOMBAY,True,1.0
+R2,35,sigma=m,CMN (Zhu q),2,CALI,True,0.5371428571428571
+R2,35,sigma=m,CMN (Zhu q),2,DERMASON,True,0.6688918558077437
+R2,35,sigma=m,CMN (Zhu q),2,HOROZ,True,0.8692307692307693
+R2,35,sigma=m,CMN (Zhu q),2,SEKER,True,0.9466666666666667
+R2,35,sigma=m,CMN (Zhu q),2,SIRA,True,0.8625429553264605
+R2,35,sigma=m,CMN (Zhu q),3,BARBUNYA,True,0.8681672025723473
+R2,35,sigma=m,CMN (Zhu q),3,BOMBAY,True,1.0
+R2,35,sigma=m,CMN (Zhu q),3,CALI,True,0.8657142857142858
+R2,35,sigma=m,CMN (Zhu q),3,DERMASON,True,0.8529411764705882
+R2,35,sigma=m,CMN (Zhu q),3,HOROZ,True,0.7487179487179487
+R2,35,sigma=m,CMN (Zhu q),3,SEKER,True,0.9443207126948775
+R2,35,sigma=m,CMN (Zhu q),3,SIRA,True,0.8130360205831904
+R2,35,sigma=m,CMN (Zhu q),4,BARBUNYA,True,0.410828025477707
+R2,35,sigma=m,CMN (Zhu q),4,BOMBAY,True,1.0
+R2,35,sigma=m,CMN (Zhu q),4,CALI,True,0.9454022988505747
+R2,35,sigma=m,CMN (Zhu q),4,DERMASON,True,0.8756684491978609
+R2,35,sigma=m,CMN (Zhu q),4,HOROZ,True,0.9043927648578811
+R2,35,sigma=m,CMN (Zhu q),4,SEKER,True,0.9664429530201343
+R2,35,sigma=m,CMN (Zhu q),4,SIRA,True,0.08361774744027303
+R2,35,sigma_H,harmonic,0,BARBUNYA,False,nan
+R2,35,sigma_H,harmonic,0,BOMBAY,False,nan
+R2,35,sigma_H,harmonic,0,CALI,False,nan
+R2,35,sigma_H,harmonic,0,DERMASON,False,nan
+R2,35,sigma_H,harmonic,0,HOROZ,False,nan
+R2,35,sigma_H,harmonic,0,SEKER,False,nan
+R2,35,sigma_H,harmonic,0,SIRA,False,nan
+R2,35,sigma_H,harmonic,1,BARBUNYA,False,nan
+R2,35,sigma_H,harmonic,1,BOMBAY,False,nan
+R2,35,sigma_H,harmonic,1,CALI,False,nan
+R2,35,sigma_H,harmonic,1,DERMASON,False,nan
+R2,35,sigma_H,harmonic,1,HOROZ,False,nan
+R2,35,sigma_H,harmonic,1,SEKER,False,nan
+R2,35,sigma_H,harmonic,1,SIRA,False,nan
+R2,35,sigma_H,harmonic,2,BARBUNYA,False,nan
+R2,35,sigma_H,harmonic,2,BOMBAY,False,nan
+R2,35,sigma_H,harmonic,2,CALI,False,nan
+R2,35,sigma_H,harmonic,2,DERMASON,False,nan
+R2,35,sigma_H,harmonic,2,HOROZ,False,nan
+R2,35,sigma_H,harmonic,2,SEKER,False,nan
+R2,35,sigma_H,harmonic,2,SIRA,False,nan
+R2,35,sigma_H,harmonic,3,BARBUNYA,False,nan
+R2,35,sigma_H,harmonic,3,BOMBAY,False,nan
+R2,35,sigma_H,harmonic,3,CALI,False,nan
+R2,35,sigma_H,harmonic,3,DERMASON,False,nan
+R2,35,sigma_H,harmonic,3,HOROZ,False,nan
+R2,35,sigma_H,harmonic,3,SEKER,False,nan
+R2,35,sigma_H,harmonic,3,SIRA,False,nan
+R2,35,sigma_H,harmonic,4,BARBUNYA,False,nan
+R2,35,sigma_H,harmonic,4,BOMBAY,False,nan
+R2,35,sigma_H,harmonic,4,CALI,False,nan
+R2,35,sigma_H,harmonic,4,DERMASON,False,nan
+R2,35,sigma_H,harmonic,4,HOROZ,False,nan
+R2,35,sigma_H,harmonic,4,SEKER,False,nan
+R2,35,sigma_H,harmonic,4,SIRA,False,nan
+R2,35,sigma_H,CMN (Zhu q),0,BARBUNYA,False,nan
+R2,35,sigma_H,CMN (Zhu q),0,BOMBAY,False,nan
+R2,35,sigma_H,CMN (Zhu q),0,CALI,False,nan
+R2,35,sigma_H,CMN (Zhu q),0,DERMASON,False,nan
+R2,35,sigma_H,CMN (Zhu q),0,HOROZ,False,nan
+R2,35,sigma_H,CMN (Zhu q),0,SEKER,False,nan
+R2,35,sigma_H,CMN (Zhu q),0,SIRA,False,nan
+R2,35,sigma_H,CMN (Zhu q),1,BARBUNYA,False,nan
+R2,35,sigma_H,CMN (Zhu q),1,BOMBAY,False,nan
+R2,35,sigma_H,CMN (Zhu q),1,CALI,False,nan
+R2,35,sigma_H,CMN (Zhu q),1,DERMASON,False,nan
+R2,35,sigma_H,CMN (Zhu q),1,HOROZ,False,nan
+R2,35,sigma_H,CMN (Zhu q),1,SEKER,False,nan
+R2,35,sigma_H,CMN (Zhu q),1,SIRA,False,nan
+R2,35,sigma_H,CMN (Zhu q),2,BARBUNYA,False,nan
+R2,35,sigma_H,CMN (Zhu q),2,BOMBAY,False,nan
+R2,35,sigma_H,CMN (Zhu q),2,CALI,False,nan
+R2,35,sigma_H,CMN (Zhu q),2,DERMASON,False,nan
+R2,35,sigma_H,CMN (Zhu q),2,HOROZ,False,nan
+R2,35,sigma_H,CMN (Zhu q),2,SEKER,False,nan
+R2,35,sigma_H,CMN (Zhu q),2,SIRA,False,nan
+R2,35,sigma_H,CMN (Zhu q),3,BARBUNYA,False,nan
+R2,35,sigma_H,CMN (Zhu q),3,BOMBAY,False,nan
+R2,35,sigma_H,CMN (Zhu q),3,CALI,False,nan
+R2,35,sigma_H,CMN (Zhu q),3,DERMASON,False,nan
+R2,35,sigma_H,CMN (Zhu q),3,HOROZ,False,nan
+R2,35,sigma_H,CMN (Zhu q),3,SEKER,False,nan
+R2,35,sigma_H,CMN (Zhu q),3,SIRA,False,nan
+R2,35,sigma_H,CMN (Zhu q),4,BARBUNYA,False,nan
+R2,35,sigma_H,CMN (Zhu q),4,BOMBAY,False,nan
+R2,35,sigma_H,CMN (Zhu q),4,CALI,False,nan
+R2,35,sigma_H,CMN (Zhu q),4,DERMASON,False,nan
+R2,35,sigma_H,CMN (Zhu q),4,HOROZ,False,nan
+R2,35,sigma_H,CMN (Zhu q),4,SEKER,False,nan
+R2,35,sigma_H,CMN (Zhu q),4,SIRA,False,nan
+R2,35,ZGL learned,harmonic,0,BARBUNYA,False,nan
+R2,35,ZGL learned,harmonic,0,BOMBAY,False,nan
+R2,35,ZGL learned,harmonic,0,CALI,False,nan
+R2,35,ZGL learned,harmonic,0,DERMASON,False,nan
+R2,35,ZGL learned,harmonic,0,HOROZ,False,nan
+R2,35,ZGL learned,harmonic,0,SEKER,False,nan
+R2,35,ZGL learned,harmonic,0,SIRA,False,nan
+R2,35,ZGL learned,harmonic,1,BARBUNYA,False,nan
+R2,35,ZGL learned,harmonic,1,BOMBAY,False,nan
+R2,35,ZGL learned,harmonic,1,CALI,False,nan
+R2,35,ZGL learned,harmonic,1,DERMASON,False,nan
+R2,35,ZGL learned,harmonic,1,HOROZ,False,nan
+R2,35,ZGL learned,harmonic,1,SEKER,False,nan
+R2,35,ZGL learned,harmonic,1,SIRA,False,nan
+R2,35,ZGL learned,harmonic,2,BARBUNYA,False,nan
+R2,35,ZGL learned,harmonic,2,BOMBAY,False,nan
+R2,35,ZGL learned,harmonic,2,CALI,False,nan
+R2,35,ZGL learned,harmonic,2,DERMASON,False,nan
+R2,35,ZGL learned,harmonic,2,HOROZ,False,nan
+R2,35,ZGL learned,harmonic,2,SEKER,False,nan
+R2,35,ZGL learned,harmonic,2,SIRA,False,nan
+R2,35,ZGL learned,harmonic,3,BARBUNYA,False,nan
+R2,35,ZGL learned,harmonic,3,BOMBAY,False,nan
+R2,35,ZGL learned,harmonic,3,CALI,False,nan
+R2,35,ZGL learned,harmonic,3,DERMASON,False,nan
+R2,35,ZGL learned,harmonic,3,HOROZ,False,nan
+R2,35,ZGL learned,harmonic,3,SEKER,False,nan
+R2,35,ZGL learned,harmonic,3,SIRA,False,nan
+R2,35,ZGL learned,harmonic,4,BARBUNYA,False,nan
+R2,35,ZGL learned,harmonic,4,BOMBAY,False,nan
+R2,35,ZGL learned,harmonic,4,CALI,False,nan
+R2,35,ZGL learned,harmonic,4,DERMASON,False,nan
+R2,35,ZGL learned,harmonic,4,HOROZ,False,nan
+R2,35,ZGL learned,harmonic,4,SEKER,False,nan
+R2,35,ZGL learned,harmonic,4,SIRA,False,nan
+R2,35,ZGL learned,CMN (Zhu q),0,BARBUNYA,False,nan
+R2,35,ZGL learned,CMN (Zhu q),0,BOMBAY,False,nan
+R2,35,ZGL learned,CMN (Zhu q),0,CALI,False,nan
+R2,35,ZGL learned,CMN (Zhu q),0,DERMASON,False,nan
+R2,35,ZGL learned,CMN (Zhu q),0,HOROZ,False,nan
+R2,35,ZGL learned,CMN (Zhu q),0,SEKER,False,nan
+R2,35,ZGL learned,CMN (Zhu q),0,SIRA,False,nan
+R2,35,ZGL learned,CMN (Zhu q),1,BARBUNYA,False,nan
+R2,35,ZGL learned,CMN (Zhu q),1,BOMBAY,False,nan
+R2,35,ZGL learned,CMN (Zhu q),1,CALI,False,nan
+R2,35,ZGL learned,CMN (Zhu q),1,DERMASON,False,nan
+R2,35,ZGL learned,CMN (Zhu q),1,HOROZ,False,nan
+R2,35,ZGL learned,CMN (Zhu q),1,SEKER,False,nan
+R2,35,ZGL learned,CMN (Zhu q),1,SIRA,False,nan
+R2,35,ZGL learned,CMN (Zhu q),2,BARBUNYA,False,nan
+R2,35,ZGL learned,CMN (Zhu q),2,BOMBAY,False,nan
+R2,35,ZGL learned,CMN (Zhu q),2,CALI,False,nan
+R2,35,ZGL learned,CMN (Zhu q),2,DERMASON,False,nan
+R2,35,ZGL learned,CMN (Zhu q),2,HOROZ,False,nan
+R2,35,ZGL learned,CMN (Zhu q),2,SEKER,False,nan
+R2,35,ZGL learned,CMN (Zhu q),2,SIRA,False,nan
+R2,35,ZGL learned,CMN (Zhu q),3,BARBUNYA,False,nan
+R2,35,ZGL learned,CMN (Zhu q),3,BOMBAY,False,nan
+R2,35,ZGL learned,CMN (Zhu q),3,CALI,False,nan
+R2,35,ZGL learned,CMN (Zhu q),3,DERMASON,False,nan
+R2,35,ZGL learned,CMN (Zhu q),3,HOROZ,False,nan
+R2,35,ZGL learned,CMN (Zhu q),3,SEKER,False,nan
+R2,35,ZGL learned,CMN (Zhu q),3,SIRA,False,nan
+R2,35,ZGL learned,CMN (Zhu q),4,BARBUNYA,False,nan
+R2,35,ZGL learned,CMN (Zhu q),4,BOMBAY,False,nan
+R2,35,ZGL learned,CMN (Zhu q),4,CALI,False,nan
+R2,35,ZGL learned,CMN (Zhu q),4,DERMASON,False,nan
+R2,35,ZGL learned,CMN (Zhu q),4,HOROZ,False,nan
+R2,35,ZGL learned,CMN (Zhu q),4,SEKER,False,nan
+R2,35,ZGL learned,CMN (Zhu q),4,SIRA,False,nan
+R2,35,scale-free equal,harmonic,0,BARBUNYA,True,0.3057324840764331
+R2,35,scale-free equal,harmonic,0,BOMBAY,True,0.9912280701754386
+R2,35,scale-free equal,harmonic,0,CALI,True,0.9109195402298851
+R2,35,scale-free equal,harmonic,0,DERMASON,True,0.9663978494623656
+R2,35,scale-free equal,harmonic,0,HOROZ,True,0.8427835051546392
+R2,35,scale-free equal,harmonic,0,SEKER,True,0.9223946784922394
+R2,35,scale-free equal,harmonic,0,SIRA,True,0.1095890410958904
+R2,35,scale-free equal,harmonic,1,BARBUNYA,True,0.0761904761904762
+R2,35,scale-free equal,harmonic,1,BOMBAY,True,0.9911504424778761
+R2,35,scale-free equal,harmonic,1,CALI,True,0.8213256484149856
+R2,35,scale-free equal,harmonic,1,DERMASON,True,0.99055330634278
+R2,35,scale-free equal,harmonic,1,HOROZ,True,0.6358974358974359
+R2,35,scale-free equal,harmonic,1,SEKER,True,0.8711111111111111
+R2,35,scale-free equal,harmonic,1,SIRA,True,0.0
+R2,35,scale-free equal,harmonic,2,BARBUNYA,True,0.8317152103559871
+R2,35,scale-free equal,harmonic,2,BOMBAY,True,1.0
+R2,35,scale-free equal,harmonic,2,CALI,True,0.45714285714285713
+R2,35,scale-free equal,harmonic,2,DERMASON,True,0.7903871829105474
+R2,35,scale-free equal,harmonic,2,HOROZ,True,0.358974358974359
+R2,35,scale-free equal,harmonic,2,SEKER,True,0.94
+R2,35,scale-free equal,harmonic,2,SIRA,True,0.8006872852233677
+R2,35,scale-free equal,harmonic,3,BARBUNYA,True,0.6881028938906752
+R2,35,scale-free equal,harmonic,3,BOMBAY,True,1.0
+R2,35,scale-free equal,harmonic,3,CALI,True,0.6885714285714286
+R2,35,scale-free equal,harmonic,3,DERMASON,True,0.12566844919786097
+R2,35,scale-free equal,harmonic,3,HOROZ,True,0.5358974358974359
+R2,35,scale-free equal,harmonic,3,SEKER,True,0.9398663697104677
+R2,35,scale-free equal,harmonic,3,SIRA,True,0.9605488850771869
+R2,35,scale-free equal,harmonic,4,BARBUNYA,True,0.054140127388535034
+R2,35,scale-free equal,harmonic,4,BOMBAY,True,1.0
+R2,35,scale-free equal,harmonic,4,CALI,True,0.9626436781609196
+R2,35,scale-free equal,harmonic,4,DERMASON,True,0.946524064171123
+R2,35,scale-free equal,harmonic,4,HOROZ,True,0.7881136950904393
+R2,35,scale-free equal,harmonic,4,SEKER,True,0.9552572706935123
+R2,35,scale-free equal,harmonic,4,SIRA,True,0.052901023890784986
+R2,35,scale-free equal,CMN (Zhu q),0,BARBUNYA,True,0.5923566878980892
+R2,35,scale-free equal,CMN (Zhu q),0,BOMBAY,True,1.0
+R2,35,scale-free equal,CMN (Zhu q),0,CALI,True,0.9224137931034483
+R2,35,scale-free equal,CMN (Zhu q),0,DERMASON,True,0.9489247311827957
+R2,35,scale-free equal,CMN (Zhu q),0,HOROZ,True,0.865979381443299
+R2,35,scale-free equal,CMN (Zhu q),0,SEKER,True,0.9201773835920177
+R2,35,scale-free equal,CMN (Zhu q),0,SIRA,True,0.21404109589041095
+R2,35,scale-free equal,CMN (Zhu q),1,BARBUNYA,True,0.273015873015873
+R2,35,scale-free equal,CMN (Zhu q),1,BOMBAY,True,1.0
+R2,35,scale-free equal,CMN (Zhu q),1,CALI,True,0.9135446685878963
+R2,35,scale-free equal,CMN (Zhu q),1,DERMASON,True,0.9851551956815114
+R2,35,scale-free equal,CMN (Zhu q),1,HOROZ,True,0.7769230769230769
+R2,35,scale-free equal,CMN (Zhu q),1,SEKER,True,0.9044444444444445
+R2,35,scale-free equal,CMN (Zhu q),1,SIRA,True,0.013628620102214651
+R2,35,scale-free equal,CMN (Zhu q),2,BARBUNYA,True,0.9158576051779935
+R2,35,scale-free equal,CMN (Zhu q),2,BOMBAY,True,1.0
+R2,35,scale-free equal,CMN (Zhu q),2,CALI,True,0.37142857142857144
+R2,35,scale-free equal,CMN (Zhu q),2,DERMASON,True,0.650200267022697
+R2,35,scale-free equal,CMN (Zhu q),2,HOROZ,True,0.8589743589743589
+R2,35,scale-free equal,CMN (Zhu q),2,SEKER,True,0.9488888888888889
+R2,35,scale-free equal,CMN (Zhu q),2,SIRA,True,0.8556701030927835
+R2,35,scale-free equal,CMN (Zhu q),3,BARBUNYA,True,0.8906752411575563
+R2,35,scale-free equal,CMN (Zhu q),3,BOMBAY,True,1.0
+R2,35,scale-free equal,CMN (Zhu q),3,CALI,True,0.8114285714285714
+R2,35,scale-free equal,CMN (Zhu q),3,DERMASON,True,0.8489304812834224
+R2,35,scale-free equal,CMN (Zhu q),3,HOROZ,True,0.7205128205128205
+R2,35,scale-free equal,CMN (Zhu q),3,SEKER,True,0.9487750556792873
+R2,35,scale-free equal,CMN (Zhu q),3,SIRA,True,0.8147512864493996
+R2,35,scale-free equal,CMN (Zhu q),4,BARBUNYA,True,0.35987261146496813
+R2,35,scale-free equal,CMN (Zhu q),4,BOMBAY,True,1.0
+R2,35,scale-free equal,CMN (Zhu q),4,CALI,True,0.9224137931034483
+R2,35,scale-free equal,CMN (Zhu q),4,DERMASON,True,0.8703208556149733
+R2,35,scale-free equal,CMN (Zhu q),4,HOROZ,True,0.9121447028423773
+R2,35,scale-free equal,CMN (Zhu q),4,SEKER,True,0.9664429530201343
+R2,35,scale-free equal,CMN (Zhu q),4,SIRA,True,0.09215017064846416
+R2,35,scale-free learned,harmonic,0,BARBUNYA,True,0.2611464968152866
+R2,35,scale-free learned,harmonic,0,BOMBAY,True,0.8245614035087719
+R2,35,scale-free learned,harmonic,0,CALI,True,0.8879310344827587
+R2,35,scale-free learned,harmonic,0,DERMASON,True,0.9610215053763441
+R2,35,scale-free learned,harmonic,0,HOROZ,True,0.8350515463917526
+R2,35,scale-free learned,harmonic,0,SEKER,True,0.9068736141906873
+R2,35,scale-free learned,harmonic,0,SIRA,True,0.10102739726027397
+R2,35,scale-free learned,harmonic,1,BARBUNYA,True,0.06666666666666667
+R2,35,scale-free learned,harmonic,1,BOMBAY,True,1.0
+R2,35,scale-free learned,harmonic,1,CALI,True,0.9510086455331412
+R2,35,scale-free learned,harmonic,1,DERMASON,True,0.9946018893387314
+R2,35,scale-free learned,harmonic,1,HOROZ,True,0.8487179487179487
+R2,35,scale-free learned,harmonic,1,SEKER,True,0.8888888888888888
+R2,35,scale-free learned,harmonic,1,SIRA,True,0.0017035775127768314
+R2,35,scale-free learned,harmonic,2,BARBUNYA,True,0.8478964401294499
+R2,35,scale-free learned,harmonic,2,BOMBAY,True,1.0
+R2,35,scale-free learned,harmonic,2,CALI,True,0.6657142857142857
+R2,35,scale-free learned,harmonic,2,DERMASON,True,0.7797062750333779
+R2,35,scale-free learned,harmonic,2,HOROZ,True,0.25384615384615383
+R2,35,scale-free learned,harmonic,2,SEKER,True,0.9355555555555556
+R2,35,scale-free learned,harmonic,2,SIRA,True,0.8213058419243986
+R2,35,scale-free learned,harmonic,3,BARBUNYA,True,0.7813504823151125
+R2,35,scale-free learned,harmonic,3,BOMBAY,True,1.0
+R2,35,scale-free learned,harmonic,3,CALI,True,0.7857142857142857
+R2,35,scale-free learned,harmonic,3,DERMASON,True,0.21390374331550802
+R2,35,scale-free learned,harmonic,3,HOROZ,True,0.6128205128205129
+R2,35,scale-free learned,harmonic,3,SEKER,True,0.9420935412026726
+R2,35,scale-free learned,harmonic,3,SIRA,True,0.9639794168096055
+R2,35,scale-free learned,harmonic,4,BARBUNYA,True,0.01592356687898089
+R2,35,scale-free learned,harmonic,4,BOMBAY,True,1.0
+R2,35,scale-free learned,harmonic,4,CALI,True,0.9655172413793104
+R2,35,scale-free learned,harmonic,4,DERMASON,True,0.9425133689839572
+R2,35,scale-free learned,harmonic,4,HOROZ,True,0.8992248062015504
+R2,35,scale-free learned,harmonic,4,SEKER,True,0.9552572706935123
+R2,35,scale-free learned,harmonic,4,SIRA,True,0.06143344709897611
+R2,35,scale-free learned,CMN (Zhu q),0,BARBUNYA,True,0.5955414012738853
+R2,35,scale-free learned,CMN (Zhu q),0,BOMBAY,True,0.9035087719298246
+R2,35,scale-free learned,CMN (Zhu q),0,CALI,True,0.8936781609195402
+R2,35,scale-free learned,CMN (Zhu q),0,DERMASON,True,0.946236559139785
+R2,35,scale-free learned,CMN (Zhu q),0,HOROZ,True,0.884020618556701
+R2,35,scale-free learned,CMN (Zhu q),0,SEKER,True,0.9135254988913526
+R2,35,scale-free learned,CMN (Zhu q),0,SIRA,True,0.1678082191780822
+R2,35,scale-free learned,CMN (Zhu q),1,BARBUNYA,True,0.16507936507936508
+R2,35,scale-free learned,CMN (Zhu q),1,BOMBAY,True,1.0
+R2,35,scale-free learned,CMN (Zhu q),1,CALI,True,0.9654178674351584
+R2,35,scale-free learned,CMN (Zhu q),1,DERMASON,True,0.9878542510121457
+R2,35,scale-free learned,CMN (Zhu q),1,HOROZ,True,0.8487179487179487
+R2,35,scale-free learned,CMN (Zhu q),1,SEKER,True,0.92
+R2,35,scale-free learned,CMN (Zhu q),1,SIRA,True,0.017035775127768313
+R2,35,scale-free learned,CMN (Zhu q),2,BARBUNYA,True,0.9158576051779935
+R2,35,scale-free learned,CMN (Zhu q),2,BOMBAY,True,1.0
+R2,35,scale-free learned,CMN (Zhu q),2,CALI,True,0.42857142857142855
+R2,35,scale-free learned,CMN (Zhu q),2,DERMASON,True,0.6622162883845126
+R2,35,scale-free learned,CMN (Zhu q),2,HOROZ,True,0.8461538461538461
+R2,35,scale-free learned,CMN (Zhu q),2,SEKER,True,0.9444444444444444
+R2,35,scale-free learned,CMN (Zhu q),2,SIRA,True,0.8676975945017182
+R2,35,scale-free learned,CMN (Zhu q),3,BARBUNYA,True,0.9035369774919614
+R2,35,scale-free learned,CMN (Zhu q),3,BOMBAY,True,1.0
+R2,35,scale-free learned,CMN (Zhu q),3,CALI,True,0.7828571428571428
+R2,35,scale-free learned,CMN (Zhu q),3,DERMASON,True,0.8582887700534759
+R2,35,scale-free learned,CMN (Zhu q),3,HOROZ,True,0.7333333333333333
+R2,35,scale-free learned,CMN (Zhu q),3,SEKER,True,0.9510022271714922
+R2,35,scale-free learned,CMN (Zhu q),3,SIRA,True,0.8353344768439108
+R2,35,scale-free learned,CMN (Zhu q),4,BARBUNYA,True,0.5859872611464968
+R2,35,scale-free learned,CMN (Zhu q),4,BOMBAY,True,1.0
+R2,35,scale-free learned,CMN (Zhu q),4,CALI,True,0.9482758620689655
+R2,35,scale-free learned,CMN (Zhu q),4,DERMASON,True,0.8810160427807486
+R2,35,scale-free learned,CMN (Zhu q),4,HOROZ,True,0.9328165374677002
+R2,35,scale-free learned,CMN (Zhu q),4,SEKER,True,0.9642058165548099
+R2,35,scale-free learned,CMN (Zhu q),4,SIRA,True,0.09897610921501707
+R2,150,sigma=m,harmonic,0,BARBUNYA,True,0.858085808580858
+R2,150,sigma=m,harmonic,0,BOMBAY,True,1.0
+R2,150,sigma=m,harmonic,0,CALI,True,0.8771929824561403
+R2,150,sigma=m,harmonic,0,DERMASON,True,0.9338028169014084
+R2,150,sigma=m,harmonic,0,HOROZ,True,0.8668478260869565
+R2,150,sigma=m,harmonic,0,SEKER,True,0.9334862385321101
+R2,150,sigma=m,harmonic,0,SIRA,True,0.6916221033868093
+R2,150,sigma=m,harmonic,1,BARBUNYA,True,0.755700325732899
+R2,150,sigma=m,harmonic,1,BOMBAY,True,0.990909090909091
+R2,150,sigma=m,harmonic,1,CALI,True,0.9487951807228916
+R2,150,sigma=m,harmonic,1,DERMASON,True,0.9535211267605633
+R2,150,sigma=m,harmonic,1,HOROZ,True,0.875
+R2,150,sigma=m,harmonic,1,SEKER,True,0.9270588235294117
+R2,150,sigma=m,harmonic,1,SIRA,True,0.6637323943661971
+R2,150,sigma=m,harmonic,2,BARBUNYA,True,0.8552188552188552
+R2,150,sigma=m,harmonic,2,BOMBAY,True,0.963302752293578
+R2,150,sigma=m,harmonic,2,CALI,True,0.906158357771261
+R2,150,sigma=m,harmonic,2,DERMASON,True,0.8875
+R2,150,sigma=m,harmonic,2,HOROZ,True,0.9098360655737705
+R2,150,sigma=m,harmonic,2,SEKER,True,0.931350114416476
+R2,150,sigma=m,harmonic,2,SIRA,True,0.8458781362007168
+R2,150,sigma=m,harmonic,3,BARBUNYA,True,0.8827586206896552
+R2,150,sigma=m,harmonic,3,BOMBAY,True,0.9722222222222222
+R2,150,sigma=m,harmonic,3,CALI,True,0.8563049853372434
+R2,150,sigma=m,harmonic,3,DERMASON,True,0.8741355463347165
+R2,150,sigma=m,harmonic,3,HOROZ,True,0.9182561307901907
+R2,150,sigma=m,harmonic,3,SEKER,True,0.9179954441913439
+R2,150,sigma=m,harmonic,3,SIRA,True,0.8571428571428571
+R2,150,sigma=m,harmonic,4,BARBUNYA,True,0.83
+R2,150,sigma=m,harmonic,4,BOMBAY,True,0.9906542056074766
+R2,150,sigma=m,harmonic,4,CALI,True,0.9088235294117647
+R2,150,sigma=m,harmonic,4,DERMASON,True,0.8194444444444444
+R2,150,sigma=m,harmonic,4,HOROZ,True,0.8951612903225806
+R2,150,sigma=m,harmonic,4,SEKER,True,0.9310344827586207
+R2,150,sigma=m,harmonic,4,SIRA,True,0.9061371841155235
+R2,150,sigma=m,CMN (Zhu q),0,BARBUNYA,True,0.8679867986798679
+R2,150,sigma=m,CMN (Zhu q),0,BOMBAY,True,1.0
+R2,150,sigma=m,CMN (Zhu q),0,CALI,True,0.847953216374269
+R2,150,sigma=m,CMN (Zhu q),0,DERMASON,True,0.9394366197183098
+R2,150,sigma=m,CMN (Zhu q),0,HOROZ,True,0.904891304347826
+R2,150,sigma=m,CMN (Zhu q),0,SEKER,True,0.9311926605504587
+R2,150,sigma=m,CMN (Zhu q),0,SIRA,True,0.6916221033868093
+R2,150,sigma=m,CMN (Zhu q),1,BARBUNYA,True,0.7231270358306189
+R2,150,sigma=m,CMN (Zhu q),1,BOMBAY,True,0.990909090909091
+R2,150,sigma=m,CMN (Zhu q),1,CALI,True,0.9548192771084337
+R2,150,sigma=m,CMN (Zhu q),1,DERMASON,True,0.9619718309859155
+R2,150,sigma=m,CMN (Zhu q),1,HOROZ,True,0.8856382978723404
+R2,150,sigma=m,CMN (Zhu q),1,SEKER,True,0.9364705882352942
+R2,150,sigma=m,CMN (Zhu q),1,SIRA,True,0.573943661971831
+R2,150,sigma=m,CMN (Zhu q),2,BARBUNYA,True,0.8821548821548821
+R2,150,sigma=m,CMN (Zhu q),2,BOMBAY,True,0.9908256880733946
+R2,150,sigma=m,CMN (Zhu q),2,CALI,True,0.8797653958944281
+R2,150,sigma=m,CMN (Zhu q),2,DERMASON,True,0.8763888888888889
+R2,150,sigma=m,CMN (Zhu q),2,HOROZ,True,0.9234972677595629
+R2,150,sigma=m,CMN (Zhu q),2,SEKER,True,0.931350114416476
+R2,150,sigma=m,CMN (Zhu q),2,SIRA,True,0.8548387096774194
+R2,150,sigma=m,CMN (Zhu q),3,BARBUNYA,True,0.9172413793103448
+R2,150,sigma=m,CMN (Zhu q),3,BOMBAY,True,0.9907407407407407
+R2,150,sigma=m,CMN (Zhu q),3,CALI,True,0.7155425219941349
+R2,150,sigma=m,CMN (Zhu q),3,DERMASON,True,0.8769017980636238
+R2,150,sigma=m,CMN (Zhu q),3,HOROZ,True,0.9237057220708447
+R2,150,sigma=m,CMN (Zhu q),3,SEKER,True,0.9111617312072893
+R2,150,sigma=m,CMN (Zhu q),3,SIRA,True,0.8553571428571428
+R2,150,sigma=m,CMN (Zhu q),4,BARBUNYA,True,0.85
+R2,150,sigma=m,CMN (Zhu q),4,BOMBAY,True,1.0
+R2,150,sigma=m,CMN (Zhu q),4,CALI,True,0.8794117647058823
+R2,150,sigma=m,CMN (Zhu q),4,DERMASON,True,0.8444444444444444
+R2,150,sigma=m,CMN (Zhu q),4,HOROZ,True,0.9032258064516129
+R2,150,sigma=m,CMN (Zhu q),4,SEKER,True,0.9264367816091954
+R2,150,sigma=m,CMN (Zhu q),4,SIRA,True,0.8953068592057761
+R2,150,sigma_H,harmonic,0,BARBUNYA,True,0.8547854785478548
+R2,150,sigma_H,harmonic,0,BOMBAY,True,0.9907407407407407
+R2,150,sigma_H,harmonic,0,CALI,True,0.8859649122807017
+R2,150,sigma_H,harmonic,0,DERMASON,True,0.9366197183098591
+R2,150,sigma_H,harmonic,0,HOROZ,True,0.8722826086956522
+R2,150,sigma_H,harmonic,0,SEKER,True,0.9311926605504587
+R2,150,sigma_H,harmonic,0,SIRA,True,0.6720142602495544
+R2,150,sigma_H,harmonic,1,BARBUNYA,True,0.7654723127035831
+R2,150,sigma_H,harmonic,1,BOMBAY,True,0.9545454545454546
+R2,150,sigma_H,harmonic,1,CALI,True,0.8885542168674698
+R2,150,sigma_H,harmonic,1,DERMASON,True,0.9478873239436619
+R2,150,sigma_H,harmonic,1,HOROZ,True,0.8829787234042553
+R2,150,sigma_H,harmonic,1,SEKER,True,0.9270588235294117
+R2,150,sigma_H,harmonic,1,SIRA,True,0.7007042253521126
+R2,150,sigma_H,harmonic,2,BARBUNYA,True,0.8619528619528619
+R2,150,sigma_H,harmonic,2,BOMBAY,True,0.9541284403669725
+R2,150,sigma_H,harmonic,2,CALI,True,0.9002932551319648
+R2,150,sigma_H,harmonic,2,DERMASON,True,0.8930555555555556
+R2,150,sigma_H,harmonic,2,HOROZ,True,0.8907103825136612
+R2,150,sigma_H,harmonic,2,SEKER,True,0.9359267734553776
+R2,150,sigma_H,harmonic,2,SIRA,True,0.8279569892473119
+R2,150,sigma_H,harmonic,3,BARBUNYA,True,0.8758620689655172
+R2,150,sigma_H,harmonic,3,BOMBAY,True,0.9537037037037037
+R2,150,sigma_H,harmonic,3,CALI,True,0.8797653958944281
+R2,150,sigma_H,harmonic,3,DERMASON,True,0.8824343015214384
+R2,150,sigma_H,harmonic,3,HOROZ,True,0.9046321525885559
+R2,150,sigma_H,harmonic,3,SEKER,True,0.9225512528473804
+R2,150,sigma_H,harmonic,3,SIRA,True,0.8446428571428571
+R2,150,sigma_H,harmonic,4,BARBUNYA,True,0.82
+R2,150,sigma_H,harmonic,4,BOMBAY,True,0.9906542056074766
+R2,150,sigma_H,harmonic,4,CALI,True,0.9029411764705882
+R2,150,sigma_H,harmonic,4,DERMASON,True,0.8319444444444445
+R2,150,sigma_H,harmonic,4,HOROZ,True,0.8897849462365591
+R2,150,sigma_H,harmonic,4,SEKER,True,0.9356321839080459
+R2,150,sigma_H,harmonic,4,SIRA,True,0.8989169675090253
+R2,150,sigma_H,CMN (Zhu q),0,BARBUNYA,True,0.8679867986798679
+R2,150,sigma_H,CMN (Zhu q),0,BOMBAY,True,1.0
+R2,150,sigma_H,CMN (Zhu q),0,CALI,True,0.8538011695906432
+R2,150,sigma_H,CMN (Zhu q),0,DERMASON,True,0.9380281690140845
+R2,150,sigma_H,CMN (Zhu q),0,HOROZ,True,0.8777173913043478
+R2,150,sigma_H,CMN (Zhu q),0,SEKER,True,0.9311926605504587
+R2,150,sigma_H,CMN (Zhu q),0,SIRA,True,0.679144385026738
+R2,150,sigma_H,CMN (Zhu q),1,BARBUNYA,True,0.7361563517915309
+R2,150,sigma_H,CMN (Zhu q),1,BOMBAY,True,0.9545454545454546
+R2,150,sigma_H,CMN (Zhu q),1,CALI,True,0.9427710843373494
+R2,150,sigma_H,CMN (Zhu q),1,DERMASON,True,0.9619718309859155
+R2,150,sigma_H,CMN (Zhu q),1,HOROZ,True,0.8856382978723404
+R2,150,sigma_H,CMN (Zhu q),1,SEKER,True,0.9388235294117647
+R2,150,sigma_H,CMN (Zhu q),1,SIRA,True,0.602112676056338
+R2,150,sigma_H,CMN (Zhu q),2,BARBUNYA,True,0.8720538720538721
+R2,150,sigma_H,CMN (Zhu q),2,BOMBAY,True,0.9541284403669725
+R2,150,sigma_H,CMN (Zhu q),2,CALI,True,0.8768328445747801
+R2,150,sigma_H,CMN (Zhu q),2,DERMASON,True,0.8791666666666667
+R2,150,sigma_H,CMN (Zhu q),2,HOROZ,True,0.912568306010929
+R2,150,sigma_H,CMN (Zhu q),2,SEKER,True,0.9336384439359268
+R2,150,sigma_H,CMN (Zhu q),2,SIRA,True,0.8566308243727598
+R2,150,sigma_H,CMN (Zhu q),3,BARBUNYA,True,0.9137931034482759
+R2,150,sigma_H,CMN (Zhu q),3,BOMBAY,True,0.9537037037037037
+R2,150,sigma_H,CMN (Zhu q),3,CALI,True,0.7917888563049853
+R2,150,sigma_H,CMN (Zhu q),3,DERMASON,True,0.8810511756569848
+R2,150,sigma_H,CMN (Zhu q),3,HOROZ,True,0.9209809264305178
+R2,150,sigma_H,CMN (Zhu q),3,SEKER,True,0.9179954441913439
+R2,150,sigma_H,CMN (Zhu q),3,SIRA,True,0.8482142857142857
+R2,150,sigma_H,CMN (Zhu q),4,BARBUNYA,True,0.86
+R2,150,sigma_H,CMN (Zhu q),4,BOMBAY,True,0.9906542056074766
+R2,150,sigma_H,CMN (Zhu q),4,CALI,True,0.8823529411764706
+R2,150,sigma_H,CMN (Zhu q),4,DERMASON,True,0.8430555555555556
+R2,150,sigma_H,CMN (Zhu q),4,HOROZ,True,0.8951612903225806
+R2,150,sigma_H,CMN (Zhu q),4,SEKER,True,0.9333333333333333
+R2,150,sigma_H,CMN (Zhu q),4,SIRA,True,0.8880866425992779
+R2,150,ZGL learned,harmonic,0,BARBUNYA,True,0.8547854785478548
+R2,150,ZGL learned,harmonic,0,BOMBAY,True,1.0
+R2,150,ZGL learned,harmonic,0,CALI,True,0.9122807017543859
+R2,150,ZGL learned,harmonic,0,DERMASON,True,0.9295774647887324
+R2,150,ZGL learned,harmonic,0,HOROZ,True,0.9184782608695652
+R2,150,ZGL learned,harmonic,0,SEKER,True,0.9380733944954128
+R2,150,ZGL learned,harmonic,0,SIRA,True,0.803921568627451
+R2,150,ZGL learned,harmonic,1,BARBUNYA,True,0.7296416938110749
+R2,150,ZGL learned,harmonic,1,BOMBAY,True,1.0
+R2,150,ZGL learned,harmonic,1,CALI,True,0.8885542168674698
+R2,150,ZGL learned,harmonic,1,DERMASON,True,0.9464788732394366
+R2,150,ZGL learned,harmonic,1,HOROZ,True,0.9175531914893617
+R2,150,ZGL learned,harmonic,1,SEKER,True,0.9341176470588235
+R2,150,ZGL learned,harmonic,1,SIRA,True,0.7658450704225352
+R2,150,ZGL learned,harmonic,2,BARBUNYA,True,0.8754208754208754
+R2,150,ZGL learned,harmonic,2,BOMBAY,True,1.0
+R2,150,ZGL learned,harmonic,2,CALI,True,0.9296187683284457
+R2,150,ZGL learned,harmonic,2,DERMASON,True,0.8930555555555556
+R2,150,ZGL learned,harmonic,2,HOROZ,True,0.9016393442622951
+R2,150,ZGL learned,harmonic,2,SEKER,True,0.9359267734553776
+R2,150,ZGL learned,harmonic,2,SIRA,True,0.8817204301075269
+R2,150,ZGL learned,harmonic,3,BARBUNYA,True,0.8724137931034482
+R2,150,ZGL learned,harmonic,3,BOMBAY,True,1.0
+R2,150,ZGL learned,harmonic,3,CALI,True,0.9266862170087976
+R2,150,ZGL learned,harmonic,3,DERMASON,True,0.8879668049792531
+R2,150,ZGL learned,harmonic,3,HOROZ,True,0.9427792915531336
+R2,150,ZGL learned,harmonic,3,SEKER,True,0.9271070615034168
+R2,150,ZGL learned,harmonic,3,SIRA,True,0.8785714285714286
+R2,150,ZGL learned,harmonic,4,BARBUNYA,True,0.84
+R2,150,ZGL learned,harmonic,4,BOMBAY,True,1.0
+R2,150,ZGL learned,harmonic,4,CALI,True,0.9382352941176471
+R2,150,ZGL learned,harmonic,4,DERMASON,True,0.8208333333333333
+R2,150,ZGL learned,harmonic,4,HOROZ,True,0.9193548387096774
+R2,150,ZGL learned,harmonic,4,SEKER,True,0.9356321839080459
+R2,150,ZGL learned,harmonic,4,SIRA,True,0.9314079422382672
+R2,150,ZGL learned,CMN (Zhu q),0,BARBUNYA,True,0.858085808580858
+R2,150,ZGL learned,CMN (Zhu q),0,BOMBAY,True,1.0
+R2,150,ZGL learned,CMN (Zhu q),0,CALI,True,0.9064327485380117
+R2,150,ZGL learned,CMN (Zhu q),0,DERMASON,True,0.9323943661971831
+R2,150,ZGL learned,CMN (Zhu q),0,HOROZ,True,0.9266304347826086
+R2,150,ZGL learned,CMN (Zhu q),0,SEKER,True,0.9380733944954128
+R2,150,ZGL learned,CMN (Zhu q),0,SIRA,True,0.8003565062388592
+R2,150,ZGL learned,CMN (Zhu q),1,BARBUNYA,True,0.7035830618892508
+R2,150,ZGL learned,CMN (Zhu q),1,BOMBAY,True,1.0
+R2,150,ZGL learned,CMN (Zhu q),1,CALI,True,0.891566265060241
+R2,150,ZGL learned,CMN (Zhu q),1,DERMASON,True,0.956338028169014
+R2,150,ZGL learned,CMN (Zhu q),1,HOROZ,True,0.9175531914893617
+R2,150,ZGL learned,CMN (Zhu q),1,SEKER,True,0.9458823529411765
+R2,150,ZGL learned,CMN (Zhu q),1,SIRA,True,0.6883802816901409
+R2,150,ZGL learned,CMN (Zhu q),2,BARBUNYA,True,0.8888888888888888
+R2,150,ZGL learned,CMN (Zhu q),2,BOMBAY,True,1.0
+R2,150,ZGL learned,CMN (Zhu q),2,CALI,True,0.906158357771261
+R2,150,ZGL learned,CMN (Zhu q),2,DERMASON,True,0.8722222222222222
+R2,150,ZGL learned,CMN (Zhu q),2,HOROZ,True,0.912568306010929
+R2,150,ZGL learned,CMN (Zhu q),2,SEKER,True,0.9336384439359268
+R2,150,ZGL learned,CMN (Zhu q),2,SIRA,True,0.8978494623655914
+R2,150,ZGL learned,CMN (Zhu q),3,BARBUNYA,True,0.9103448275862069
+R2,150,ZGL learned,CMN (Zhu q),3,BOMBAY,True,1.0
+R2,150,ZGL learned,CMN (Zhu q),3,CALI,True,0.844574780058651
+R2,150,ZGL learned,CMN (Zhu q),3,DERMASON,True,0.8782849239280774
+R2,150,ZGL learned,CMN (Zhu q),3,HOROZ,True,0.9427792915531336
+R2,150,ZGL learned,CMN (Zhu q),3,SEKER,True,0.9225512528473804
+R2,150,ZGL learned,CMN (Zhu q),3,SIRA,True,0.8892857142857142
+R2,150,ZGL learned,CMN (Zhu q),4,BARBUNYA,True,0.8633333333333333
+R2,150,ZGL learned,CMN (Zhu q),4,BOMBAY,True,1.0
+R2,150,ZGL learned,CMN (Zhu q),4,CALI,True,0.9176470588235294
+R2,150,ZGL learned,CMN (Zhu q),4,DERMASON,True,0.8236111111111111
+R2,150,ZGL learned,CMN (Zhu q),4,HOROZ,True,0.9247311827956989
+R2,150,ZGL learned,CMN (Zhu q),4,SEKER,True,0.9356321839080459
+R2,150,ZGL learned,CMN (Zhu q),4,SIRA,True,0.9350180505415162
+R2,150,scale-free equal,harmonic,0,BARBUNYA,True,0.8547854785478548
+R2,150,scale-free equal,harmonic,0,BOMBAY,True,1.0
+R2,150,scale-free equal,harmonic,0,CALI,True,0.8625730994152047
+R2,150,scale-free equal,harmonic,0,DERMASON,True,0.9309859154929577
+R2,150,scale-free equal,harmonic,0,HOROZ,True,0.875
+R2,150,scale-free equal,harmonic,0,SEKER,True,0.9311926605504587
+R2,150,scale-free equal,harmonic,0,SIRA,True,0.6880570409982175
+R2,150,scale-free equal,harmonic,1,BARBUNYA,True,0.745928338762215
+R2,150,scale-free equal,harmonic,1,BOMBAY,True,0.9818181818181818
+R2,150,scale-free equal,harmonic,1,CALI,True,0.9578313253012049
+R2,150,scale-free equal,harmonic,1,DERMASON,True,0.956338028169014
+R2,150,scale-free equal,harmonic,1,HOROZ,True,0.8723404255319149
+R2,150,scale-free equal,harmonic,1,SEKER,True,0.9270588235294117
+R2,150,scale-free equal,harmonic,1,SIRA,True,0.6637323943661971
+R2,150,scale-free equal,harmonic,2,BARBUNYA,True,0.8754208754208754
+R2,150,scale-free equal,harmonic,2,BOMBAY,True,0.9908256880733946
+R2,150,scale-free equal,harmonic,2,CALI,True,0.9120234604105572
+R2,150,scale-free equal,harmonic,2,DERMASON,True,0.8805555555555555
+R2,150,scale-free equal,harmonic,2,HOROZ,True,0.9180327868852459
+R2,150,scale-free equal,harmonic,2,SEKER,True,0.931350114416476
+R2,150,scale-free equal,harmonic,2,SIRA,True,0.8512544802867383
+R2,150,scale-free equal,harmonic,3,BARBUNYA,True,0.8827586206896552
+R2,150,scale-free equal,harmonic,3,BOMBAY,True,0.9907407407407407
+R2,150,scale-free equal,harmonic,3,CALI,True,0.7917888563049853
+R2,150,scale-free equal,harmonic,3,DERMASON,True,0.8658367911479945
+R2,150,scale-free equal,harmonic,3,HOROZ,True,0.9182561307901907
+R2,150,scale-free equal,harmonic,3,SEKER,True,0.9157175398633257
+R2,150,scale-free equal,harmonic,3,SIRA,True,0.8607142857142858
+R2,150,scale-free equal,harmonic,4,BARBUNYA,True,0.8433333333333334
+R2,150,scale-free equal,harmonic,4,BOMBAY,True,1.0
+R2,150,scale-free equal,harmonic,4,CALI,True,0.9058823529411765
+R2,150,scale-free equal,harmonic,4,DERMASON,True,0.8125
+R2,150,scale-free equal,harmonic,4,HOROZ,True,0.9086021505376344
+R2,150,scale-free equal,harmonic,4,SEKER,True,0.9287356321839081
+R2,150,scale-free equal,harmonic,4,SIRA,True,0.9061371841155235
+R2,150,scale-free equal,CMN (Zhu q),0,BARBUNYA,True,0.8646864686468647
+R2,150,scale-free equal,CMN (Zhu q),0,BOMBAY,True,1.0
+R2,150,scale-free equal,CMN (Zhu q),0,CALI,True,0.783625730994152
+R2,150,scale-free equal,CMN (Zhu q),0,DERMASON,True,0.9352112676056338
+R2,150,scale-free equal,CMN (Zhu q),0,HOROZ,True,0.907608695652174
+R2,150,scale-free equal,CMN (Zhu q),0,SEKER,True,0.9288990825688074
+R2,150,scale-free equal,CMN (Zhu q),0,SIRA,True,0.6880570409982175
+R2,150,scale-free equal,CMN (Zhu q),1,BARBUNYA,True,0.7166123778501629
+R2,150,scale-free equal,CMN (Zhu q),1,BOMBAY,True,1.0
+R2,150,scale-free equal,CMN (Zhu q),1,CALI,True,0.963855421686747
+R2,150,scale-free equal,CMN (Zhu q),1,DERMASON,True,0.9647887323943662
+R2,150,scale-free equal,CMN (Zhu q),1,HOROZ,True,0.8829787234042553
+R2,150,scale-free equal,CMN (Zhu q),1,SEKER,True,0.9364705882352942
+R2,150,scale-free equal,CMN (Zhu q),1,SIRA,True,0.5545774647887324
+R2,150,scale-free equal,CMN (Zhu q),2,BARBUNYA,True,0.8888888888888888
+R2,150,scale-free equal,CMN (Zhu q),2,BOMBAY,True,1.0
+R2,150,scale-free equal,CMN (Zhu q),2,CALI,True,0.8621700879765396
+R2,150,scale-free equal,CMN (Zhu q),2,DERMASON,True,0.8694444444444445
+R2,150,scale-free equal,CMN (Zhu q),2,HOROZ,True,0.9426229508196722
+R2,150,scale-free equal,CMN (Zhu q),2,SEKER,True,0.931350114416476
+R2,150,scale-free equal,CMN (Zhu q),2,SIRA,True,0.8602150537634409
+R2,150,scale-free equal,CMN (Zhu q),3,BARBUNYA,True,0.9206896551724137
+R2,150,scale-free equal,CMN (Zhu q),3,BOMBAY,True,1.0
+R2,150,scale-free equal,CMN (Zhu q),3,CALI,True,0.6129032258064516
+R2,150,scale-free equal,CMN (Zhu q),3,DERMASON,True,0.8686030428769018
+R2,150,scale-free equal,CMN (Zhu q),3,HOROZ,True,0.9264305177111717
+R2,150,scale-free equal,CMN (Zhu q),3,SEKER,True,0.9111617312072893
+R2,150,scale-free equal,CMN (Zhu q),3,SIRA,True,0.8482142857142857
+R2,150,scale-free equal,CMN (Zhu q),4,BARBUNYA,True,0.8566666666666667
+R2,150,scale-free equal,CMN (Zhu q),4,BOMBAY,True,1.0
+R2,150,scale-free equal,CMN (Zhu q),4,CALI,True,0.8705882352941177
+R2,150,scale-free equal,CMN (Zhu q),4,DERMASON,True,0.8361111111111111
+R2,150,scale-free equal,CMN (Zhu q),4,HOROZ,True,0.9193548387096774
+R2,150,scale-free equal,CMN (Zhu q),4,SEKER,True,0.9264367816091954
+R2,150,scale-free equal,CMN (Zhu q),4,SIRA,True,0.9007220216606499
+R2,150,scale-free learned,harmonic,0,BARBUNYA,True,0.8844884488448845
+R2,150,scale-free learned,harmonic,0,BOMBAY,True,1.0
+R2,150,scale-free learned,harmonic,0,CALI,True,0.9122807017543859
+R2,150,scale-free learned,harmonic,0,DERMASON,True,0.9408450704225352
+R2,150,scale-free learned,harmonic,0,HOROZ,True,0.9239130434782609
+R2,150,scale-free learned,harmonic,0,SEKER,True,0.9403669724770642
+R2,150,scale-free learned,harmonic,0,SIRA,True,0.750445632798574
+R2,150,scale-free learned,harmonic,1,BARBUNYA,True,0.749185667752443
+R2,150,scale-free learned,harmonic,1,BOMBAY,True,1.0
+R2,150,scale-free learned,harmonic,1,CALI,True,0.9698795180722891
+R2,150,scale-free learned,harmonic,1,DERMASON,True,0.9549295774647887
+R2,150,scale-free learned,harmonic,1,HOROZ,True,0.9228723404255319
+R2,150,scale-free learned,harmonic,1,SEKER,True,0.9364705882352942
+R2,150,scale-free learned,harmonic,1,SIRA,True,0.704225352112676
+R2,150,scale-free learned,harmonic,2,BARBUNYA,True,0.8956228956228957
+R2,150,scale-free learned,harmonic,2,BOMBAY,True,1.0
+R2,150,scale-free learned,harmonic,2,CALI,True,0.9120234604105572
+R2,150,scale-free learned,harmonic,2,DERMASON,True,0.8888888888888888
+R2,150,scale-free learned,harmonic,2,HOROZ,True,0.9371584699453552
+R2,150,scale-free learned,harmonic,2,SEKER,True,0.9382151029748284
+R2,150,scale-free learned,harmonic,2,SIRA,True,0.8691756272401434
+R2,150,scale-free learned,harmonic,3,BARBUNYA,True,0.906896551724138
+R2,150,scale-free learned,harmonic,3,BOMBAY,True,1.0
+R2,150,scale-free learned,harmonic,3,CALI,True,0.8299120234604106
+R2,150,scale-free learned,harmonic,3,DERMASON,True,0.8865836791147994
+R2,150,scale-free learned,harmonic,3,HOROZ,True,0.9400544959128065
+R2,150,scale-free learned,harmonic,3,SEKER,True,0.9202733485193622
+R2,150,scale-free learned,harmonic,3,SIRA,True,0.8803571428571428
+R2,150,scale-free learned,harmonic,4,BARBUNYA,True,0.8633333333333333
+R2,150,scale-free learned,harmonic,4,BOMBAY,True,1.0
+R2,150,scale-free learned,harmonic,4,CALI,True,0.9352941176470588
+R2,150,scale-free learned,harmonic,4,DERMASON,True,0.8138888888888889
+R2,150,scale-free learned,harmonic,4,HOROZ,True,0.9408602150537635
+R2,150,scale-free learned,harmonic,4,SEKER,True,0.9425287356321839
+R2,150,scale-free learned,harmonic,4,SIRA,True,0.924187725631769
+R2,150,scale-free learned,CMN (Zhu q),0,BARBUNYA,True,0.8844884488448845
+R2,150,scale-free learned,CMN (Zhu q),0,BOMBAY,True,1.0
+R2,150,scale-free learned,CMN (Zhu q),0,CALI,True,0.8830409356725146
+R2,150,scale-free learned,CMN (Zhu q),0,DERMASON,True,0.9436619718309859
+R2,150,scale-free learned,CMN (Zhu q),0,HOROZ,True,0.9347826086956522
+R2,150,scale-free learned,CMN (Zhu q),0,SEKER,True,0.9380733944954128
+R2,150,scale-free learned,CMN (Zhu q),0,SIRA,True,0.7468805704099821
+R2,150,scale-free learned,CMN (Zhu q),1,BARBUNYA,True,0.7133550488599348
+R2,150,scale-free learned,CMN (Zhu q),1,BOMBAY,True,1.0
+R2,150,scale-free learned,CMN (Zhu q),1,CALI,True,0.9728915662650602
+R2,150,scale-free learned,CMN (Zhu q),1,DERMASON,True,0.9619718309859155
+R2,150,scale-free learned,CMN (Zhu q),1,HOROZ,True,0.9228723404255319
+R2,150,scale-free learned,CMN (Zhu q),1,SEKER,True,0.9388235294117647
+R2,150,scale-free learned,CMN (Zhu q),1,SIRA,True,0.6390845070422535
+R2,150,scale-free learned,CMN (Zhu q),2,BARBUNYA,True,0.9158249158249159
+R2,150,scale-free learned,CMN (Zhu q),2,BOMBAY,True,1.0
+R2,150,scale-free learned,CMN (Zhu q),2,CALI,True,0.8504398826979472
+R2,150,scale-free learned,CMN (Zhu q),2,DERMASON,True,0.8763888888888889
+R2,150,scale-free learned,CMN (Zhu q),2,HOROZ,True,0.9426229508196722
+R2,150,scale-free learned,CMN (Zhu q),2,SEKER,True,0.9382151029748284
+R2,150,scale-free learned,CMN (Zhu q),2,SIRA,True,0.8727598566308243
+R2,150,scale-free learned,CMN (Zhu q),3,BARBUNYA,True,0.9275862068965517
+R2,150,scale-free learned,CMN (Zhu q),3,BOMBAY,True,1.0
+R2,150,scale-free learned,CMN (Zhu q),3,CALI,True,0.6832844574780058
+R2,150,scale-free learned,CMN (Zhu q),3,DERMASON,True,0.8865836791147994
+R2,150,scale-free learned,CMN (Zhu q),3,HOROZ,True,0.9509536784741145
+R2,150,scale-free learned,CMN (Zhu q),3,SEKER,True,0.9202733485193622
+R2,150,scale-free learned,CMN (Zhu q),3,SIRA,True,0.8803571428571428
+R2,150,scale-free learned,CMN (Zhu q),4,BARBUNYA,True,0.8766666666666667
+R2,150,scale-free learned,CMN (Zhu q),4,BOMBAY,True,1.0
+R2,150,scale-free learned,CMN (Zhu q),4,CALI,True,0.9058823529411765
+R2,150,scale-free learned,CMN (Zhu q),4,DERMASON,True,0.8347222222222223
+R2,150,scale-free learned,CMN (Zhu q),4,HOROZ,True,0.9489247311827957
+R2,150,scale-free learned,CMN (Zhu q),4,SEKER,True,0.9425287356321839
+R2,150,scale-free learned,CMN (Zhu q),4,SIRA,True,0.9187725631768953
