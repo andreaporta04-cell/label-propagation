@@ -2,10 +2,9 @@
 
 Drafted 6 December 2026 from the executed project notebooks and their saved
 results. This is reusable explanatory text, not a finished report or a record
-of new experiments. The review of the latest update is in
-[2026-12-06_review_g2d_and_representation.md](2026-12-06_review_g2d_and_representation.md).
-M06/M07 are now executed and reviewed; see
-[the class-aware result review](2026-12-06_review_executed_metric_extensions.md).
+of new experiments. M06/M07 (notebooks 06 and 07) are executed and reviewed;
+the detailed reviews of the G2d update and of the class-aware metrics are kept
+in local working notes, not in the repository.
 
 ## 1. Question, scenario and scope
 
@@ -75,6 +74,23 @@ this does not make them calibrated real-world class probabilities.
 unlabelled beans. That can connect a query to relevant labels, but it also
 propagates mistakes across strong inter-class connections. Geometry helps
 only when it aligns with the classification task.
+
+**What the data say about this assumption.** Two checks, both descriptive
+(they use all labels and choose nothing):
+
+- *Clustering without labels* (notebook 04, steps 17–18) finds no 7 separated
+  groups in R2: silhouette at most 0.36, only K = 2 and 5 stable, and at K = 7
+  the clusters match the varieties only in part (ARI 0.39–0.44). DERMASON and
+  SIRA are always in one cloud. Even naming each K-means cluster with its true
+  majority variety (an oracle) would give about 60% accuracy (8,098 / 13,543),
+  against 84% for the harmonic solution with 140 labels. Classes need not be
+  clusters; the graph exploits local continuity, not separated groups.
+- *Edge mixing on the graph actually used* ([comparisons 05](../notebooks/comparisons/05_sira_edge_diagnostic.ipynb),
+  10NN, sigma = m): every
+  variety keeps 82–100% of its edge weight, and every pair is below a
+  degree-preserving random baseline, so the smoothness assumption holds
+  globally. It is weakest for SIRA: 18% of its weight leaves the variety, 77%
+  of that to DERMASON.
 
 ## 3. The course connection: direct averaging plus graph regularization
 
@@ -286,9 +302,29 @@ a consistent accuracy improvement. M07 now confirms a learning effect against it
 at150 on both primary metrics in5/5 draws per representation. The class-level
 results also expose CMN trade-offs; see the saved-result review.
 
-Remaining interpretation should ask whether SIRA–DERMASON mixing is enriched
-relative to class prevalence and weighted volume, and whether it is associated
-with errors on the **same graph**. Wait for matching clustering outputs before
-integrating that diagnostic. Agreement would support a geometric explanation;
-it would not demonstrate a unique cause or justify label-informed edge editing
-as an evaluated predictor. SVM remains an optional later benchmark.
+**SIRA edge diagnostic ([comparisons 05](../notebooks/comparisons/05_sira_edge_diagnostic.ipynb);
+descriptive, all labels used).**
+SIRA–DERMASON mixing is *not* enriched relative to prevalence or weighted
+volume (enrichment 0.41–0.51 < 1), but it is the largest leak of any variety
+(above). On the same graph, the M06 predictions put the errors where the leak
+is: at l = 140 the SIRA error rate rises from 0.31 for SIRA grains with no
+DERMASON neighbour to 0.89 for those with more than half their weight towards
+DERMASON, and 91% of SIRA errors are predicted DERMASON. The concentration at
+the boundary grows with l (per-draw AUC 0.64 at l = 35, 0.83 at l = 700). At
+small l, errors also occur far from the boundary (0.60 at l = 35 with no
+DERMASON neighbour): anchor placement and the degenerate regime, not edges.
+212 SIRA grains (8%) sit inside DERMASON territory in R2 and stay wrong 84% of
+the time even at l = 700, a limit of the representation rather than of the
+propagation. On the 07 cohort, the 10NN graph keeps SIRA's one-step leak to
+DERMASON at 0.15–0.17 for every sigma >= 0.32 m. On the full graph it grows
+with sigma (0.30 at m, above DERMASON's 0.25 share of grains), and from about
+3.2 m a walk step from SIRA is more likely to land in DERMASON than in SIRA.
+Compounded by absorption, this explains why the SIRA collapse belongs to the
+full graph and why sigma = m is robust on 10NN. This supports a geometric
+explanation; it does not prove a unique cause, and the neighbour-label fraction
+is not a usable predictor or a licence for label-informed edge editing. SVM
+remains an optional later benchmark.
+Sources: [`12_sira_edge_mixing.csv`](../results/tables/12_sira_edge_mixing.csv),
+[`12_sira_edge_errors.csv`](../results/tables/12_sira_edge_errors.csv),
+[`12_sira_mixing_vs_sigma.csv`](../results/tables/12_sira_mixing_vs_sigma.csv);
+figure [`12_sira_mixing_vs_sigma.png`](../results/figures/12_sira_mixing_vs_sigma.png).

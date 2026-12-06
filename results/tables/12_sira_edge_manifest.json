@@ -1,0 +1,13 @@
+{
+ "notebook": "05_sira_edge_diagnostic.ipynb",
+ "m_main": 0.42006640575283716,
+ "m_3000": 0.5548774021599292,
+ "inputs_sha256": {
+  "results/tables/06_label_draws.npz": "fea2a4fad150235258fe37ff9c689d15a18877e820e0a5dfbf04f6f74f495584",
+  "results/tables/06_class_metrics.npz": "7fa21c9b8290f1c95155bb4d2c35d74390d3a4265df20a8becedcd45802da191",
+  "results/tables/07_subsample.npz": "68c6721cabfd816a38f14121dba0a2d43e28a2d6709f3cb17d453885e462ebf9",
+  "src/labelprop/graph.py": "07cf9663346112a8aadb5a1753fee9f254faf3941eb2e2f5ccec09f3d294a853",
+  "src/labelprop/representations.py": "c4ae8916e5851b02d2063323f2573d5413f052bbe9b64e98fd269e2720f0003f"
+ },
+ "protocol": "descriptive; all labels used; nothing selected; no edge edited"
+}
