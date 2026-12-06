@@ -11,6 +11,7 @@ from labelprop.propagation import (
     harmonic_function,
     label_entropy_and_grad,
     learn_sigmas,
+    sigma_weights,
     loo_harmonic,
     zhu_class_prior,
 )
@@ -501,3 +502,71 @@ def test_loo_precomputed_components(loo_problem):
         np.testing.assert_array_equal(u, v)
     with pytest.raises(ValueError):
         loo_harmonic(W, lab, y[lab], 3, components=comp[:-1])
+
+
+# --- scale-free variant of the entropy (our variant) -------------------------------
+
+@pytest.mark.parametrize("eps", [0.0, 0.1])
+@pytest.mark.parametrize("graph", ["full", "knn"])
+def test_scale_free_gradient_matches_finite_differences(entropy_problem, eps, graph):
+    Z, y, lab, A_full, A_knn = entropy_problem
+    A = A_full if graph == "full" else A_knn
+    x = np.log([0.8, 1.2, 1.5])
+    H, grad, _ = label_entropy_and_grad(Z, A, lab, y[lab], x, eps, 3, scale_free=True)
+    fd = np.zeros(3)
+    for d in range(3):
+        e = np.zeros(3)
+        e[d] = 1e-6
+        fd[d] = (label_entropy_and_grad(Z, A, lab, y[lab], x + e, eps, 3, compute_grad=False, scale_free=True)[0]
+                 - label_entropy_and_grad(Z, A, lab, y[lab], x - e, eps, 3, compute_grad=False, scale_free=True)[0]) / 2e-6
+    assert np.abs(grad).max() > 1e-4                          # the test is not trivial
+    np.testing.assert_allclose(grad, fd, rtol=1e-5, atol=1e-9)
+    assert abs(grad.sum()) < 1e-10 * max(1.0, np.abs(grad).max())   # no direction along a common shift
+
+
+@pytest.mark.parametrize("graph", ["full", "knn"])
+@pytest.mark.parametrize("factor", [10.0, 0.1])
+def test_scale_free_entropy_invariant_to_common_scale(entropy_problem, graph, factor):
+    Z, y, lab, A_full, A_knn = entropy_problem
+    A = A_full if graph == "full" else A_knn
+    sigma = np.array([0.8, 1.2, 1.5])
+    H1, g1, F1 = label_entropy_and_grad(Z, A, lab, y[lab], np.log(sigma), 0.05, 3, scale_free=True)
+    H2, g2, F2 = label_entropy_and_grad(Z, A, lab, y[lab], np.log(factor * sigma), 0.05, 3, scale_free=True)
+    np.testing.assert_allclose(H2, H1, rtol=1e-10)
+    np.testing.assert_allclose(F2, F1, rtol=1e-9, atol=1e-12)
+    np.testing.assert_allclose(g2, g1, rtol=1e-7, atol=1e-12)
+    np.testing.assert_allclose(sigma_weights(Z, A, factor * sigma, scale_free=True),
+                               sigma_weights(Z, A, sigma, scale_free=True), rtol=1e-12, atol=0)
+
+
+@pytest.mark.parametrize("graph", ["full", "knn"])
+def test_scale_free_false_is_the_default(entropy_problem, graph):
+    Z, y, lab, A_full, A_knn = entropy_problem
+    A = A_full if graph == "full" else A_knn
+    x = np.log([0.8, 1.2, 1.5])
+    for eps in (0.0, 0.1):
+        H1, g1, F1 = label_entropy_and_grad(Z, A, lab, y[lab], x, eps, 3)
+        H2, g2, F2 = label_entropy_and_grad(Z, A, lab, y[lab], x, eps, 3, scale_free=False)
+        assert H1 == H2 and np.array_equal(g1, g2) and np.array_equal(F1, F2)
+    S = sum((Z[:, d, None] - Z[None, :, d]) ** 2 / np.exp(x[d]) ** 2 for d in range(3))
+    np.testing.assert_array_equal(sigma_weights(Z, A, np.exp(x)), np.where(A & ~np.eye(len(Z), dtype=bool), np.exp(-S), 0.0))
+
+
+@pytest.mark.parametrize("graph", ["full", "knn"])
+def test_scale_free_eps0_matches_harmonic_function(entropy_problem, graph):
+    Z, y, lab, A_full, A_knn = entropy_problem
+    A = A_full if graph == "full" else A_knn
+    sigma = np.array([0.8, 1.2, 1.5])
+    _, _, F_U = label_entropy_and_grad(Z, A, lab, y[lab], np.log(sigma), 0.0, 3, scale_free=True)
+    F = harmonic_function(sigma_weights(Z, A, sigma, scale_free=True), lab, y[lab], 3)
+    unl = np.setdiff1d(np.arange(len(Z)), lab)
+    np.testing.assert_allclose(F_U, F[unl], rtol=1e-10, atol=1e-12)
+
+
+def test_learn_sigmas_scale_free(entropy_problem):
+    Z, y, lab, _, A_knn = entropy_problem
+    sigma, history = learn_sigmas(Z, A_knn, lab, y[lab], 1.0, 0.05, 3, maxiter=20, scale_free=True)
+    assert sigma.shape == (3,) and np.all(sigma > 0)
+    assert history[-1] <= history[0] + 1e-12
+    H = label_entropy_and_grad(Z, A_knn, lab, y[lab], np.log(sigma), 0.05, 3, compute_grad=False, scale_free=True)[0]
+    np.testing.assert_allclose(H, history[-1], rtol=1e-10)

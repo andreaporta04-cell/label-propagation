@@ -316,16 +316,54 @@ def class_mass_normalization(F_U, q):
 
 # --- learning the length scales sigma_d by entropy minimization (dense) ------
 
-def _gaussian_weights_dense(Z, A, sigma):
-    """W_ij = A_ij exp(-sum_d (z_id - z_jd)^2 / sigma_d^2), built one dimension at a time."""
+def _scaled_sq_dist(Z, sigma):
+    """Q_ij = sum_d (z_id - z_jd)^2 / sigma_d^2, built one dimension at a time."""
     n, D = Z.shape
     S = np.zeros((n, n))
     for d in range(D):
         S += (Z[:, d, None] - Z[None, :, d]) ** 2 / sigma[d] ** 2
+    return S
+
+
+def _edge_mask(A):
+    """Each pair of the graph once (i < j)."""
+    return np.triu(A | A.T, k=1)
+
+
+def _gaussian_weights_dense(Z, A, sigma):
+    """W_ij = A_ij exp(-sum_d (z_id - z_jd)^2 / sigma_d^2), built one dimension at a time."""
+    return np.where(A, np.exp(-_scaled_sq_dist(Z, sigma)), 0.0)
+
+
+def sigma_weights(Z, A, sigma, scale_free=False):
+    """Dense weights of :func:`label_entropy_and_grad` for given sigma_d (no labels).
+
+    ``scale_free=False``: W_ij = A_ij exp(-Q_ij) with Q_ij = sum_d (z_id - z_jd)^2 / sigma_d^2.
+    ``scale_free=True``: W_ij = A_ij exp(-Q_ij / Q_bar), Q_bar = mean of Q_ij over the edges of A
+    (each pair once); see :func:`label_entropy_and_grad`.
+    """
+    Z = np.asarray(Z, dtype=float)
+    n, D = Z.shape
+    A = np.asarray(A, dtype=bool) & ~np.eye(n, dtype=bool)
+    sigma = np.broadcast_to(np.asarray(sigma, dtype=float), (D,)).copy()
+    S = _scaled_sq_dist(Z, sigma)
+    if scale_free:
+        S = S / _mean_on_edges(S, A)
     return np.where(A, np.exp(-S), 0.0)
 
 
-def label_entropy_and_grad(Z, A, labeled_idx, y_labeled, log_sigma, eps, n_classes=None, compute_grad=True):
+def _mean_on_edges(S, A):
+    E = _edge_mask(A)
+    if not E.any():
+        raise ValueError("the graph has no edges")
+    Q_bar = S[E].mean()
+    if not Q_bar > 0:
+        raise ValueError("all edges have length 0: the scale-free weights are undefined")
+    return Q_bar
+
+
+def label_entropy_and_grad(Z, A, labeled_idx, y_labeled, log_sigma, eps, n_classes=None, compute_grad=True,
+                           scale_free=False):
     """Mean label entropy of the smoothed harmonic solution and its gradient in log sigma.
 
     Section 6 of Zhu, Ghahramani & Lafferty (ICML 2003). With one length scale
@@ -352,6 +390,27 @@ def label_entropy_and_grad(Z, A, labeled_idx, y_labeled, log_sigma, eps, n_class
     One LU factorization of I - P~_UU serves the solve and all D derivatives;
     Delta_d^2 is computed one dimension at a time (memory O(n^2), not n^2 D).
 
+    Scale-free variant (``scale_free=True``; our variant, not in the paper).
+    The weights are
+
+        w_ij = A_ij exp(-Q_ij / Q_bar),   Q_ij = sum_d (z_id - z_jd)^2 / sigma_d^2,
+
+    with Q_bar the mean of Q_ij over the edges of A (each pair once).
+    Multiplying all sigma_d by the same constant leaves W unchanged: the
+    global scale is fixed (the typical edge has Q / Q_bar = 1) and the
+    entropy can only change the *proportions* between the sigma_d. Why: in
+    the original form the trivial minimum of H is the common shift of all
+    sigma_d towards 0 (every point copies its nearest labelled neighbour),
+    which the smoothing eps only partly blocks; in the scale-free form that
+    direction does not exist (the gradient sums to 0 over d). Gradient, with
+    dQ_ij = dQ_ij/dtheta_d = -2 Delta_d^2 / sigma_d^2 and dQ_bar its mean on
+    the edges:
+
+        d(Q_ij/Q_bar)/dtheta_d = (dQ_ij Q_bar - Q_ij dQ_bar) / Q_bar^2,
+        dW/dtheta_d = -W o d(Q/Q_bar)/dtheta_d,
+
+    and the rest as above.
+
     Numerical failures do not raise: the function warns and returns H = NaN,
     a NaN gradient (or None) and NaN F_U when (i) an unlabelled node has
     weighted degree 0 (all its weights underflow, P undefined on its row),
@@ -377,6 +436,9 @@ def label_entropy_and_grad(Z, A, labeled_idx, y_labeled, log_sigma, eps, n_class
     compute_grad : bool
         If False, only H and F_U are computed (no derivatives) and the
         gradient is returned as None.
+    scale_free : bool
+        If True, use the scale-free weights w_ij = A_ij exp(-Q_ij / Q_bar)
+        described above (default False: the weights of the paper).
 
     Returns
     -------
@@ -408,7 +470,13 @@ def label_entropy_and_grad(Z, A, labeled_idx, y_labeled, log_sigma, eps, n_class
         warnings.warn(f"{reason}: H, gradient and F_U are NaN", RuntimeWarning, stacklevel=3)
         return np.nan, (np.full(D, np.nan) if compute_grad else None), np.full((u, C), np.nan)
 
-    W = _gaussian_weights_dense(Z, A, sigma)
+    if scale_free:
+        S = _scaled_sq_dist(Z, sigma)
+        Q_bar = _mean_on_edges(S, A)
+        E = _edge_mask(A)
+        W = np.where(A, np.exp(-S / Q_bar), 0.0)
+    else:
+        W = _gaussian_weights_dense(Z, A, sigma)
     deg = W.sum(axis=1)
     if np.any(deg[U] <= 0):
         return nan_result(f"{int(np.sum(deg[U] <= 0))} unlabelled nodes have weighted degree 0 "
@@ -434,8 +502,14 @@ def label_entropy_and_grad(Z, A, labeled_idx, y_labeled, log_sigma, eps, n_class
 
     grad = np.zeros(D)
     for d in range(D):
-        delta2_U = (Z[U, d, None] - Z[None, :, d]) ** 2    # (u, n), one dimension at a time
-        dW_U = 2 * W[U] * delta2_U / sigma[d] ** 2
+        if scale_free:
+            delta2 = (Z[:, d, None] - Z[None, :, d]) ** 2  # (n, n): dQ_bar needs every edge
+            dQ = -2 * delta2 / sigma[d] ** 2
+            dQ_bar = dQ[E].mean()
+            dW_U = -W[U] * (dQ[U] * Q_bar - S[U] * dQ_bar) / Q_bar ** 2
+        else:
+            delta2_U = (Z[U, d, None] - Z[None, :, d]) ** 2    # (u, n), one dimension at a time
+            dW_U = 2 * W[U] * delta2_U / sigma[d] ** 2
         dP_U = (dW_U - dW_U.sum(axis=1, keepdims=True) * P_U) / deg[U, None]
         dPt_U = (1 - eps) * dP_U
         dF_U = lu_solve(lu, dPt_U[:, U] @ F_U + dPt_U[:, labeled_idx] @ Y_L)
@@ -443,7 +517,7 @@ def label_entropy_and_grad(Z, A, labeled_idx, y_labeled, log_sigma, eps, n_class
     return H, grad, F_U
 
 
-def learn_sigmas(Z, A, labeled_idx, y_labeled, sigma0, eps, n_classes=None, maxiter=50):
+def learn_sigmas(Z, A, labeled_idx, y_labeled, sigma0, eps, n_classes=None, maxiter=50, scale_free=False):
     """Learn one length scale sigma_d per dimension by minimizing the label entropy H.
 
     Section 6 of Zhu, Ghahramani & Lafferty (ICML 2003): minimize the mean
@@ -460,6 +534,11 @@ def learn_sigmas(Z, A, labeled_idx, y_labeled, sigma0, eps, n_classes=None, maxi
         Starting length scale(s).
     maxiter : int
         Maximum number of L-BFGS-B iterations.
+    scale_free : bool
+        Use the scale-free weights of :func:`label_entropy_and_grad` (our
+        variant): only the proportions of the sigma_d are learned, their
+        common scale is arbitrary (the result can be normalized, e.g. to
+        geometric mean 1).
 
     Returns
     -------
@@ -476,7 +555,7 @@ def learn_sigmas(Z, A, labeled_idx, y_labeled, sigma0, eps, n_classes=None, maxi
     cache = {}
 
     def fun(x):
-        H, g, _ = label_entropy_and_grad(Z, A, labeled_idx, y_labeled, x, eps, n_classes)
+        H, g, _ = label_entropy_and_grad(Z, A, labeled_idx, y_labeled, x, eps, n_classes, scale_free=scale_free)
         cache[x.tobytes()] = H
         return H, g
 

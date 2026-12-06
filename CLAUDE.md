@@ -22,7 +22,7 @@ explored first (notebook 03, archived) and then abandoned.
 |---|---|
 | `docs/` | Study notes, paper summaries, project decisions. Index in `docs/README.md`. Main notes: `docs/notes_label_propagation.md` |
 | `reference/zhu_matlab/` | Zhu's original MATLAB code (unchanged, not ours, not MIT). Ground truth for our implementation |
-| `src/labelprop/` | Our Python package (reusable code): `datasets.py` (`load_drybean`), `representations.py` (R1, R2, R2-noExtent, R2⊥, `outlier_mask`), `graph.py` (`knn_graph`), `propagation.py` (`harmonic_function`, `extend_harmonic`, `class_mass_normalization`, `zhu_class_prior`, `label_entropy_and_grad`, `learn_sigmas`, `loo_harmonic`). No other files in `src/` |
+| `src/labelprop/` | Our Python package (reusable code): `datasets.py` (`load_drybean`), `representations.py` (R1, R2, R2-noExtent, R2⊥, `outlier_mask`), `graph.py` (`knn_graph`), `propagation.py` (`harmonic_function`, `extend_harmonic`, `class_mass_normalization`, `zhu_class_prior`, `label_entropy_and_grad`, `learn_sigmas`, `sigma_weights`, `loo_harmonic`). No other files in `src/` |
 | `tests/` | pytest tests of the package (`python -m pytest tests`); real-data tests skip if `data/raw` is empty |
 | `notebooks/` | Experiments, numbered `NN_description.ipynb` |
 | `data/raw/`, `data/processed/` | Datasets. **Contents are not tracked by git** |
@@ -127,6 +127,10 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-06 — `label_entropy_and_grad` / `learn_sigmas(..., scale_free=)`: our
+  variant w = A exp(−Q/Q̄), Q̄ = mean of Q on the edges: common scale of σ_d
+  fixed, only proportions learned (no trivial σ → 0 direction). `sigma_weights`
+  builds W. Default path bit-identical to before. 123 tests.
 - 2026-12-06 — Notebook 07 step G2c (`07_learned_sigmas_reps.npz`; joblib over
   draws, 1.54–1.73x measured): learned σ_d on R2-noExtent and R1 (l = 150, 5
   draws). Unsmoothed 10NN accuracy at m → learned: R2 0.877 → 0.896,
