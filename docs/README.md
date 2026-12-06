@@ -19,4 +19,5 @@ Porta; the dataset brief is by Katia; the main study notes are in English.
 | File | Lang. | Content |
 |---|---|---|
 | [`cv_label_propagation.pdf`](cv_label_propagation.pdf) | 🇮🇹 | Is cross-validation needed? The graph is built once; validation hides labels, it does not remove nodes; three ways to choose $\sigma$ (fixed, entropy minimisation, CV on labels) |
+| [`notebook_sections_map.md`](notebook_sections_map.md) | EN | Map from the internal plan names (X2, G2b, M06, "step N", …) to the current sections of notebooks 04–07, for updating references |
 | [`dataset_selection_brief.pdf`](dataset_selection_brief.pdf) | EN | Katia's brief comparing four UCI datasets (Steel Plates, Dry Bean, HAR, WDBC) and proposing **HAR** as the main application |

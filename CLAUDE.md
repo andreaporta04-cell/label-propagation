@@ -127,6 +127,13 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-06 — Notebook 06 restructured (text and order only; re-run): intro +
+  linked contents; sections 1 data, 2 draws, 3 CMN, 4 accuracy (4.1) + balanced
+  accuracy/recall (4.2, ex-M06), 5 degenerate regime (5.1 l = 7, 5.2 vary u),
+  6 σ/kernel, 7 LOO σ, 8 representations (8.1 accuracy, 8.2 LOO), 9 conclusions
+  with hyperparameter table. Old "main observations" split into 3/4.1/5.1.
+  Result tables saved only if absent (`table_once`). Name map:
+  `docs/notebook_sections_map.md`.
 - 2026-12-06 — Notebook 04 revised (text and structure only; re-run, results/
   unchanged): title "Dry Bean: exploratory data analysis", introduction with
   linked contents, "section N" instead of step names, no test-split wording,
@@ -352,7 +359,8 @@ adding files there.
 ## Open decisions / next steps
 
 - Team decision: adopt R2-noExtent as main representation? Supported by LOO on
-  labelled sets (step R), a priori (Extent not rotation invariant) and G2b σ_d.
+  labelled sets (notebook 06, section 8.2), a priori (Extent not rotation
+  invariant) and the learned σ_d of notebook 07.
 - Hyperparameters (k, σ, kernel, representation among the frozen candidates)
   may be selected only with the labels of the labelled set (e.g. leave-one-out
   on the labelled nodes, entropy minimization), never with evaluated labels.
@@ -366,10 +374,12 @@ adding files there.
   the 83 outliers are kept out of the graph (notebook 06). If they are kept
   in, prefer Laplace/Cauchy (`harmonic_function` warns on row sums).
 - Add `pandas` to `pyproject.toml` when the first notebook needs it.
-- Per-class recalls / confusion matrix of the harmonic predictions in notebook
-  06 section 4 (planned revision; already in comparisons/04): notebook 04
-  section 17(b) predicts errors mainly DERMASON ↔ SIRA, then DERMASON ↔ SEKER,
+- Per-class recalls are in notebook 06, section 4.2 (and comparisons/04); a
+  full confusion matrix (which classes are confused) is not printed yet:
+  notebook 04 section 17(b) predicts DERMASON ↔ SIRA, then DERMASON ↔ SEKER,
   HOROZ ↔ CALI.
+- Notebook 07 revision (same rules as 04–06), then update the references in
+  `notebooks/comparisons/` and `docs/` with `docs/notebook_sections_map.md`.
 - Notebook 04 section 17(c): ~50 low-density grains without |z| > 5 stay in the graph; check
   (no labels) whether they are weakly connected in the 10NN graph.
 
