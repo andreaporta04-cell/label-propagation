@@ -1,0 +1,5 @@
+K,fitted_on,pct_median,pct_q90,pct_max,outliers_in_lowest_1pct,outliers_in_lowest_2pct,outliers_in_lowest_83
+7,all grains,0.00874991,0.0323784,0.0506166,43,65,35
+7,without the 83,0.00387654,0.0122056,0.0244776,69,82,55
+27,all grains,0.0116296,0.0352581,0.0567452,40,55,32
+27,without the 83,0.00321199,0.0127077,0.0280219,70,80,57

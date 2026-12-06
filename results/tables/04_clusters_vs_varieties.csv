@@ -1,0 +1,99 @@
+method,variety,cluster,count,cluster_outliers
+K-means,DERMASON,0,2384,0
+K-means,DERMASON,1,1081,0
+K-means,DERMASON,2,15,2
+K-means,DERMASON,3,8,0
+K-means,DERMASON,4,21,72
+K-means,DERMASON,5,37,9
+K-means,DERMASON,6,0,0
+K-means,SIRA,0,1921,0
+K-means,SIRA,1,248,0
+K-means,SIRA,2,121,2
+K-means,SIRA,3,278,0
+K-means,SIRA,4,35,72
+K-means,SIRA,5,33,9
+K-means,SIRA,6,0,0
+K-means,SEKER,0,90,0
+K-means,SEKER,1,1906,0
+K-means,SEKER,2,1,2
+K-means,SEKER,3,0,0
+K-means,SEKER,4,3,72
+K-means,SEKER,5,27,9
+K-means,SEKER,6,0,0
+K-means,HOROZ,0,23,0
+K-means,HOROZ,1,1,0
+K-means,HOROZ,2,938,2
+K-means,HOROZ,3,695,0
+K-means,HOROZ,4,187,72
+K-means,HOROZ,5,16,9
+K-means,HOROZ,6,0,0
+K-means,CALI,0,31,0
+K-means,CALI,1,4,0
+K-means,CALI,2,130,2
+K-means,CALI,3,1111,0
+K-means,CALI,4,318,72
+K-means,CALI,5,29,9
+K-means,CALI,6,7,0
+K-means,BARBUNYA,0,89,0
+K-means,BARBUNYA,1,14,0
+K-means,BARBUNYA,2,33,2
+K-means,BARBUNYA,3,198,0
+K-means,BARBUNYA,4,29,72
+K-means,BARBUNYA,5,955,9
+K-means,BARBUNYA,6,4,0
+K-means,BOMBAY,0,0,0
+K-means,BOMBAY,1,0,0
+K-means,BOMBAY,2,0,2
+K-means,BOMBAY,3,0,0
+K-means,BOMBAY,4,36,72
+K-means,BOMBAY,5,0,9
+K-means,BOMBAY,6,486,0
+Gaussian mixture,DERMASON,0,1730,0
+Gaussian mixture,DERMASON,1,1551,0
+Gaussian mixture,DERMASON,2,46,0
+Gaussian mixture,DERMASON,3,0,0
+Gaussian mixture,DERMASON,4,22,0
+Gaussian mixture,DERMASON,5,94,68
+Gaussian mixture,DERMASON,6,103,15
+Gaussian mixture,SIRA,0,1219,0
+Gaussian mixture,SIRA,1,987,0
+Gaussian mixture,SIRA,2,9,0
+Gaussian mixture,SIRA,3,15,0
+Gaussian mixture,SIRA,4,173,0
+Gaussian mixture,SIRA,5,169,68
+Gaussian mixture,SIRA,6,64,15
+Gaussian mixture,SEKER,0,80,0
+Gaussian mixture,SEKER,1,75,0
+Gaussian mixture,SEKER,2,1729,0
+Gaussian mixture,SEKER,3,0,0
+Gaussian mixture,SEKER,4,0,0
+Gaussian mixture,SEKER,5,2,68
+Gaussian mixture,SEKER,6,141,15
+Gaussian mixture,HOROZ,0,12,0
+Gaussian mixture,HOROZ,1,23,0
+Gaussian mixture,HOROZ,2,0,0
+Gaussian mixture,HOROZ,3,1442,0
+Gaussian mixture,HOROZ,4,108,0
+Gaussian mixture,HOROZ,5,229,68
+Gaussian mixture,HOROZ,6,46,15
+Gaussian mixture,CALI,0,29,0
+Gaussian mixture,CALI,1,42,0
+Gaussian mixture,CALI,2,1,0
+Gaussian mixture,CALI,3,27,0
+Gaussian mixture,CALI,4,1208,0
+Gaussian mixture,CALI,5,292,68
+Gaussian mixture,CALI,6,31,15
+Gaussian mixture,BARBUNYA,0,24,0
+Gaussian mixture,BARBUNYA,1,39,0
+Gaussian mixture,BARBUNYA,2,0,0
+Gaussian mixture,BARBUNYA,3,3,0
+Gaussian mixture,BARBUNYA,4,47,0
+Gaussian mixture,BARBUNYA,5,32,68
+Gaussian mixture,BARBUNYA,6,1177,15
+Gaussian mixture,BOMBAY,0,0,0
+Gaussian mixture,BOMBAY,1,0,0
+Gaussian mixture,BOMBAY,2,0,0
+Gaussian mixture,BOMBAY,3,0,0
+Gaussian mixture,BOMBAY,4,489,0
+Gaussian mixture,BOMBAY,5,27,68
+Gaussian mixture,BOMBAY,6,6,15

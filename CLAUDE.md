@@ -91,8 +91,8 @@ adding files there.
   R2-noExtent, R2⊥ (`"R2perp"`: each of the 5 shape coordinates replaced by
   its residual on [1, log Area], then z-score; introduced *after* step 12,
   which used labels, so not a label-free choice). Code:
-  `labelprop.representations.make_representation(name)`. Steps 10 and 12 use
-  the labels (descriptive diagnostics, marked as such).
+  `labelprop.representations.make_representation(name)`. Steps 10, 12, 15 and
+  17(b) use the labels (descriptive diagnostics, marked as such).
 - Traps: features on very different scales (Area ~1e4–1e5, ShapeFactor1–2
   ~1e-3), so Euclidean distances need a scaling decision; many features are
   deterministic functions of each other (Area, ConvexArea, EquivDiameter,
@@ -127,6 +127,13 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-06 — `04_drybean_eda` step 17 (emallbert), K-means / GMM on R2:
+  (a) no labels, K = 1–30: no elbow, silhouette ≤ 0.36 (0.26 at K = 7), BIC
+  min K = 27 (flat 19–27), only K = 2, 5 stable → no 7 separated groups.
+  (b) labels, descriptive: K = 7 ARI 0.39 / 0.44; DERMASON–SIRA never split,
+  concave-contour cluster mixes varieties. (c) no labels: the 83 outliers
+  are low-density (all in lowest 6%), but only ~1/3 of the 83 lowest-density
+  grains are |z| > 5 outliers. Outputs `results/*/04_clust*`, `04_outliers_gmm_*`.
 - 2026-12-06 — Notebook 05 revised (text and structure only, re-run, outputs
   unchanged): introduction with linked contents, no internal step names,
   "full graph" = complete graph only, conclusions per section, new section 8
@@ -349,6 +356,10 @@ adding files there.
   the 83 outliers are kept out of the graph (notebook 06). If they are kept
   in, prefer Laplace/Cauchy (`harmonic_function` warns on row sums).
 - Add `pandas` to `pyproject.toml` when the first notebook needs it.
+- Confusion matrix of the harmonic predictions (notebook 06): step 17(b)
+  predicts errors mainly DERMASON ↔ SIRA, then DERMASON ↔ SEKER, HOROZ ↔ CALI.
+- Step 17(c): ~50 low-density grains without |z| > 5 stay in the graph; check
+  (no labels) whether they are weakly connected in the 10NN graph.
 
 ## Keeping this file up to date (mandatory)
 
