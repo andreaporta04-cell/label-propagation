@@ -127,6 +127,11 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-06 — Notebook 07 step G2c (`07_learned_sigmas_reps.npz`; joblib over
+  draws, 1.54–1.73x measured): learned σ_d on R2-noExtent and R1 (l = 150, 5
+  draws). Unsmoothed 10NN accuracy at m → learned: R2 0.877 → 0.896,
+  R2-noExtent 0.892 → 0.902, R1 0.894 → 0.899 (R1 hit maxiter in 3/5). Same
+  ranking as G2b; on R1 one feature per redundant group kept, others off.
 - 2026-12-06 — Notebook 06 step R (`06_representation_loo.npz`): representations
   compared by LOO on labelled nodes only (10 draws, l ∈ {35, 140, 700}). LOO
   separates {R1, R2-noExtent} > {R2, R2⊥} like U; R2-noExtent > R2 in 10/10
