@@ -127,6 +127,12 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-06 — `04_drybean_eda` step 18 (emallbert, no labels): K-means on the
+  4 frozen representations, K = 2–20. Max silhouette R2-noExtent 0.415, R1
+  0.404, R2 0.361, R2⊥ 0.299 (K = 7: 0.33 / 0.31 / 0.26 / 0.26); ranking
+  follows effective dimension (2.5 / 2.6 / 3.1 / 3.6). First split = size
+  (R1, R2, R2-noExtent); R2⊥ finds shape groups at equal size. K = 7
+  partitions differ across representations (ARI 0.42–0.65). Descriptive only.
 - 2026-12-06 — `04_drybean_eda` step 17 (emallbert), K-means / GMM on R2:
   (a) no labels, K = 1–30: no elbow, silhouette ≤ 0.36 (0.26 at K = 7), BIC
   min K = 27 (flat 19–27), only K = 2, 5 stable → no 7 separated groups.
