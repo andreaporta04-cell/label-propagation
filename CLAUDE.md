@@ -127,6 +127,14 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-06 — Notebook 07 restructured (text and order only; re-run): title
+  "dense experiments on a 2,978-grain subsample", intro + linked contents;
+  1 subsample + draws, 2 conditioning, 3 full vs 10NN map, 4 kernels, 5 choosing
+  σ (5.1 entropy, 5.2 LOO, 5.3 regimes), 6 learned σ_d (6.1 R2, 6.2 other reps,
+  6.3 few labels + scale-free, 6.4 class metrics), 7 conclusions. Theoretical-
+  note section removed with its files (`07_theory_*`, read by nothing else).
+  R2-noExtent σ_H at l = 150: n.c. in 4/5 draws (same 1e-3 gate everywhere;
+  table now prints "n.c. in 4/5"). References in 04–06 and the name map updated.
 - 2026-12-06 — Notebook 06 restructured (text and order only; re-run): intro +
   linked contents; sections 1 data, 2 draws, 3 CMN, 4 accuracy (4.1) + balanced
   accuracy/recall (4.2, ex-M06), 5 degenerate regime (5.1 l = 7, 5.2 vary u),
@@ -378,8 +386,11 @@ adding files there.
   full confusion matrix (which classes are confused) is not printed yet:
   notebook 04 section 17(b) predicts DERMASON ↔ SIRA, then DERMASON ↔ SEKER,
   HOROZ ↔ CALI.
-- Notebook 07 revision (same rules as 04–06), then update the references in
-  `notebooks/comparisons/` and `docs/` with `docs/notebook_sections_map.md`.
+- Update the references in `notebooks/comparisons/` and `docs/` with
+  `docs/notebook_sections_map.md` (all four notebooks now revised).
+- Windows checkouts (`core.autocrlf=true`) break the hash checks of notebook 06
+  section 4.2 and notebook 07 section 6.4 (CRLF in `src/*.py`); consider a
+  `.gitattributes` with `*.py text eol=lf`.
 - Notebook 04 section 17(c): ~50 low-density grains without |z| > 5 stay in the graph; check
   (no labels) whether they are weakly connected in the 10NN graph.
 

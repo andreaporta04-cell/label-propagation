@@ -4,7 +4,7 @@ The notebooks no longer use the internal names of the work plan (X2, G2b, M06, "
 This table maps every old name to its current notebook and section, so that the references in the
 notebooks of `notebooks/comparisons/` and in the documents of `docs/` can be updated.
 
-Last update: 2026-12-06 (revisions of notebooks 04, 05 and 06). Notebook 07 has not been revised yet.
+Last update: 2026-12-06 (revisions of notebooks 04, 05, 06 and 07).
 
 ## Notebook 04 — Dry Bean: exploratory data analysis
 
@@ -48,23 +48,31 @@ Notebook 06 was reordered. Old section numbers are given as well, because some d
 | M06 (balanced accuracy, recall per class) | 12 | notebook 06, section 4.2 |
 | — | — | notebook 06, section 9 "Conclusions" (new) |
 
-## Notebook 07 — experiments on the 2,978-grain subsample
+## Notebook 07 — Dry Bean: dense experiments on a 2,978-grain subsample
 
-To be updated after the revision of notebook 07. Until then, the current section of each name is:
+Notebook 07 was reordered; the old section on the theoretical note (T) was removed, with its result
+files (`07_theory_checks.npz`, `07_theory_criteria.csv`, `07_theory_calibration.png`).
 
-| Old name | Current location (before the revision) |
+| Old name | Old section | Current location |
+|---|---|---|
+| — (subsample) | 1 | notebook 07, section 1 |
+| — (label draws) | 2 | notebook 07, section 1 |
+| — (dense graphs and conditioning) | 3 | conditioning: section 2; graph definitions: sections 2–3 |
+| X3 (accuracy map over σ, full vs 10NN) | 4, 5, 6 | notebook 07, section 3 |
+| G2a (label entropy as a function of σ, σ_H, unsmoothed solution) | 7 | notebook 07, section 5.1 |
+| G2b (learned σ_d per coordinate, R2, l = 150) | 8 | notebook 07, section 6.1 |
+| CV (leave-one-out for σ on the subsample) | 9 | notebook 07, section 5.2 |
+| K3 (kernels on the full graph) | 10 | notebook 07, section 4 |
+| T (checks of the theoretical note) | 11 | removed |
+| G2c (learned σ_d on R2-noExtent and R1) | 12 | notebook 07, section 6.2 |
+| G2d (learned σ_d with few labels, ZGL and scale-free) | 13 | notebook 07, section 6.3 |
+| M07 (balanced accuracy, recall per class, normalization control) | 14 | notebook 07, section 6.4 |
+| — | — | notebook 07, section 5.3 "The two criteria and their regimes of validity" (new) |
+| — | — | notebook 07, section 7 "Conclusions" (new) |
+
+## Names defined outside the notebooks
+
+| Old name | Current location |
 |---|---|
-| G2a (label entropy as a function of σ) | notebook 07, section 7 |
-| G2b (learned σ_d per coordinate, R2) | notebook 07, section 8 |
-| CV (leave-one-out for σ on the subsample) | notebook 07, section 9 |
-| K3 (kernels on the full graph) | notebook 07, section 10 |
-| T (checks of the theoretical note) | notebook 07, section 11 |
-| G2c (learned σ_d on R2-noExtent and R1) | notebook 07, section 12 |
-| G2d (learned σ_d with few labels, ZGL and scale-free) | notebook 07, section 13 |
-| M07 (class-aware assessment of G2d, normalization control) | notebook 07, section 14 |
-
-## Names not found
-
-**X1** and **X3** do not appear in any notebook, document or commit message of the repository. They
-probably come from the work plan but were never used in the repository; whoever used them should add
-the corresponding section here.
+| X1 (first accuracy curve with the labels) | notebook 06, sections 2–4.1 |
+| X3 (accuracy map over σ) | notebook 07, section 3 |
