@@ -127,6 +127,11 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-06 — Notebook 04 revised (text and structure only; re-run, results/
+  unchanged): title "Dry Bean: exploratory data analysis", introduction with
+  linked contents, "section N" instead of step names, no test-split wording,
+  section 13 = R2 adopted 2026-12-03, closing "Result" lines, new section 19
+  "Summary and decisions". Figure texts still say "step" (kept: PNGs unchanged).
 - 2026-12-06 — `04_drybean_eda` step 18 (emallbert, no labels): K-means on the
   4 frozen representations, K = 2–20. Max silhouette R2-noExtent 0.415, R1
   0.404, R2 0.361, R2⊥ 0.299 (K = 7: 0.33 / 0.31 / 0.26 / 0.26); ranking
@@ -351,7 +356,6 @@ adding files there.
 - Hyperparameters (k, σ, kernel, representation among the frozen candidates)
   may be selected only with the labels of the labelled set (e.g. leave-one-out
   on the labelled nodes, entropy minimization), never with evaluated labels.
-- Notebook 04: add the interpretation markdown of steps 5–7.
 - Check the connected components of the graph in R1 (BOMBAY separate cluster).
 - Labelled-set sampling: A (resample until every class is present) is
   implemented in notebook 06; B (balanced) still open as a comparison.
@@ -362,9 +366,11 @@ adding files there.
   the 83 outliers are kept out of the graph (notebook 06). If they are kept
   in, prefer Laplace/Cauchy (`harmonic_function` warns on row sums).
 - Add `pandas` to `pyproject.toml` when the first notebook needs it.
-- Confusion matrix of the harmonic predictions (notebook 06): step 17(b)
-  predicts errors mainly DERMASON ↔ SIRA, then DERMASON ↔ SEKER, HOROZ ↔ CALI.
-- Step 17(c): ~50 low-density grains without |z| > 5 stay in the graph; check
+- Per-class recalls / confusion matrix of the harmonic predictions in notebook
+  06 section 4 (planned revision; already in comparisons/04): notebook 04
+  section 17(b) predicts errors mainly DERMASON ↔ SIRA, then DERMASON ↔ SEKER,
+  HOROZ ↔ CALI.
+- Notebook 04 section 17(c): ~50 low-density grains without |z| > 5 stay in the graph; check
   (no labels) whether they are weakly connected in the 10NN graph.
 
 ## Keeping this file up to date (mandatory)
