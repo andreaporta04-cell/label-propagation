@@ -127,6 +127,11 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-06 — Notebook 07 step G2d (`07_learned_sigmas_fewlabels.npz`, 5 draws,
+  R2-noExtent and R2): l = 35 ZGL stays at small σ (geo-mean 0.22–0.35 m, n_eff
+  ≈ 1.8, unsmoothed n.c. 5/5); scale-free: n_eff ≈ 11, computable, gain small
+  (+0.003 / +0.016, unstable). l = 150: both +0.010–0.020 (5/5). Same ranking
+  (size, elongation < roundness < contour); scale-free contrasts extreme.
 - 2026-12-06 — `label_entropy_and_grad` / `learn_sigmas(..., scale_free=)`: our
   variant w = A exp(−Q/Q̄), Q̄ = mean of Q on the edges: common scale of σ_d
   fixed, only proportions learned (no trivial σ → 0 direction). `sigma_weights`
