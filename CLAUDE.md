@@ -127,6 +127,10 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-06 — Notebook 06 step R (`06_representation_loo.npz`): representations
+  compared by LOO on labelled nodes only (10 draws, l ∈ {35, 140, 700}). LOO
+  separates {R1, R2-noExtent} > {R2, R2⊥} like U; R2-noExtent > R2 in 10/10
+  draws at l = 35, 140 (7/10 at 700). Legitimate support for dropping Extent.
 - 2026-12-06 — Notebook 06 step CV2 (`06_loo.npz`, sparse LOO on 13,460, 10
   draws, l ∈ {35, 140, 700}, 13 σ): σ ≤ 0.32 m not computable, 0.46 m valid in
   4–5/10 draws (X2 at 0.5 m valid, row dev ≤ 8e-4). l = 35: σ_LOO median 0.68 m,
@@ -311,8 +315,8 @@ adding files there.
 
 ## Open decisions / next steps
 
-- X4: R2 is beaten by R1 and R2-noExtent on evaluated labels; any change of
-  representation/weights must be decided by LOO or entropy on labelled sets.
+- Team decision: adopt R2-noExtent as main representation? Supported by LOO on
+  labelled sets (step R), a priori (Extent not rotation invariant) and G2b σ_d.
 - Hyperparameters (k, σ, kernel, representation among the frozen candidates)
   may be selected only with the labels of the labelled set (e.g. leave-one-out
   on the labelled nodes, entropy minimization), never with evaluated labels.
