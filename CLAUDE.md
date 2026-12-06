@@ -127,6 +127,10 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-06 — Notebook 05 revised (text and structure only, re-run, outputs
+  unchanged): introduction with linked contents, no internal step names,
+  "full graph" = complete graph only, conclusions per section, new section 8
+  "Summary and decisions". Notebooks 06 and 07 still use internal step names.
 - 2026-12-06 — Notebook 07 step G2d (`07_learned_sigmas_fewlabels.npz`, 5 draws,
   R2-noExtent and R2): l = 35 ZGL stays at small σ (geo-mean 0.22–0.35 m, n_eff
   ≈ 1.8, unsmoothed n.c. 5/5); scale-free: n_eff ≈ 11, computable, gain small
