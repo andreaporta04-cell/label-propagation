@@ -127,6 +127,10 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-07 — `docs/armonica_svm.pdf` (harmonic = hard-margin SVM with kernel L⁺)
+  revised with Katia's corrections: Gaussian SVM σ → 0 gives the majority class
+  off the training set (Keerthi & Lin 2003), 1-NN only with b = 0; exact harmonic
+  needs γ_A = 0 and γ_I ≤ 1/(l C*), not just γ_A/γ_I → 0. Corrections file removed.
 - 2026-12-06 — Notebook 07 restructured (text and order only; re-run): title
   "dense experiments on a 2,978-grain subsample", intro + linked contents;
   1 subsample + draws, 2 conditioning, 3 full vs 10NN map, 4 kernels, 5 choosing
