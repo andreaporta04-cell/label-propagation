@@ -2,8 +2,8 @@
 
 Drafted 6 December 2026 from the executed project notebooks and their saved
 results. This is reusable explanatory text, not a finished report or a record
-of new experiments. M06/M07 (notebooks 06 and 07) are executed and reviewed;
-the detailed reviews of the G2d update and of the class-aware metrics are kept
+of new experiments. The class-balanced metrics (notebook 06, section 4.2; notebook 07, section 6.4) are executed and reviewed;
+the detailed reviews of the few-label sigma_d update (notebook 07, section 6.3) and of the class-aware metrics are kept
 in local working notes, not in the repository.
 
 ## 1. Question, scenario and scope
@@ -211,7 +211,7 @@ may be reused across folds only if its construction is label-independent and
 unchanged. Learned feature scales, representation selection or CMN priors that
 use labels must exclude j inside its fold when they are part of the validated
 training procedure. The current scalar LOO comparison does not cross-validate
-the separately learned G2d metric.
+the separately learned metric of notebook 07, section 6.3.
 
 Harmonic prediction is linear in fixed anchor scores, which connects to course
 linear smoothers and enables the colleague's Schur-complement LOO shortcut.
@@ -245,9 +245,9 @@ not permission to select the reported predictor with evaluated labels.
 | k_g and OR symmetrization | Sparse graph support | k_g=10 fixed; full graph as controlled alternative | Input only in main protocol |
 | m | Reference affinity scale | Median edge length of this representation/cohort's unweighted 10NN-OR graph | No labels, but query inputs are available |
 | Scalar sigma | Decay of affinity with distance | Fixed m or 13 factors from 0.1 to 10 times m, chosen by existing anchor LOO | Anchor labels only; raw accuracy selector unchanged |
-| sigma_d | Coordinate contributions to weighted distance | Entropy learning, separately assessed in 07 G2b–G2d | Anchor labels only; learned parameters would need refitting in CV folds |
-| Scale-free normalization | Removes common scale of sigma_d | Declared G2d extension; equal-scale control prepared in M07 | Qbar uses inputs/edges; learned ratios use anchors |
-| epsilon | Uniform transition smoothing during entropy learning | Sensitivity study; 0.01 in G2d; zero for its final predictions | Fixed experimental setting, not selected with query accuracy |
+| sigma_d | Coordinate contributions to weighted distance | Entropy learning, separately assessed in notebook 07, sections 6.1–6.3 | Anchor labels only; learned parameters would need refitting in CV folds |
+| Scale-free normalization | Removes common scale of sigma_d | Declared extension (07, section 6.3); equal-scale control in 07, section 6.4 | Qbar uses inputs/edges; learned ratios use anchors |
+| epsilon | Uniform transition smoothing during entropy learning | Sensitivity study; 0.01 in 07, section 6.3; zero for its final predictions | Fixed experimental setting, not selected with query accuracy |
 | k_c | Number of labelled neighbours in supervised kNN | 1,3,5,9,15,25 eligible at k<=l-1; anchor LOO | Anchor labels only; smallest-k validation tie, explicit k=1 zero-signal fallback |
 | CMN q | Desired relative class score mass | Anchor counts +1; raw and CMN always kept separate | Anchor labels; known-proportions version is explicitly oracle |
 | alpha | Strength of U–U coupling relative to direct anchor averaging | Analytical/mechanistic bridge, not an extra selected predictor | No tuning on U outcomes |
@@ -296,9 +296,9 @@ not an equivalence theorem. At 150 labels, 10NN fixed-m SIRA recall is about
 failure at ordinary m belongs mainly to the full graph. Class-specific
 behaviour therefore refines, rather than merely repeats, the accuracy story.
 
-The colleague's G2d adds a different, five-draw result: removing the common-scale
+Notebook 07 (section 6.3) adds a different, five-draw result: removing the common-scale
 direction avoids the observed low-label numerical failures but does not ensure
-a consistent accuracy improvement. M07 now confirms a learning effect against its own equal-scale normalization
+a consistent accuracy improvement. Section 6.4 of notebook 07 confirms a learning effect against its own equal-scale normalization
 at150 on both primary metrics in5/5 draws per representation. The class-level
 results also expose CMN trade-offs; see the saved-result review.
 
@@ -306,7 +306,7 @@ results also expose CMN trade-offs; see the saved-result review.
 descriptive, all labels used).**
 SIRA–DERMASON mixing is *not* enriched relative to prevalence or weighted
 volume (enrichment 0.41–0.51 < 1), but it is the largest leak of any variety
-(above). On the same graph, the M06 predictions put the errors where the leak
+(above). On the same graph, the predictions of notebook 06 (section 4.2) put the errors where the leak
 is: at l = 140 the SIRA error rate rises from 0.31 for SIRA grains with no
 DERMASON neighbour to 0.89 for those with more than half their weight towards
 DERMASON, and 91% of SIRA errors are predicted DERMASON. The concentration at
@@ -324,6 +324,22 @@ full graph and why sigma = m is robust on 10NN. This supports a geometric
 explanation; it does not prove a unique cause, and the neighbour-label fraction
 is not a usable predictor or a licence for label-informed edge editing. SVM
 remains an optional later benchmark.
+
+**Representation sensitivity ([comparisons 06](../notebooks/comparisons/06_r2noextent_sensitivity.ipynb)).**
+R2 stays the reference representation. Re-running all 14 procedures of
+comparisons 04 (block I) on R2-noExtent (same 2,978 nodes, same 10 draws,
+l = 35 and 150; support, median m and every LOO choice rebuilt on the new
+representation) raises every local-averaging and 10NN procedure by +4 to +9 pp
+at l = 35 and about +2 pp at l = 150, in nearly every draw, consistent with the
+label-only comparison of notebook 06 (section 8.2). The ranking does not change:
+at l = 150 harmonic 10NN (LOO) beats NW (LOO) by +2.4 / +2.8 pp and kNN by
++2.4 / +2.9 pp (accuracy / BA, 10/10 draws); at l = 35 it needs CMN; sigma = m is
+as good as LOO. The full-graph results do not transfer: on R2-noExtent every
+sigma < m is numerically invalid under the 1e-3 rule (a few nearly isolated
+grains), so its LOO is pinned at m. This is a development comparison on the
+draws used to build the protocol, not a test of a new main representation.
+Sources: [`13_representation_paired.csv`](../results/tables/13_representation_paired.csv),
+figure [`13_representation_differences.png`](../results/figures/13_representation_differences.png).
 Sources: [`12_sira_edge_mixing.csv`](../results/tables/12_sira_edge_mixing.csv),
 [`12_sira_edge_errors.csv`](../results/tables/12_sira_edge_errors.csv),
 [`12_sira_mixing_vs_sigma.csv`](../results/tables/12_sira_mixing_vs_sigma.csv);
