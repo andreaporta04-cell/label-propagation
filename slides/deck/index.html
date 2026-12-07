@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Label propagation via diffusion on a graph — MATH-412</title>
+<!--
+  EDITABLE SOURCE of the oral slides (MATH-412, 8 Dec 2026).
+  Each <section class="slide"> is one 1920x1080 page. Maths is written in LaTeX between $...$ (KaTeX, bundled offline).
+  Export to PDF:  see README.md (headless Chrome "print to PDF", or open in Chrome > Print > Save as PDF, margins none, background graphics on).
+  Every number on the slides comes from results/tables (see the source line at the bottom of each slide and SOURCES.md).
+-->
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="deck.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});document.body.setAttribute('data-math','done')"></script>
+</head>
+<body>
+
+<!-- ============ 1. TITLE ============ -->
+<section class="slide bg-cream" style="padding:0">
+  <img src="charts/art_title.svg" style="position:absolute;right:-60px;top:70px;width:1100px">
+  <div style="position:absolute;left:110px;top:86px;display:flex;align-items:center;gap:26px">
+    <img src="img/epfl-logo.svg" style="height:62px">
+    <div style="width:2px;height:46px;background:var(--plum);opacity:.5"></div>
+    <div style="font:600 21px/1.25 Inter;letter-spacing:.14em;color:var(--plum)">MATH-412<br><span style="font-weight:500;letter-spacing:.06em;color:var(--muted)">Statistical Machine Learning</span></div>
+  </div>
+  <div style="position:absolute;left:110px;top:270px;width:900px">
+    <h1 style="font-size:104px;line-height:.98;letter-spacing:-.02em">Label propagation via diffusion on a graph</h1>
+    <div class="rule" style="margin-top:34px"></div>
+    <p style="margin-top:30px;font:500 34px/1.3 InterDisplay;color:var(--ink)">Harmonic functions on the Dry Bean dataset:<br>when does the geometry of unlabelled grains help?</p>
+  </div>
+  <div style="position:absolute;left:110px;bottom:120px">
+    <div style="font:700 30px/1.3 InterDisplay;color:var(--plum)">Andrea Porta &nbsp;·&nbsp; Katia Russo &nbsp;·&nbsp; Emanuele Albert</div>
+    <div class="small muted" style="margin-top:10px">Session 3 · 14:51 &nbsp;|&nbsp; 8 December 2026 &nbsp;|&nbsp; after Zhu, Ghahramani &amp; Lafferty, ICML 2003</div>
+  </div>
+  <div class="tiny muted" style="position:absolute;right:110px;bottom:84px;text-align:right">Background: 102 real Dry Bean grains, 2-D PCA of our representation R2, 3-NN graph (illustration)</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>1 / 12</div></div>
+</section>
+
+<!-- ============ 2. THE QUESTION ============ -->
+<section class="slide bg-blush">
+  <div class="kicker">01 / The question</div>
+  <h1>Few labels, many measurements</h1>
+  <div class="row" style="margin-top:40px;gap:40px;align-items:stretch">
+    <div class="card" style="flex:1;padding:26px 30px 18px">
+      <div class="lab">Local averaging (kNN, NW) · schematic</div>
+      <img src="charts/q_knn.svg" style="width:100%;height:330px;margin:24px 0 18px">
+      <p class="small">A query only sees the <b>labelled</b> grains: with few labels, the nearest one can belong to the <b>other</b> class.</p>
+    </div>
+    <div style="display:flex;align-items:center"><span class="arrow">→</span></div>
+    <div class="card hl" style="flex:1;padding:26px 30px 18px">
+      <div class="lab" style="color:var(--orange-deep)">Label propagation · schematic</div>
+      <img src="charts/q_graph.svg" style="width:100%;height:330px;margin:24px 0 18px">
+      <p class="small">Labels travel along chains of similar <b>unlabelled</b> grains: the query follows its own class.</p>
+    </div>
+    <div style="width:430px;display:flex;flex-direction:column;justify-content:center;gap:26px">
+      <div><div class="lab">Semi-supervised</div><p class="small" style="margin-top:6px">labels give the <b>meaning</b> of the classes, unlabelled inputs give the <b>geometry</b></p></div>
+      <div><div class="lab">Transductive</div><p class="small" style="margin-top:6px">predict the rest of the <b>same, already measured</b> batch, not future grains</p></div>
+      <div class="small muted" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+        <span><svg width="30" height="20" viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="#5B1538"/></svg> labelled (anchor)</span>
+        <span><svg width="30" height="20" viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="#F7BE9F" stroke="#5B1538" stroke-width=".14"/></svg> unlabelled (pale colour = true class, hidden)</span>
+        <span><svg width="30" height="20" viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="#fff" stroke="#E8622C" stroke-width=".2"/></svg> query</span>
+      </div>
+    </div>
+  </div>
+  <div class="qbox" style="margin-top:40px">With only a few labelled grains in a measured batch, when does the geometry of the <span style="color:var(--orange-deep)">unlabelled</span> grains help classify the rest, and when does it hurt?</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>2 / 12</div></div>
+</section>
+
+<!-- ============ 3. THE DATA ============ -->
+<section class="slide bg-cream">
+  <div class="kicker">02 / The data</div>
+  <h1>Dry Bean: 13,543 grains, seven varieties</h1>
+  <div class="row" style="margin-top:26px;gap:56px">
+    <div style="flex:1.75">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:26px 14px">
+        <!-- beans drawn to the same scale: class-mean major/minor axis length (pixels) -->
+        <div style="text-align:center"><img src="charts/bean_DERMASON.svg" style="width:100%"><div style="font:700 21px Inter;color:var(--plum);letter-spacing:.06em">DERMASON</div><div class="small muted">3,546 · 26.2%</div></div>
+        <div style="text-align:center"><img src="charts/bean_SIRA.svg" style="width:100%"><div style="font:700 21px Inter;color:var(--plum);letter-spacing:.06em">SIRA</div><div class="small muted">2,636 · 19.5%</div></div>
+        <div style="text-align:center"><img src="charts/bean_SEKER.svg" style="width:100%"><div style="font:700 21px Inter;color:var(--plum);letter-spacing:.06em">SEKER</div><div class="small muted">2,027 · 15.0%</div></div>
+        <div style="text-align:center"><img src="charts/bean_HOROZ.svg" style="width:100%"><div style="font:700 21px Inter;color:var(--plum);letter-spacing:.06em">HOROZ</div><div class="small muted">1,860 · 13.7%</div></div>
+        <div style="text-align:center"><img src="charts/bean_CALI.svg" style="width:100%"><div style="font:700 21px Inter;color:var(--plum);letter-spacing:.06em">CALI</div><div class="small muted">1,630 · 12.0%</div></div>
+        <div style="text-align:center"><img src="charts/bean_BARBUNYA.svg" style="width:100%"><div style="font:700 21px Inter;color:var(--plum);letter-spacing:.06em">BARBUNYA</div><div class="small muted">1,322 · 9.8%</div></div>
+        <div style="text-align:center"><img src="charts/bean_BOMBAY.svg" style="width:100%"><div style="font:700 21px Inter;color:var(--plum);letter-spacing:.06em">BOMBAY</div><div class="small muted">522 · 3.9%</div></div>
+        <div style="display:flex;align-items:center;justify-content:center;text-align:center"><div><div class="num o" style="font-size:72px">6.8×</div><div class="small muted">largest / smallest<br>class</div></div></div>
+      </div>
+      <div class="tiny muted" style="margin-top:12px">Beans drawn to one common scale from each variety's mean major/minor axis length; colours are class codes (used throughout), not seed colours.</div>
+    </div>
+    <div style="flex:1">
+      <ul class="bullets" style="margin-top:0">
+        <li class="small"><b>13,611 imaged grains</b>, 16 size and shape descriptors; 68 duplicate rows removed → 13,543</li>
+        <li class="small"><b>Representation R2</b>: standardized logs of Area, AspectRation, ShapeFactor4, Solidity, roundness, Extent</li>
+        <li class="small"><b>83 outliers</b> (a coordinate with |z| &gt; 5) kept out of the graph → <b>13,460 nodes</b></li>
+        <li class="small"><b>Anchors</b> = the few grains whose label we keep; class-covered random draws, repeated 10–20 times</li>
+        <li class="small"><b>Metrics</b>: accuracy and balanced accuracy, plus class recall</li>
+      </ul>
+      <div class="card" style="margin-top:14px;padding:16px 24px">
+        <div class="lab">Information boundary</div>
+        <div style="font-size:30px;margin-top:10px;color:var(--plum)">$\hat y_U = M\big(X_{\text{all}},\,A,\,y_A;\ \hat\theta\big)$</div>
+        <div class="small" style="margin-top:6px">inputs shape the graph; per-draw tuning sees <b>anchor labels only</b>, never $y_U$</div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Data: Koklu &amp; Ozkan (2020), <i>Multiclass classification of dry beans using computer vision and machine learning techniques</i>, Comput. Electron. Agric. 174, 105507; UCI Machine Learning Repository. Counts recomputed from the raw file.</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>3 / 12</div></div>
+</section>
+
+<!-- ============ 4. GEOMETRY, NOT CLUSTERS ============ -->
+<section class="slide bg-peach">
+  <div class="kicker">02 / Geometry</div>
+  <h1>A geometry, not seven clusters</h1>
+  <div class="row" style="margin-top:30px;gap:60px;align-items:flex-start">
+    <div style="flex:1.15">
+      <img src="charts/kmeans.svg" style="width:100%;max-height:640px">
+      <div class="small muted" style="margin-top:4px">Grains per variety (rows) in each K-means cluster; colour = share of the variety.</div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:22px;padding-top:10px">
+      <div class="card"><div style="display:flex;align-items:baseline;gap:22px"><span class="num">0.26</span><span class="small">K-means silhouette (K = 7, R2)</span></div></div>
+      <div class="card"><div style="display:flex;align-items:baseline;gap:22px"><span class="num" style="white-space:nowrap">0.39 / 0.44</span><span class="small">adjusted Rand index with the varieties<br>(K-means / Gaussian mixture)</span></div></div>
+      <div class="card hl"><div style="display:flex;align-items:baseline;gap:22px"><span class="num o" style="white-space:nowrap">59.8 / 67.4%</span><span class="small">cluster-then-label accuracy,<br>even with <b>oracle</b> majority labels</span></div></div>
+      <p class="small" style="margin-top:4px">DERMASON and SIRA share cluster C1 (2,384 + 1,921 grains) → rely on <b>local similarity</b>.</p>
+    </div>
+  </div>
+  <div class="src">Descriptive diagnostic on all 13,543 grains (labels used only to describe the partitions; not a matched benchmark). Source: results/tables/04_clusters_vs_varieties.csv, main notebook 04.</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>4 / 12</div></div>
+</section>
+
+<!-- ============ 5. METHOD ============ -->
+<section class="slide bg-cream">
+  <div class="kicker">03 / Method</div>
+  <h1>From grains to a harmonic graph</h1>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:24px">
+    <div style="flex:1;text-align:center"><img src="charts/toy_points.svg" style="width:100%;height:330px"><div class="lab">Points</div></div>
+    <span class="arrow">→</span>
+    <div style="flex:1;text-align:center"><img src="charts/toy_edges.svg" style="width:100%;height:330px"><div class="lab">Edges</div></div>
+    <span class="arrow">→</span>
+    <div style="flex:1;text-align:center"><img src="charts/toy_labels.svg" style="width:100%;height:330px"><div class="lab">Anchors</div></div>
+    <span class="arrow">→</span>
+    <div style="flex:1;text-align:center"><img src="charts/toy_prop.svg" style="width:100%;height:330px"><div class="lab" style="color:var(--orange-deep)">Harmonic scores</div></div>
+  </div>
+  <div style="height:2px;background:var(--line);margin:18px 0 26px"></div>
+  <div class="row m5" style="gap:40px">
+    <div class="col">
+      <div class="lab">Graph · label-free</div>
+      <p class="small" style="margin-top:10px"><b>10NN-OR</b>: $i\sim j$ if either is among the other's 10 nearest neighbours</p>
+      <p class="small" style="margin-top:6px">$w_{ij}=\exp\!\big(-\lVert z_i-z_j\rVert^2/\sigma^2\big)$, &nbsp;$\sigma=m$ = median edge length ($m=0.420$)</p>
+      <p class="tiny muted" style="margin-top:6px">$k_g=10$ fixed in advance, never tuned (declared limit)</p>
+    </div>
+    <div class="col" style="flex:1.25">
+      <div class="lab">Harmonic solution · anchors clamped, $F_L=Y_L$</div>
+      <p class="small" style="margin-top:10px">$\min_F\ \tfrac12\sum_{ij} w_{ij}\lVert F_i-F_j\rVert^2 \ \Rightarrow\ F_i=\sum_j P_{ij}F_j,\ i\in U$</p>
+      <p class="small" style="margin-top:6px">$F_U=(I-P_{UU})^{-1}P_{UL}Y_L=\sum_{t\ge0}P_{UU}^{\,t}P_{UL}Y_L$, &nbsp;$P=D^{-1}W$</p>
+      <p class="tiny muted" style="margin-top:6px">= absorption probabilities of a random walk; steady state of heat diffusion. Solved directly (normalized system).</p>
+    </div>
+    <div class="col" style="flex:.8">
+      <div class="lab">Prediction</div>
+      <p class="small" style="margin-top:10px"><b>raw</b>: argmax of $F_i$</p>
+      <p class="small" style="margin-top:6px"><b>CMN</b>: rescale class columns to masses $q_c$ = anchor count + 1, then argmax</p>
+    </div>
+  </div>
+  <div class="src">Strip: schematic with two classes (pale colour = true class, hidden from the method; 2-NN graph, Gaussian weights); the last panel is the harmonic solution computed on it (colour = argmax, opacity = score). Numbers below: real 13,460-node graph.</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>5 / 12</div></div>
+</section>
+
+<!-- ============ 6. LINK TO THE COURSE ============ -->
+<section class="slide bg-apricot">
+  <div class="kicker">03 / Link to the course</div>
+  <h1>Propagation = local averaging + a graph penalty</h1>
+  <div class="card" style="margin-top:34px;padding:30px 40px;text-align:center">
+    <div style="font-size:38px;color:var(--plum)">$F_\alpha=\arg\min_F\ \underbrace{\operatorname{tr}\big[(F-G)^\top A\,(F-G)\big]}_{\text{stay close to Nadaraya–Watson}}\;+\;\alpha\,\underbrace{\operatorname{tr}\big(F^\top L^{(U)}F\big)}_{\text{smooth across U–U edges}}$</div>
+    <div class="small muted" style="margin-top:12px">$G$ = NW average of anchor labels (Lecture 4b) &nbsp;·&nbsp; $A=\operatorname{diag}(a_i)$, $a_i=\sum_{a} w_{ia}>0$ direct anchor affinity &nbsp;·&nbsp; $L^{(U)}$ = Laplacian of the edges between unlabelled grains &nbsp;·&nbsp; $(A+\alpha L^{(U)})F_\alpha=W_{UA}Y_A$</div>
+  </div>
+  <!-- alpha track -->
+  <div style="position:relative;height:290px;margin:40px 40px 0">
+    <div style="position:absolute;left:0;right:0;top:58px;height:10px;border-radius:5px;background:linear-gradient(90deg,#E9A1A6,#E8622C 50%,#5B1538)"></div>
+    <div style="position:absolute;left:0;top:36px;width:54px;height:54px;border-radius:50%;background:#fff;border:6px solid #D07A8C;transform:translateX(-27px)"></div>
+    <div style="position:absolute;left:50%;top:30px;width:66px;height:66px;border-radius:50%;background:#fff;border:7px solid var(--orange);transform:translateX(-33px)"></div>
+    <div style="position:absolute;right:0;top:36px;width:54px;height:54px;border-radius:50%;background:#fff;border:6px solid var(--plum);transform:translateX(27px)"></div>
+    <div style="position:absolute;left:-27px;top:118px;width:430px"><div class="num" style="font-size:44px;color:#B4586F">α = 0</div><p class="small" style="margin-top:6px"><b>Nadaraya–Watson</b>: no coupling between unlabelled grains</p></div>
+    <div style="position:absolute;left:50%;top:118px;width:460px;transform:translateX(-50%);text-align:center"><div class="num o" style="font-size:44px">α = 1</div><p class="small" style="margin-top:6px"><b>harmonic solution</b> (Zhu et al.)</p></div>
+    <div style="position:absolute;right:-27px;top:118px;width:430px;text-align:right"><div class="num" style="font-size:44px">α → ∞</div><p class="small" style="margin-top:6px">constant score within each connected U component</p></div>
+  </div>
+  <div class="row" style="gap:40px;margin-top:4px">
+    <div class="card col" style="padding:22px 28px"><div class="lab">Spectral reading</div><p class="small" style="margin-top:8px">each graph mode is shrunk by $1/(1+\alpha\lambda_r)$: a low-pass filter, like ridge. But a high-frequency mode can be <b>noise or a real class boundary</b>: the filter cannot tell.</p></div>
+    <div class="card hl col" style="padding:22px 28px"><div class="lab" style="color:var(--orange-deep)">Two separate experiments</div><p class="small" style="margin-top:8px"><b>Procedures</b>: sparse harmonic vs NW, each with its own bandwidth (slide 8).<br><b>Mechanism</b>: α from 0 to 1, everything else fixed (slide 9).</p></div>
+  </div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>6 / 12</div></div>
+</section>
+
+<!-- ============ 7. VALIDATION ============ -->
+<section class="slide bg-cream">
+  <div class="kicker">04 / Validation</div>
+  <h1>Cross-validation on a graph:<br>hide the label, keep the node</h1>
+  <div class="row" style="margin-top:28px;gap:50px">
+    <div style="flex:1">
+      <div class="card" style="padding:16px 20px;position:relative">
+        <img src="charts/toy_loo.svg" style="width:100%;height:470px">
+        <div class="small" style="position:absolute;left:24px;bottom:16px;color:var(--orange-deep);font-weight:700">dashed: anchor $j$, label hidden, node and edges kept</div>
+      </div>
+      <div style="font-size:27px;color:var(--plum);margin-top:22px;text-align:center">$F^{(-j)}_J=\big(L_{\theta,JJ}\big)^{-1}W_{\theta,JB}\,Y_B,\qquad J=U\cup\{j\}$</div>
+      <div class="small muted" style="text-align:center;margin-top:8px">σ (NW, harmonic), k (kNN), (σ, C) (SVM): all chosen by this anchor leave-one-out</div>
+    </div>
+    <div style="flex:1.05">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <span class="pill">candidate θ</span><span class="or">→</span><span class="pill">hide $y_j$</span><span class="or">→</span><span class="pill">solve with other anchors</span><span class="or">→</span><span class="pill">score $j$</span><span class="or">→</span><span class="pill">average, pick θ</span><span class="or">→</span><span class="pill" style="background:#FFF0E6;border-color:#F3B593">refit, predict U</span>
+      </div>
+      <div class="lab" style="margin-top:34px">What can go wrong with few labels</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px">
+        <div class="card" style="padding:18px 22px"><div class="num" style="font-size:40px">35/35 → 23/35</div><p class="tiny" style="margin-top:8px">NW at a small σ: perfect on its own anchors, not in LOO. Training accuracy rewards memorization.</p></div>
+        <div class="card" style="padding:18px 22px"><div class="num" style="font-size:40px">1/35 ≈ 3 pp</div><p class="tiny" style="margin-top:8px">LOO moves in coarse steps; a single-anchor class makes its fold an error by construction.</p></div>
+        <div class="card" style="padding:18px 22px"><div class="num" style="font-size:40px">l = 7</div><p class="tiny" style="margin-top:8px">one anchor per class: LOO accuracy is 0 for every candidate, so it cannot rank bandwidths.</p></div>
+        <div class="card hl" style="padding:18px 22px"><div class="num o" style="font-size:40px">−1.75 pp</div><p class="tiny" style="margin-top:8px">at l = 35, NW tuned by LOO is below NW at σ = m on average (2 wins, 1 tie, 7 losses).</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Sources: comparisons notebook 04 (H2–H3, draw 0); results/tables/11_comparison_paired.csv.</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>7 / 12</div></div>
+</section>
+
+<!-- ============ 8. BENCHMARK vs LOCAL AVERAGING ============ -->
+<section class="slide bg-peach">
+  <div class="kicker">05 / Results · matched benchmark</div>
+  <h1>At 150 labels, the graph beats local averaging<br>in 10 of 10 draws</h1>
+  <div class="row" style="margin-top:28px;gap:56px;align-items:flex-start">
+    <div style="flex:1.25">
+      <img src="charts/paired_h10_nw.svg" style="width:100%">
+      <div class="small muted" style="margin-top:6px">Each dot = one anchor draw: sparse harmonic (10NN) minus Nadaraya–Watson, both with σ by anchor LOO. Bar = mean; label = draws where the graph is ahead.</div>
+    </div>
+    <div style="flex:1">
+      <table class="t">
+        <tr><th><span class="lc">l</span> = 150 · mean %</th><th class="r">accuracy</th><th class="r">bal. acc.</th></tr>
+        <tr><td>1-NN</td><td class="r">82.7</td><td class="r">83.9</td></tr>
+        <tr><td>kNN (k by LOO)</td><td class="r">83.7</td><td class="r">84.4</td></tr>
+        <tr><td>Nadaraya–Watson (σ by LOO)</td><td class="r">84.4</td><td class="r">85.1</td></tr>
+        <tr class="hl"><td>Harmonic 10NN (σ by LOO)</td><td class="r">87.0</td><td class="r">88.2</td></tr>
+      </table>
+      <div class="card hl" style="margin-top:26px;padding:22px 26px">
+        <div style="display:flex;gap:34px"><div><div class="num o" style="font-size:52px">+2.59</div><div class="tiny muted">± 1.11 pp accuracy</div></div><div><div class="num o" style="font-size:52px">+3.16</div><div class="tiny muted">± 1.38 pp balanced acc.</div></div></div>
+        <p class="tiny" style="margin-top:10px">harmonic minus NW at l = 150, ahead in 10/10 draws on both metrics</p>
+      </div>
+      <p class="small" style="margin-top:22px">At <b>l = 35</b> it is a draw: raw −0.49 / −0.09 pp (ahead in 5 / 7 of 10); with CMN +3.39 / +4.97 pp (6 / 9 of 10), with large spread.</p>
+    </div>
+  </div>
+  <div class="src">2,978 inlier grains · same 10 anchor draws and queries for every method · paired mean ± SD over draws (not confidence intervals). Source: results/tables/11_comparison_summary.csv, 11_comparison_paired.csv, 11_comparison_detail.csv.</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>8 / 12</div></div>
+</section>
+
+<!-- ============ 9. MECHANISM: DIRECT vs PROPAGATED ============ -->
+<section class="slide bg-plum">
+  <div class="kicker" style="color:#FF9A6E">05 / Results · mechanism</div>
+  <h1 style="color:#FFE3D6">Switching on propagation alone can hurt</h1>
+  <div class="row" style="margin-top:30px;gap:34px;align-items:stretch">
+    <div style="flex:1;background:#FBF5EE;border-radius:24px;padding:20px 24px;text-align:center">
+      <img src="charts/toy_alpha0.svg" style="width:100%;height:290px">
+      <div style="font:600 21px Inter;letter-spacing:.18em;color:var(--plum)">DIRECT · α = 0</div>
+      <div style="width:70px;height:5px;background:#D07A8C;margin:10px auto 6px;border-radius:3px"></div>
+      <div class="tiny" style="color:var(--ink)">schematic · queries average their anchors</div>
+    </div>
+    <div style="flex:1;background:#FBF5EE;border-radius:24px;padding:20px 24px;text-align:center">
+      <img src="charts/toy_alpha1.svg" style="width:100%;height:290px">
+      <div style="font:600 21px Inter;letter-spacing:.18em;color:var(--plum)">PROPAGATED · α = 1</div>
+      <div style="width:70px;height:5px;background:var(--orange);margin:10px auto 6px;border-radius:3px"></div>
+      <div class="tiny" style="color:var(--ink)">schematic · U–U edges on, same anchor links</div>
+    </div>
+    <div style="flex:.95;background:#fff;border-radius:24px;padding:14px 18px;display:flex;flex-direction:column;align-items:center">
+      <img src="img/alpha_raw_crop.png" style="height:330px">
+      <div class="tiny" style="color:var(--muted);text-align:center;margin-top:4px">saved figure: 20 paired draws (grey), mean (black), draw 0 (red)</div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:30px;gap:50px;align-items:center">
+    <div style="display:flex;gap:46px">
+      <div><div class="num" style="color:#FF8A5C;font-size:74px">−6.20</div><div class="small" style="color:#F3C7B6">± 4.50 pp accuracy,<br>worse in 18 / 20 draws</div></div>
+      <div><div class="num" style="color:#FFB79A;font-size:74px">−37.1</div><div class="small" style="color:#F3C7B6">± 21.6 pp SIRA recall</div></div>
+    </div>
+    <div style="flex:1">
+      <p class="small" style="color:#FBEDE6">Full Gaussian graph at σ = m, 2,978 grains, l = 150, 20 draws. Only the coupling between unlabelled grains changes: on a dense graph, smoothing crosses class boundaries.</p>
+      <p class="small" style="color:#F3C7B6;margin-top:10px">Not a contradiction with slide 8 (sparse support, own bandwidths). Also: more unlabelled nodes at l = 7 lower raw accuracy from 54% to 25% (backup B2).</p>
+    </div>
+  </div>
+  <div class="src" style="color:#C9A1A8">Source: comparisons notebook 03 (section G, 20 draws); results/local/scratch/figures/08_nw_harmonic_repeated.png (left panel).</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>9 / 12</div></div>
+</section>
+
+<!-- ============ 10. THE COMPARISON (three columns) ============ -->
+<section class="slide bg-cream">
+  <div style="display:flex;align-items:center;gap:22px"><div class="kicker" style="margin:0">06 / The comparison</div><div style="flex:1;height:2px;background:var(--plum);opacity:.35"></div></div>
+  <h1 class="big" style="margin-top:22px">A competitive graph, not a universal winner</h1>
+  <div class="rule" style="margin-top:16px"></div>
+  <div style="display:grid;grid-template-columns:1fr 1.06fr 1fr;margin-top:28px;align-items:stretch">
+    <!-- col 1 -->
+    <div style="padding:0 40px 0 0;border-right:2px solid var(--line);text-align:center">
+      <div style="font:800 44px InterDisplay;color:var(--plum)">Local averaging</div>
+      <div class="tiny muted">Nadaraya–Watson, σ by anchor LOO</div>
+      <svg viewBox="0 0 300 150" style="height:150px;margin:12px 0"><g stroke="#5B1538" stroke-width="3"><line x1="150" y1="75" x2="60" y2="30"/><line x1="150" y1="75" x2="250" y2="28"/><line x1="150" y1="75" x2="45" y2="118"/><line x1="150" y1="75" x2="255" y2="120"/><line x1="150" y1="75" x2="150" y2="140"/></g>
+        <g fill="#fff" stroke="#5B1538" stroke-width="3"><ellipse cx="60" cy="30" rx="22" ry="15"/><ellipse cx="250" cy="28" rx="22" ry="15"/><ellipse cx="45" cy="118" rx="22" ry="15"/><ellipse cx="255" cy="120" rx="22" ry="15"/><ellipse cx="150" cy="140" rx="22" ry="15"/></g><ellipse cx="150" cy="75" rx="30" ry="21" fill="#E9A1A6" stroke="#5B1538" stroke-width="3"/></svg>
+      <div style="display:flex;justify-content:center;gap:30px"><div><div class="lab"><span class="lc">l</span> = 150</div><div class="num" style="font-size:50px">84.4</div><div class="tiny muted">BA 85.1</div></div><div><div class="lab"><span class="lc">l</span> = 35</div><div class="num" style="font-size:50px;color:var(--muted)">72.1</div><div class="tiny muted">BA 73.5</div></div></div>
+    </div>
+    <!-- col 2 -->
+    <div style="margin:0 34px;background:#FDE4D6;border-radius:22px;padding:18px 26px 22px;text-align:center">
+      <div style="font:800 44px InterDisplay;color:var(--orange-deep)">Harmonic graph</div>
+      <div class="tiny muted">10NN graph, σ by anchor LOO</div>
+      <svg viewBox="0 0 300 150" style="height:150px;margin:12px 0"><g stroke="#5B1538" stroke-width="3" fill="none"><polyline points="40,95 105,60 165,92 215,55 265,98"/><line x1="105" y1="60" x2="130" y2="130"/><line x1="165" y1="92" x2="130" y2="130"/><line x1="215" y1="55" x2="205" y2="128"/></g>
+        <g fill="#fff" stroke="#5B1538" stroke-width="3"><ellipse cx="105" cy="60" rx="20" ry="14"/><ellipse cx="165" cy="92" rx="20" ry="14"/><ellipse cx="215" cy="55" rx="20" ry="14"/><ellipse cx="130" cy="130" rx="20" ry="14"/><ellipse cx="205" cy="128" rx="20" ry="14"/></g><ellipse cx="40" cy="95" rx="26" ry="18" fill="#E8622C"/><ellipse cx="265" cy="98" rx="26" ry="18" fill="#5B1538"/></svg>
+      <div style="display:flex;justify-content:center;gap:30px"><div><div class="lab"><span class="lc">l</span> = 150</div><div class="num o" style="font-size:50px">87.0</div><div class="tiny muted">BA 88.2</div></div><div><div class="lab"><span class="lc">l</span> = 35</div><div class="num" style="font-size:50px;color:var(--muted)">71.6</div><div class="tiny muted">BA 73.4</div></div></div>
+    </div>
+    <!-- col 3 -->
+    <div style="padding:0 0 0 40px;border-left:2px solid var(--line);text-align:center">
+      <div style="font:800 44px InterDisplay;color:var(--plum)">Tuned SVM</div>
+      <div class="tiny muted">Gaussian kernel, (σ, C) by anchor LOO</div>
+      <svg viewBox="0 0 300 150" style="height:150px;margin:12px 0"><path d="M120,145 C150,100 170,60 215,8" stroke="#5B1538" stroke-width="3.5" fill="none"/>
+        <g fill="#E9A1A6"><ellipse cx="55" cy="40" rx="20" ry="13" transform="rotate(-15 55 40)"/><ellipse cx="105" cy="30" rx="20" ry="13"/><ellipse cx="70" cy="85" rx="20" ry="13" transform="rotate(10 70 85)"/><ellipse cx="45" cy="128" rx="20" ry="13"/></g>
+        <g fill="#5B1538"><ellipse cx="230" cy="65" rx="20" ry="13"/><ellipse cx="265" cy="105" rx="20" ry="13" transform="rotate(-12 265 105)"/><ellipse cx="200" cy="125" rx="20" ry="13"/><ellipse cx="270" cy="30" rx="20" ry="13"/></g></svg>
+      <div style="display:flex;justify-content:center;gap:30px"><div><div class="lab"><span class="lc">l</span> = 150</div><div class="num" style="font-size:50px">86.7</div><div class="tiny muted">BA 87.1</div></div><div><div class="lab"><span class="lc">l</span> = 35</div><div class="num" style="font-size:50px;color:var(--muted)">74.3</div><div class="tiny muted">BA 75.4</div></div></div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:16px;border-top:2px solid var(--line)">
+    <div style="font:600 30px InterDisplay;color:var(--ink)">Same anchors. Same queries. Matched evaluation.</div>
+    <div style="font:italic 400 22px Inter;color:var(--muted);border-left:2px solid var(--line);padding-left:22px">mean accuracy %, balanced accuracy (BA) below · 2,978 grains · 10 draws</div>
+  </div>
+  <div class="row" style="gap:28px;margin-top:20px">
+    <div class="card" style="flex:1;padding:16px 22px"><p class="tiny" style="font-size:22px"><b>Step 1.</b> At the graph's σ = m the SVM fails (71.6% at l = 150): far from all anchors its scores fall back to the intercepts. With its own (σ, C) it picks σ = 3.2–10 m and the gap closes.</p></div>
+    <div class="card hl" style="flex:1;padding:16px 22px"><p class="tiny" style="font-size:22px"><b>Harmonic − tuned SVM</b>: l = 150 +0.28 ± 2.18 pp acc, +1.17 ± 2.62 pp BA (ahead in 6/10 draws); l = 35 −2.63 / −2.00 pp. Graph better on BOMBAY/CALI, SVM on HOROZ/SIRA.</p></div>
+    <div class="card" style="flex:1;padding:16px 22px"><p class="tiny" style="font-size:22px"><b>Caveats.</b> Post-hoc extension on queries already examined; the SVM chose the grid edge σ = 10 m in 5/10 draws at l = 150, so a wider grid could change the result.</p></div>
+  </div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412 &nbsp;<span style="font-weight:400;letter-spacing:0;color:var(--muted)">sources: 11_comparison_summary, 14_svm_summary, 14_svm_sigma_summary / _paired / _selection / _class_recall</span></div><div>10 / 12</div></div>
+</section>
+
+<!-- ============ 11. WHERE IT FAILS ============ -->
+<section class="slide bg-blush">
+  <div class="kicker">07 / Where it fails</div>
+  <h1>SIRA leaks into DERMASON</h1>
+  <div class="row" style="margin-top:30px;gap:60px;align-items:flex-start">
+    <div style="flex:1.1">
+      <div class="lab" style="margin-bottom:6px">SIRA error rate vs DERMASON share of its edge weight · <span class="lc">l</span> = 140, raw harmonic</div>
+      <img src="charts/sira_error.svg" style="width:100%">
+    </div>
+    <div style="flex:1">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:22px">
+        <img src="charts/bean_SIRA.svg" style="width:150px"><span class="arrow" style="font-size:40px">⟶</span><img src="charts/bean_DERMASON.svg" style="width:126px">
+        <div><div class="num o" style="font-size:58px">18.2%</div><div class="tiny muted">of SIRA's edge weight leaves SIRA;<br><b>76.9%</b> of it goes to DERMASON</div></div>
+      </div>
+      <ul class="bullets">
+        <li class="small">Every variety keeps <b>≥ 81.9%</b> of its edge weight in class: the graph is class-compatible on average, SIRA is the leakiest.</li>
+        <li class="small"><b>91%</b> of SIRA errors are predicted DERMASON (l = 140).</li>
+        <li class="small">The DERMASON share separates SIRA errors better as labels grow: AUC <b>0.64 / 0.74 / 0.83</b> at l = 35 / 140 / 700.</li>
+      </ul>
+      <div class="card" style="margin-top:18px;padding:16px 22px"><p class="tiny"><b>Association, not cause</b>: computed with all true labels after the fact. SIRA is not unlearnable: the tuned SVM reaches 83% SIRA recall vs 79% for the graph at l = 150.</p></div>
+    </div>
+  </div>
+  <div class="src">13,460-node R2 graph at σ = m, 20 draws. Source: comparisons notebook 05; results/tables/12_sira_edge_errors.csv, 12_sira_edge_mixing.csv (Gaussian weights); 14_svm_sigma_summary.csv, 11_comparison_summary.csv.</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>11 / 12</div></div>
+</section>
+
+<!-- ============ 12. CONCLUSIONS ============ -->
+<section class="slide bg-plum">
+  <img src="charts/art_chain.svg" style="position:absolute;right:70px;top:70px;width:980px">
+  <div class="kicker" style="color:#FF9A6E">08 / Conclusions</div>
+  <h1 style="font-size:100px;line-height:1;color:#FFB79A">Geometry helps.<br>Conditionally.</h1>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px 70px;margin-top:70px;width:1640px">
+    <div><div class="num" style="font-size:34px;color:#FF8A5C">1 · Competitive</div><p class="small" style="margin-top:8px;color:#FBEDE6">At 150 labels the sparse harmonic graph beats NW and kNN in 10/10 draws (+2.6 pp accuracy, +3.2 pp BA vs NW) and is on par with a tuned Gaussian SVM. No universal winner.</p></div>
+    <div><div class="num" style="font-size:34px;color:#FF8A5C">2 · Propagation is regularization</div><p class="small" style="margin-top:8px;color:#FBEDE6">Switching on U–U coupling on the full graph costs 6.2 pp (18/20 draws); more unlabelled points can collapse the argmax at 7 labels.</p></div>
+    <div><div class="num" style="font-size:34px;color:#FF8A5C">3 · Validate within the boundary</div><p class="small" style="margin-top:8px;color:#FBEDE6">Tune with anchor labels only, and expect noise with few of them. Lower entropy is not higher accuracy; σ = m is a strong label-free default on the sparse graph.</p></div>
+    <div><div class="num" style="font-size:34px;color:#FF8A5C">4 · Look at the classes</div><p class="small" style="margin-top:8px;color:#FBEDE6">CMN, SIRA–DERMASON mixing and the representation change the picture beyond aggregate accuracy.</p></div>
+  </div>
+  <p style="margin-top:40px;font:600 28px/1.35 InterDisplay;color:#FFD2C0;width:1400px">A graph cannot create class information that the geometry and the anchors do not contain. Where they do, it is a transparent, competitive way to use it.</p>
+  <div class="src" style="color:#C9A1A8">Scope: one dataset, transductive, development analysis (not an untouched test); graph degree k<sub>g</sub> = 10 never varied. Thank you!</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>12 / 12</div></div>
+</section>
+
+<!-- =====================================================================
+     BACKUP
+     ===================================================================== -->
+<section class="slide bg-apricot" style="display:flex;flex-direction:column;justify-content:center">
+  <div class="kicker">Backup</div>
+  <h1 style="font-size:110px">Backup slides</h1>
+  <div class="rule"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 80px;margin-top:44px;width:1300px">
+    <p class="small"><b>B1</b> Label budget and CMN</p><p class="small"><b>B6</b> Robustness: removing Extent</p>
+    <p class="small"><b>B2</b> More unlabelled data (vary U)</p><p class="small"><b>B7</b> SVM at σ = m: distance diagnostic</p>
+    <p class="small"><b>B3</b> Kernel and bandwidth</p><p class="small"><b>B8</b> Full benchmark table and class recalls</p>
+    <p class="small"><b>B4</b> Hyperparameters and which labels they use</p><p class="small"><b>B9</b> Three readings of the harmonic solution</p>
+    <p class="small"><b>B5</b> Regularization and overfitting</p><p class="small"><b>B10</b> Scope and limits</p>
+  </div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>Backup</div></div>
+</section>
+
+<!-- B1 -->
+<section class="slide bg-cream">
+  <div class="kicker">Backup B1 · label budget</div>
+  <h1>Performance as labels become scarce</h1>
+  <div class="row" style="margin-top:30px;gap:60px;align-items:flex-start">
+    <div style="flex:1.15"><img src="charts/budget.svg" style="width:100%"><div class="tiny muted">Mean ± SD over 20 class-covered draws, 13,460 nodes, 10NN graph, σ = m.</div></div>
+    <div style="flex:1">
+      <table class="t">
+        <tr><th><span class="lc">l</span></th><th class="r">7</th><th class="r">35</th><th class="r">140</th><th class="r">700</th></tr>
+        <tr><td>harmonic argmax</td><td class="r">0.26</td><td class="r">0.62</td><td class="r">0.84</td><td class="r">0.90</td></tr>
+        <tr class="hl"><td>CMN (Zhu q)</td><td class="r">0.71</td><td class="r">0.71</td><td class="r">0.84</td><td class="r">0.90</td></tr>
+      </table>
+      <ul class="bullets" style="margin-top:22px">
+        <li class="small">At l = 7, raw scores are nearly flat and the argmax predicts SEKER for about <b>64.5%</b> of queries (true share ≈ 15%).</li>
+        <li class="small">CMN compares the small relative deviations of each column: balanced accuracy <b>0.32 → 0.77</b> at l = 7.</li>
+        <li class="small">CMN moves recall between varieties; aggregate gaps are small from l = 140.</li>
+        <li class="small">83 outliers predicted separately: accuracy 0.08–0.41.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src">Source: results/tables/06_accuracy_by_l.csv, 06_class_metrics_summary.csv; main notebook 06 §4 (SEKER share from the notebook output).</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>B1</div></div>
+</section>
+
+<!-- B2 -->
+<section class="slide bg-peach">
+  <div class="kicker">Backup B2 · vary U</div>
+  <h1>More unlabelled data is not automatically better</h1>
+  <div class="row" style="margin-top:30px;gap:56px;align-items:flex-start">
+    <div style="flex:1.3"><img src="charts/varyu.svg" style="width:100%"></div>
+    <div style="flex:1">
+      <p class="small">Fixed anchors and fixed evaluated grains ($S_{500}$ minus anchors); only the included unlabelled nodes change; σ = recomputed median edge length; 20 draws.</p>
+      <table class="t" style="margin-top:20px">
+        <tr><th>raw harmonic</th><th class="r"><span class="lc">n</span> = 500</th><th class="r"><span class="lc">n</span> = 13,460</th></tr>
+        <tr class="hl"><td>l = 7</td><td class="r">0.54</td><td class="r">0.25</td></tr>
+        <tr><td>l = 35</td><td class="r">0.74</td><td class="r">0.62</td></tr>
+        <tr><td>l = 140</td><td class="r">0.87</td><td class="r">0.85</td></tr>
+        <tr><td>CMN, l = 7</td><td class="r">0.68</td><td class="r">0.71</td></tr>
+      </table>
+      <p class="small" style="margin-top:20px">At l = 7 the raw argmax is lower in every draw. Consistent with mixing before absorption (cf. Nadler et al.), but the mechanism is not identified.</p>
+    </div>
+  </div>
+  <div class="src">Source: results/tables/06_vary_u.csv (variant: σ = recomputed median); main notebook 06 §5.</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>B2</div></div>
+</section>
+
+<!-- B3 -->
+<section class="slide bg-cream">
+  <div class="kicker">Backup B3 · kernel and bandwidth</div>
+  <h1>What matters is the effective neighbourhood</h1>
+  <img src="img/fig_07_accuracy_vs_sigma_harmonic.png" style="width:100%;margin-top:26px;border-radius:14px;background:#fff;padding:10px">
+  <div class="row" style="margin-top:26px;gap:40px">
+    <div class="card col"><div class="lab">Full graph · Gaussian · <span class="lc">l</span> = 150</div><p class="small" style="margin-top:8px">accuracy <b>0.86 / 0.79 / 0.37 / 0.25</b> at σ = 0.5 / 1 / 2 / 10 m: collapses as each grain effectively averages over hundreds of others.</p></div>
+    <div class="card hl col"><div class="lab" style="color:var(--orange-deep)">10NN graph · Gaussian · <span class="lc">l</span> = 150</div><p class="small" style="margin-top:8px">accuracy <b>0.864–0.873</b> over σ = 0.5–10 m: the support fixes the neighbourhood (median effective neighbours ≈ 10–13 at moderate/large σ).</p></div>
+    <div class="card col"><div class="lab">Numerics</div><p class="small" style="margin-top:8px">cond(L<sub>UU</sub>) ≈ 10⁹–10¹⁰ vs cond(I − P<sub>UU</sub>) ≈ 2.5·10³ (draw 0, l = 7, σ = m) → we solve the normalized system.</p></div>
+  </div>
+  <div class="src">Source: results/figures/07_accuracy_vs_sigma_harmonic.png (2,978 grains); results/tables/07_kernels.csv, 05_neff_vs_sigma.csv; main notebook 07 §§2–4.</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>B3</div></div>
+</section>
+
+<!-- B4 -->
+<section class="slide bg-blush">
+  <div class="kicker">Backup B4 · hyperparameters</div>
+  <h1>Which labels each choice may see</h1>
+  <table class="t" style="margin-top:30px;font-size:22px">
+    <tr><th>Choice</th><th>Controls</th><th>How it is set</th><th>Labels allowed</th></tr>
+    <tr><td><b>Representation R2</b></td><td>distance</td><td>input-based arguments before graph accuracy; noExtent sensitivity</td><td>none for construction (target-aware EDA disclosed)</td></tr>
+    <tr><td><b>Outlier rule</b></td><td>who is a node</td><td>a standardized coordinate with |z| &gt; 5</td><td>none</td></tr>
+    <tr><td><b>k<sub>g</sub> = 10, OR</b></td><td>graph support</td><td>fixed, not tuned</td><td>none</td></tr>
+    <tr class="hl"><td><b>σ</b></td><td>decay of affinity</td><td>m (label-free) or anchor LOO over 13 values, 0.1–10 m</td><td>anchors only</td></tr>
+    <tr><td><b>Kernel</b></td><td>tail</td><td>Gaussian (paper); Laplace / Cauchy as sensitivity</td><td>none</td></tr>
+    <tr><td><b>CMN q</b></td><td>class masses</td><td>anchor counts + 1</td><td>anchors only</td></tr>
+    <tr><td><b>k<sub>c</sub> (kNN)</b></td><td>neighbours in the vote</td><td>anchor LOO</td><td>anchors only</td></tr>
+    <tr><td><b>SVM σ, C</b></td><td>width, margin trade-off</td><td>joint anchor LOO (13 × 7 grid)</td><td>anchors only</td></tr>
+    <tr><td><b>σ<sub>d</sub> per coordinate</b></td><td>metric</td><td>entropy minimization (paper)</td><td>anchors only</td></tr>
+  </table>
+  <p class="small" style="margin-top:22px">Query labels entered EDA, diagnostics and the design of later extensions: this is development analysis, not an untouched test.</p>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>B4</div></div>
+</section>
+
+<!-- B5 -->
+<section class="slide bg-cream">
+  <div class="kicker">Backup B5 · regularization and overfitting</div>
+  <h1>Four different phenomena</h1>
+  <table class="t" style="margin-top:30px;font-size:23px">
+    <tr><th style="width:18%">Phenomenon</th><th style="width:44%">Our evidence</th><th>Lesson</th></tr>
+    <tr><td><b>Interpolation</b></td><td>NW at small σ: 35/35 on its own anchors, 23/35 in LOO</td><td>training accuracy rewards memorization</td></tr>
+    <tr><td><b>Selection noise</b></td><td>l = 35: NW LOO 1.75 pp below NW at σ = m (2 wins / 7 losses)</td><td>correct validation can still choose worse with little data</td></tr>
+    <tr class="hl"><td><b>Oversmoothing</b></td><td>α = 0 → 1 on the full graph: −6.2 pp, 18/20 draws</td><td>smoother ≠ better; the penalty can erase class boundaries</td></tr>
+    <tr><td><b>Confidence ≠ correctness</b></td><td>scalar entropy selection (ε = 0.01) and the original metric learner at l = 35: invalid unsmoothed fits in 5/5</td><td>progress on a smoothed objective does not ensure valid or accurate predictions</td></tr>
+  </table>
+  <div class="row" style="margin-top:28px;gap:36px">
+    <div class="card col"><div class="lab">Learned per-coordinate scales (main 07 §6)</div><p class="small" style="margin-top:8px">Scale-free variant at l = 150: <b>+1.96 / +1.93 pp</b> accuracy / BA over its normalized equal-scale control, 5/5 draws. Size and elongation get small σ<sub>d</sub> (Area 0.32 m, AspectRation 0.46 m); contour coordinates are down-weighted.</p></div>
+    <div class="card col"><div class="lab">Optimizer</div><p class="small" style="margin-top:8px">Entropy decreased in 49/50 histories (one zero-iteration run; three R1 runs hit the 50-iteration cap). Termination status not saved: progress, not certified convergence.</p></div>
+  </div>
+  <div class="src">Sources: story §7.1; comparisons notebooks 02, 04; main notebook 07 §6; results/figures/07_entropy_optimization_progress.png.</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>B5</div></div>
+</section>
+
+<!-- B6 -->
+<section class="slide bg-peach">
+  <div class="kicker">Backup B6 · robustness</div>
+  <h1>Removing Extent: graph over NW persists</h1>
+  <div class="row" style="margin-top:26px;gap:46px;align-items:flex-start">
+    <div style="flex:1.35"><img src="img/fig_13_representation_differences.png" style="width:100%;border-radius:14px;background:#fff;padding:10px"></div>
+    <div style="flex:1">
+      <p class="small"><b>Why Extent:</b> the only R2 coordinate computed from an axis-aligned bounding box, so it can depend on the grain's orientation in the photo.</p>
+      <p class="small" style="margin-top:14px">Same 2,978 nodes and 10 draws; graph, m and every LOO choice rebuilt.</p>
+      <ul class="bullets" style="margin-top:12px">
+        <li class="small">Local-averaging and 10NN procedures: <b>+4 to +9 pp</b> at l = 35, about <b>+2 pp</b> at l = 150.</li>
+        <li class="small">H10 LOO − NW LOO at l = 150: <b>+2.44 / +2.83 pp</b>, 10/10 draws; at l = 35: +0.67 / +2.13 pp (6/10, 7/10).</li>
+        <li class="small">Full graph: every σ &lt; m numerically unusable; LOO pinned at m.</li>
+      </ul>
+      <p class="tiny muted" style="margin-top:14px">R2 stays the declared main representation (noExtent was evaluated on queries already examined). The SVM was not rerun here.</p>
+    </div>
+  </div>
+  <div class="src">Source: results/figures/13_representation_differences.png; results/tables/13_representation_paired.csv, 13_noextent_paired.csv; comparisons notebook 06.</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>B6</div></div>
+</section>
+
+<!-- B7 -->
+<section class="slide bg-cream">
+  <div class="kicker">Backup B7 · SVM at the graph bandwidth</div>
+  <h1>Why the SVM needs a wider kernel than the graph</h1>
+  <div class="row" style="margin-top:30px;gap:56px;align-items:flex-start">
+    <div style="flex:1.2"><img src="charts/svm_distance.svg" style="width:100%"><div class="tiny muted">Error rate by distance from each query to its nearest anchor (l = 150, all at σ = m).</div></div>
+    <div style="flex:1">
+      <table class="t">
+        <tr><th>Gaussian SVM, mean %</th><th class="r"><span class="lc">l</span> = 35</th><th class="r"><span class="lc">l</span> = 150</th></tr>
+        <tr><td>σ = m, C by LOO</td><td class="r">48.5 / 38.8</td><td class="r">71.6 / 63.1</td></tr>
+        <tr class="hl"><td>(σ, C) by joint LOO</td><td class="r">74.3 / 75.4</td><td class="r">86.7 / 87.1</td></tr>
+      </table>
+      <p class="tiny muted" style="margin-top:6px">accuracy / balanced accuracy</p>
+      <ul class="bullets" style="margin-top:16px">
+        <li class="small">m is the typical spacing among <b>all</b> grains; anchors are much sparser. Far from every anchor, SVM kernel terms vanish and intercepts dominate.</li>
+        <li class="small">NW normalizes anchor affinities; harmonic influence travels along graph paths: neither has this fallback.</li>
+        <li class="small">Joint LOO picks σ = 3.2–10 m; σ = 10 m (grid edge) in 5/10 draws at l = 150 and 1/10 at l = 35.</li>
+      </ul>
+      <p class="tiny muted" style="margin-top:10px">The diagnostic supports this explanation; it does not prove it explains the whole gap.</p>
+    </div>
+  </div>
+  <div class="src">Source: results/tables/14_svm_summary.csv, 14_svm_sigma_summary.csv, 14_svm_distance_diagnostic.csv, 14_svm_sigma_selection.csv; comparisons notebook 07.</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>B7</div></div>
+</section>
+
+<!-- B8 -->
+<section class="slide bg-blush">
+  <div class="kicker">Backup B8 · full benchmark</div>
+  <h1>All procedures, same anchors (2,978 grains, 10 draws)</h1>
+  <div class="row" style="margin-top:26px;gap:50px;align-items:flex-start">
+    <table class="t" style="flex:1.25;font-size:24px">
+      <tr><th>mean %, accuracy / BA</th><th class="r"><span class="lc">l</span> = 35</th><th class="r"><span class="lc">l</span> = 150</th></tr>
+      <tr><td>1-NN</td><td class="r">72.8 / 74.3</td><td class="r">82.7 / 83.9</td></tr>
+      <tr><td>kNN LOO</td><td class="r">68.8 / 66.4</td><td class="r">83.7 / 84.4</td></tr>
+      <tr><td>NW m</td><td class="r">73.9 / 74.9</td><td class="r">84.9 / 85.4</td></tr>
+      <tr><td>NW LOO</td><td class="r">72.1 / 73.5</td><td class="r">84.4 / 85.1</td></tr>
+      <tr><td>H10 m</td><td class="r">70.9 / 74.0</td><td class="r">87.3 / 88.6</td></tr>
+      <tr><td>H10 m + CMN</td><td class="r">76.9 / 80.4</td><td class="r">86.8 / 88.3</td></tr>
+      <tr class="hl"><td>H10 LOO</td><td class="r">71.6 / 73.4</td><td class="r">87.0 / 88.2</td></tr>
+      <tr><td>H10 LOO + CMN</td><td class="r">76.1 / 79.3</td><td class="r">86.4 / 87.7</td></tr>
+      <tr><td>Hfull m</td><td class="r">47.3 / 49.5</td><td class="r">78.7 / 81.4</td></tr>
+      <tr><td>Hfull LOO</td><td class="r">68.8 / 70.5</td><td class="r">85.6 / 87.0</td></tr>
+      <tr><td>SVM (σ, C) LOO</td><td class="r">74.3 / 75.4</td><td class="r">86.7 / 87.1</td></tr>
+    </table>
+    <div style="flex:1">
+      <div class="lab">Class recall, <span class="lc">l</span> = 150: H10 LOO − tuned SVM (pp)</div>
+      <table class="t" style="margin-top:12px">
+        <tr><th>variety</th><th class="r">mean</th><th class="r">H10 ahead</th></tr>
+        <tr><td>BOMBAY</td><td class="r">+6.4</td><td class="r">7/10</td></tr>
+        <tr><td>CALI</td><td class="r">+6.3</td><td class="r">7/10</td></tr>
+        <tr><td>HOROZ</td><td class="r">−3.5</td><td class="r">1/10</td></tr>
+        <tr><td>SIRA</td><td class="r">−4.6</td><td class="r">2/10</td></tr>
+      </table>
+      <p class="small" style="margin-top:18px">Close aggregate means, different class errors: the procedures are not interchangeable.</p>
+    </div>
+  </div>
+  <div class="src">Source: results/tables/11_comparison_summary.csv, 14_svm_sigma_summary.csv, 14_svm_sigma_class_recall.csv.</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>B8</div></div>
+</section>
+
+<!-- B9 -->
+<section class="slide bg-apricot">
+  <div class="kicker">Backup B9 · theory</div>
+  <h1>Three readings of the same solution</h1>
+  <div class="row" style="margin-top:34px;gap:30px;align-items:stretch">
+    <div class="card col"><div class="lab">1 · Gaussian field</div>
+      <p class="small" style="margin-top:12px">$p(F_U\mid Y_L)\propto \exp\!\big(-\tfrac{\beta}{2}\operatorname{tr}F^\top L F\big)$</p>
+      <p class="small" style="margin-top:10px">per class column: mean = harmonic solution $L_{UU}^{-1}W_{UL}Y_L$, covariance $(\beta L_{UU})^{-1}$, if every free component reaches an anchor.</p>
+      <p class="tiny muted" style="margin-top:10px">Variance depends on graph and anchor positions, not label values; not calibrated risk.</p></div>
+    <div class="card hl col"><div class="lab" style="color:var(--orange-deep)">2 · Graph-kernel SVM</div>
+      <p class="small" style="margin-top:12px">With $K_G=L^{+}$ and a free intercept, one-vs-rest hard-margin SVMs reproduce the raw harmonic classifier</p>
+      <p class="tiny muted" style="margin-top:10px">connected graph, both classes anchored; soft margin equal for $C\ge C^*$. The unlabelled points shape the kernel. Theory only, not the executed Gaussian SVM.</p></div>
+    <div class="card col"><div class="lab">3 · Regularization</div>
+      <p class="small" style="margin-top:12px">$\operatorname{tr}(F^\top L F)$ is a smoothness penalty: <b>the graph is the regularizer</b>.</p>
+      <p class="tiny muted" style="margin-top:10px">None of the readings proves that the geometry matches the varieties: that is empirical.</p></div>
+  </div>
+  <div class="lab" style="margin-top:34px">“Kernel” means different objects here</div>
+  <div style="display:flex;gap:16px;margin-top:12px;flex-wrap:wrap">
+    <span class="pill">Gaussian affinity W (edge weights)</span><span class="pill">transition P = D⁻¹W</span><span class="pill">Green kernel L<sub>UU</sub>⁻¹</span><span class="pill">pseudoinverse L⁺</span><span class="pill">feature-space Gaussian kernel (SVM)</span>
+  </div>
+  <div class="src">Source: story §§5.1–5.2 (conventions and conditions); colleague's SVM–L⁺ note.</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>B9</div></div>
+</section>
+
+<!-- B10 -->
+<section class="slide bg-cream">
+  <div class="kicker">Backup B10 · scope</div>
+  <h1>Where this applies, and what we did not establish</h1>
+  <div class="row" style="margin-top:34px;gap:50px">
+    <div class="card hl col"><div class="lab" style="color:var(--orange-deep)">Conditions to assess</div>
+      <ul class="bullets" style="margin-top:12px">
+        <li class="small">a fixed, already measured collection</li>
+        <li class="small">trusted anchors covering the classes</li>
+        <li class="small">a similarity whose strong edges mostly join same-class grains</li>
+        <li class="small">every free component reaches an anchor; numerically valid solves</li>
+        <li class="small">accuracy, balanced accuracy and class recall checked together</li>
+      </ul></div>
+    <div class="card col"><div class="lab">Not established</div>
+      <ul class="bullets plum" style="margin-top:12px">
+        <li class="small">one dataset, transductive: no new batches, no deployment, no labelling-cost savings</li>
+        <li class="small">class-covered draws are an idealization: 7 uniform random labels cover all varieties with probability ≈ 0.24%</li>
+        <li class="small">noExtent and tuned SVM: development analyses on queries already examined</li>
+        <li class="small">k<sub>g</sub> = 10 never varied; SVM σ at grid edge in 5/10 draws</li>
+        <li class="small">SIRA: association, not cause; entropy optimizer: progress, not certified convergence</li>
+        <li class="small">analyses use 20, 10 or 5 draws: never pooled</li>
+      </ul></div>
+  </div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>B10</div></div>
+</section>
+
+</body>
+</html>
