@@ -28,17 +28,17 @@
 <section class="slide bg-cream">
   <div class="kicker">02 / The data</div>
   <h1>Dry Bean: 13,543 grains, seven varieties</h1>
-  <div class="row" style="margin-top:34px;gap:60px;align-items:flex-start">
+  <div class="row" style="margin-top:28px;gap:60px;align-items:flex-start">
     <div style="flex:0.9">
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px 12px">
-        <div style="text-align:center"><img src="charts/bean_DERMASON.svg" style="width:100%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">DERMASON</div><div class="tiny muted">3,546 · 26.2%</div></div><div style="text-align:center"><img src="charts/bean_SIRA.svg" style="width:100%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">SIRA</div><div class="tiny muted">2,636 · 19.5%</div></div><div style="text-align:center"><img src="charts/bean_SEKER.svg" style="width:100%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">SEKER</div><div class="tiny muted">2,027 · 15.0%</div></div><div style="text-align:center"><img src="charts/bean_HOROZ.svg" style="width:100%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">HOROZ</div><div class="tiny muted">1,860 · 13.7%</div></div><div style="text-align:center"><img src="charts/bean_CALI.svg" style="width:100%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">CALI</div><div class="tiny muted">1,630 · 12.0%</div></div><div style="text-align:center"><img src="charts/bean_BARBUNYA.svg" style="width:100%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">BARBUNYA</div><div class="tiny muted">1,322 · 9.8%</div></div><div style="text-align:center"><img src="charts/bean_BOMBAY.svg" style="width:100%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">BOMBAY</div><div class="tiny muted">522 · 3.9%</div></div>
+        <div style="text-align:center"><img src="charts/bean_DERMASON.svg" style="width:92%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">DERMASON</div><div class="tiny muted">3,546 · 26.2%</div></div><div style="text-align:center"><img src="charts/bean_SIRA.svg" style="width:92%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">SIRA</div><div class="tiny muted">2,636 · 19.5%</div></div><div style="text-align:center"><img src="charts/bean_SEKER.svg" style="width:92%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">SEKER</div><div class="tiny muted">2,027 · 15.0%</div></div><div style="text-align:center"><img src="charts/bean_HOROZ.svg" style="width:92%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">HOROZ</div><div class="tiny muted">1,860 · 13.7%</div></div><div style="text-align:center"><img src="charts/bean_CALI.svg" style="width:92%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">CALI</div><div class="tiny muted">1,630 · 12.0%</div></div><div style="text-align:center"><img src="charts/bean_BARBUNYA.svg" style="width:92%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">BARBUNYA</div><div class="tiny muted">1,322 · 9.8%</div></div><div style="text-align:center"><img src="charts/bean_BOMBAY.svg" style="width:92%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">BOMBAY</div><div class="tiny muted">522 · 3.9%</div></div>
         <div style="display:flex;align-items:center;justify-content:center;text-align:center"><div><div class="num o" style="font-size:58px">6.8×</div><div class="tiny muted">largest / smallest</div></div></div>
       </div>
-      <div class="tiny muted" style="margin-top:10px">Beans drawn to one common scale (mean major/minor axis per variety); colours are class codes.</div>
-      <ul class="bullets" style="margin-top:22px">
-        <li class="small"><b>13,611 grains photographed</b>, 16 size and shape descriptors, 7 registered varieties; no missing values</li>
-        <li class="small"><b>68 exact duplicates</b> (all HOROZ): the same grain twice. At distance 0 a labelled copy would hand its label to its twin (<b>leakage</b>) → removed</li>
-      </ul>
+      <div class="card" style="margin-top:22px;padding:14px 22px">
+        <div class="lab">Sizes are multiplicative → logs</div>
+        <img src="charts/eda_area_log.svg" style="display:block;width:100%;max-height:200px;margin-top:6px">
+        <p class="tiny" style="margin-top:4px">In log the tail shrinks (skewness 2.95 → 1.07): ratios become differences, and the very large grains form a separate group.</p>
+      </div>
     </div>
     <div style="flex:1.1">
       <div class="card" style="padding:22px 28px">
@@ -51,9 +51,12 @@
         <p class="small" style="margin-top:16px">Only $A, P, L, l, C$ and the bounding box are measured: <b>11 of the 16 descriptors are formulas</b> of them (checked on every grain).</p>
         <p class="tiny muted" style="margin-top:10px">Extent uses a box aligned with the image axes, so it also depends on how the bean lies in the photo.</p>
       </div>
+      <ul class="bullets" style="margin-top:22px">
+        <li class="small"><b>13,543 photographed grains</b>, 16 size and shape descriptors, 7 registered varieties; no missing values</li>
+      </ul>
     </div>
   </div>
-  <div class="src">Data: Koklu &amp; Ozkan (2020), Comput. Electron. Agric. 174, 105507; UCI Machine Learning Repository. Descriptor formulas verified numerically on every grain (the paper was not accessible).</div>
+  <div class="src">Data: Koklu &amp; Ozkan (2020), Comput. Electron. Agric. 174, 105507; UCI. Beans drawn to one scale (mean axes per variety); 68 duplicate records removed.</div>
   <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>2 / 12</div></div>
 </section>
 

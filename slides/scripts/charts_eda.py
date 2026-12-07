@@ -2,8 +2,8 @@
 
 Run from the repository root with the project environment:
     .venv/bin/python slides/scripts/charts_eda.py
-Writes deck/charts/pca_16_to_7.svg and deck/charts/variance_split.svg (numbers from the deduplicated raw data,
-the same as results/tables/04_pca_log_spectrum.csv and 04_basis_spectra.csv).
+Writes deck/charts/eda_area_log.svg, pca_16_to_7.svg and variance_split.svg (numbers from the deduplicated raw
+data, the same as results/tables/04_feature_summary.csv, 04_pca_log_spectrum.csv and 04_basis_spectra.csv).
 """
 import glob
 from pathlib import Path
@@ -13,6 +13,7 @@ mpl.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import font_manager as fm
+from scipy.stats import skew
 
 from labelprop.datasets import DRYBEAN_FEATURES, load_drybean
 
@@ -43,6 +44,21 @@ def save(fig, name):
     fig.savefig(OUT / f"{name}.svg", bbox_inches="tight", pad_inches=0.05)
     plt.close(fig)
 
+
+# Area raw vs log: skewness and the separate mode of very large grains
+fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.1))
+A = X[:, col["Area"]]
+for ax, v, lab, c in [(axes[0], A / 1000, "Area (thousand px)", PINK), (axes[1], np.log(A), "log Area", ORANGE)]:
+    ax.hist(v, bins=60, color=c, edgecolor="none")
+    ax.set_yticks([]); ax.spines["left"].set_visible(False)
+    ax.set_xlabel(lab, fontsize=17, color=MUTED)
+    ax.text(0.98, 0.9, f"skewness {skew(v):.2f}", transform=ax.transAxes, ha="right", fontsize=18,
+            fontweight="bold", color=PLUM)
+    ax.tick_params(labelsize=15)
+axes[1].annotate("very large\ngrains", xy=(12.05, 40), xytext=(11.35, 330), fontsize=15, color=PLUM,
+                 arrowprops=dict(arrowstyle="->", color=MUTED))
+fig.tight_layout(w_pad=2.5)
+save(fig, "eda_area_log")
 
 # 16 standardized log features: 7 non-zero eigenvalues, 9 zeros (rounding, ~1e-15)
 lam16 = spectrum(list(DRYBEAN_FEATURES))
