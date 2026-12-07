@@ -127,6 +127,10 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-07 — Oral slides (emallbert): `slides/deck/eda_method.html`, a separate file with 7 slides in
+  the deck style (data, representation as metric choice, not seven clusters, method + "three readings"
+  strip, why semi-supervised, 2 backups); charts by `slides/scripts/charts_eda.py`. Not yet merged into
+  `index.html` (waiting for the source of the revised talk).
 - 2026-12-07 — `docs/PROJECT_SCIENTIFIC_STORY.md`: new §2.2 (why unlabelled inputs can help:
   SSL assumptions, density-weighted energy as asymptotic motivation, convexity); §2.1 table of
   SSL families not chosen (only clustering evidence measured); §5.2 Laplacian SVM as untested

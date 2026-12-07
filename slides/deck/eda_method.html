@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EDA and method slides (to merge into index.html) — MATH-412</title>
+<!--
+  EDITABLE SOURCE of the oral slides (MATH-412, 8 Dec 2026).
+  Each <section class="slide"> is one 1920x1080 page. Maths is written in LaTeX between $...$ (KaTeX, bundled offline).
+  Export to PDF:  see README.md (headless Chrome "print to PDF", or open in Chrome > Print > Save as PDF, margins none, background graphics on).
+  Every number on the slides comes from results/tables (see the source line at the bottom of each slide and SOURCES.md).
+-->
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="deck.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});document.body.setAttribute('data-math','done')"></script>
+</head>
+<body>
+<!--
+  EDA + METHOD SLIDES, kept in a separate file so as not to conflict with index.html.
+  Same classes as deck.css and same 1920x1080 sections: to use them, copy each <section> into index.html.
+  Intended order in the 13-slide talk: 1 title | 2 data | 3 representation | 4 clusters | 5 method (+ strip
+  "one solution, three readings") | 6 why semi-supervised | 7-13 results | backup: three readings, rectangles.
+  Footers already carry that numbering ("n / 13"). New charts: charts/pca_16_to_7.svg, charts/variance_split.svg
+  (rebuilt by scripts/charts_eda.py).
+-->
+
+<!-- ============ 2. THE DATA ============ -->
+<section class="slide bg-cream">
+  <div class="kicker">02 / The data</div>
+  <h1>Dry Bean: 13,543 grains, seven varieties</h1>
+  <div class="row" style="margin-top:34px;gap:60px;align-items:flex-start">
+    <div style="flex:0.9">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px 12px">
+        <div style="text-align:center"><img src="charts/bean_DERMASON.svg" style="width:100%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">DERMASON</div><div class="tiny muted">3,546 · 26.2%</div></div><div style="text-align:center"><img src="charts/bean_SIRA.svg" style="width:100%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">SIRA</div><div class="tiny muted">2,636 · 19.5%</div></div><div style="text-align:center"><img src="charts/bean_SEKER.svg" style="width:100%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">SEKER</div><div class="tiny muted">2,027 · 15.0%</div></div><div style="text-align:center"><img src="charts/bean_HOROZ.svg" style="width:100%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">HOROZ</div><div class="tiny muted">1,860 · 13.7%</div></div><div style="text-align:center"><img src="charts/bean_CALI.svg" style="width:100%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">CALI</div><div class="tiny muted">1,630 · 12.0%</div></div><div style="text-align:center"><img src="charts/bean_BARBUNYA.svg" style="width:100%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">BARBUNYA</div><div class="tiny muted">1,322 · 9.8%</div></div><div style="text-align:center"><img src="charts/bean_BOMBAY.svg" style="width:100%"><div style="font:700 17px Inter;color:var(--plum);letter-spacing:.06em">BOMBAY</div><div class="tiny muted">522 · 3.9%</div></div>
+        <div style="display:flex;align-items:center;justify-content:center;text-align:center"><div><div class="num o" style="font-size:58px">6.8×</div><div class="tiny muted">largest / smallest</div></div></div>
+      </div>
+      <div class="tiny muted" style="margin-top:10px">Beans drawn to one common scale (mean major/minor axis per variety); colours are class codes.</div>
+      <ul class="bullets" style="margin-top:22px">
+        <li class="small"><b>13,611 grains photographed</b>, 16 size and shape descriptors, 7 registered varieties; no missing values</li>
+        <li class="small"><b>68 exact duplicates</b> (all HOROZ): the same grain twice. At distance 0 a labelled copy would hand its label to its twin (<b>leakage</b>) → removed</li>
+      </ul>
+    </div>
+    <div style="flex:1.1">
+      <div class="card" style="padding:22px 28px">
+        <div class="lab">What is measured</div>
+        <table class="t" style="font-size:24px;margin-top:8px">
+          <tr><td><b>size</b></td><td>Area $A$, Perimeter $P$, axes $L$, $l$, ConvexArea $C$, EquivDiameter, ShapeFactor1–2</td></tr>
+          <tr><td><b>elongation</b></td><td>AspectRation $L/l$, Eccentricity, Compactness, ShapeFactor3</td></tr>
+          <tr><td><b>contour</b></td><td>Solidity $A/C$, roundness $4\pi A/P^2$, ShapeFactor4 $4A/(\pi L l)$, Extent</td></tr>
+        </table>
+        <p class="small" style="margin-top:16px">Only $A, P, L, l, C$ and the bounding box are measured: <b>11 of the 16 descriptors are formulas</b> of them (checked on every grain).</p>
+        <p class="tiny muted" style="margin-top:10px">Extent uses a box aligned with the image axes, so it also depends on how the bean lies in the photo.</p>
+      </div>
+    </div>
+  </div>
+  <div class="src">Data: Koklu &amp; Ozkan (2020), Comput. Electron. Agric. 174, 105507; UCI Machine Learning Repository. Descriptor formulas verified numerically on every grain (the paper was not accessible).</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>2 / 13</div></div>
+</section>
+
+<!-- ============ 3. REPRESENTATION ============ -->
+<section class="slide bg-peach">
+  <div class="kicker">02 / Representation</div>
+  <h1>Choosing features = choosing a metric</h1>
+  <div class="row" style="margin-top:18px;gap:28px;align-items:center">
+    <div class="card" style="flex:0.7;padding:20px 24px">
+      <div class="lab">The graph only sees distances</div>
+      <div style="font-size:29px;margin:14px 0 10px 0;color:var(--plum);line-height:1.5">$d^2(x_i,x_j)=$<br>$(x_i-x_j)^\top M\,(x_i-x_j)$</div>
+      <p class="small">same information, different $M$: <b>which directions count</b></p>
+    </div>
+    <div style="flex:1">
+      <img src="charts/pca_16_to_7.svg" style="display:block;width:100%;max-height:410px">
+      <p class="tiny muted" style="text-align:center">16 log descriptors, only <b>7</b> directions</p>
+    </div>
+    <div style="flex:1.12">
+      <img src="charts/variance_split.svg" style="display:block;width:100%;max-height:410px">
+      <p class="tiny muted" style="text-align:center">raw measurements: <b>95% is size</b></p>
+    </div>
+  </div>
+  <div class="row" style="margin-top:16px;gap:28px;align-items:stretch">
+    <div class="card" style="flex:1.25;padding:16px 26px">
+      <div class="lab">Shape = what does not change when the bean is enlarged</div>
+      <p class="small" style="margin-top:8px">Enlarging adds $\log\lambda\cdot(2,1,1,1,2)$ to $(\log A,\log P,\log L,\log l,\log C)$: size-free $\iff c^\top v=0$</p>
+      <table class="t" style="font-size:22px;margin-top:4px">
+        <tr><td style="padding:5px 10px">AspectRation</td><td style="padding:5px 10px">$\log L-\log l$</td>
+            <td style="padding:5px 10px">Solidity</td><td style="padding:5px 10px">$\log A-\log C$</td></tr>
+        <tr><td style="padding:5px 10px">ShapeFactor4</td><td style="padding:5px 10px">$\log A-\log L-\log l$</td>
+            <td style="padding:5px 10px">roundness</td><td style="padding:5px 10px">$\log A-2\log P$</td></tr>
+      </table>
+    </div>
+    <div class="card hl" style="flex:0.75;padding:18px 26px">
+      <div class="lab">Representation R2 (no labels)</div>
+      <p class="small" style="margin-top:8px"><b>1 size</b> + <b>4 shape</b> + <b>Extent</b>, standardized: equal weight a priori</p>
+      <p class="small" style="margin-top:6px"><b>83 outliers</b> out → <b>13,460 nodes</b></p>
+    </div>
+  </div>
+  <div class="src">Sources: results/tables/04_pca_log_spectrum.csv, 04_basis_spectra.csv, 04_regression_r2.csv.</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>3 / 13</div></div>
+</section>
+
+<!-- ============ 4. NOT SEVEN CLUSTERS ============ -->
+<section class="slide bg-cream">
+  <div class="kicker">02 / Geometry</div>
+  <h1>A geometry, not seven clusters</h1>
+  <div class="row" style="margin-top:22px;gap:44px;align-items:flex-start">
+    <div style="flex:0.95">
+      <img src="charts/kmeans.svg" style="width:100%;max-height:520px">
+      <p class="tiny muted" style="margin-top:2px">K-means, K = 7 on R2: grains per variety (rows) in each cluster. Labels used only to describe.</p>
+    </div>
+    <div style="flex:1.05">
+      <div class="row" style="gap:16px">
+        <div class="card" style="flex:1;padding:14px 20px"><div class="num" style="font-size:42px">0.26</div><div class="tiny">silhouette, K = 7</div></div>
+        <div class="card" style="flex:1.2;padding:14px 20px"><div class="num" style="font-size:42px;white-space:nowrap">0.39 / 0.44</div><div class="tiny">ARI with the varieties (K-means / mixture)</div></div>
+        <div class="card hl" style="flex:1.3;padding:14px 20px"><div class="num o" style="font-size:42px;white-space:nowrap">59.8 / 67.4%</div><div class="tiny">cluster-then-label, <b>oracle</b> labels</div></div>
+      </div>
+      <ul class="bullets" style="margin-top:14px">
+        <li class="tiny"><b>No number of groups stands out</b> (K = 1–30): no elbow, silhouette ≤ 0.36, BIC flat from 19 to 27; only K = 2 (small vs large grains) and K = 5 are reproducible</li>
+        <li class="tiny"><b>DERMASON and SIRA are never split</b>; the concave-contour grains form a cluster that mixes varieties</li>
+        <li class="tiny"><b>Outliers</b>: all 83 lie in the lowest 6% of the mixture density, a second label-free reason to keep them out</li>
+        <li class="tiny"><b>Four representations</b>: none has seven groups; the clearest is R2-noExtent (silhouette 0.415 vs 0.361 for R2), and their K = 7 partitions disagree (ARI 0.42–0.65)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="qbox" style="margin-top:18px;font-size:27px;padding:18px 28px">For the method: varieties are not separated clouds, so we rely on <span class="or">local similarity</span>, and the overlap predicts the main failure, DERMASON ↔ SIRA.</div>
+  <div class="src">K-means and Gaussian mixtures on all 13,543 grains; labels used only to describe the partitions. Sources: results/tables/04_clustering_model_selection.csv, 04_clusters_vs_varieties.csv, 04_outliers_gmm_density.csv, 04_representations_clustering.csv.</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>4 / 13</div></div>
+</section>
+
+<!-- ============ 5. METHOD (team slide + strip "one solution, three readings") ============ -->
+<section class="slide bg-cream">
+  <div class="kicker">03 / Method</div>
+  <h1>From grains to a harmonic graph</h1>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:24px">
+    <div style="flex:1;text-align:center"><img src="charts/toy_points.svg" style="width:100%;height:265px"><div class="lab">Points</div></div>
+    <span class="arrow">→</span>
+    <div style="flex:1;text-align:center"><img src="charts/toy_edges.svg" style="width:100%;height:265px"><div class="lab">Edges</div></div>
+    <span class="arrow">→</span>
+    <div style="flex:1;text-align:center"><img src="charts/toy_labels.svg" style="width:100%;height:265px"><div class="lab">Anchors</div></div>
+    <span class="arrow">→</span>
+    <div style="flex:1;text-align:center"><img src="charts/toy_prop.svg" style="width:100%;height:265px"><div class="lab" style="color:var(--orange-deep)">Harmonic scores</div></div>
+  </div>
+  <div style="height:2px;background:var(--line);margin:14px 0 20px"></div>
+  <div class="row m5" style="gap:40px;margin-top:-6px">
+    <div class="col">
+      <div class="lab">Graph · label-free</div>
+      <p class="small" style="margin-top:10px"><b>10NN-OR</b>: $i\sim j$ if either is among the other's 10 nearest neighbours</p>
+      <p class="small" style="margin-top:6px">$w_{ij}=\exp\!\big(-\lVert z_i-z_j\rVert^2/\sigma^2\big)$, &nbsp;$\sigma=m$ = median edge length ($m=0.420$)</p>
+      <p class="tiny muted" style="margin-top:6px">$k_g=10$ fixed in advance, never tuned (declared limit)</p>
+    </div>
+    <div class="col" style="flex:1.25">
+      <div class="lab">Harmonic solution · anchors clamped, $F_L=Y_L$</div>
+      <p class="small" style="margin-top:10px">$\min_F\ \tfrac12\sum_{ij} w_{ij}\lVert F_i-F_j\rVert^2 \ \Rightarrow\ F_i=\sum_j P_{ij}F_j,\ i\in U$</p>
+      <p class="small" style="margin-top:6px">$F_U=(I-P_{UU})^{-1}P_{UL}Y_L=\sum_{t\ge0}P_{UU}^{\,t}P_{UL}Y_L$, &nbsp;$P=D^{-1}W$</p>
+      <p class="tiny muted" style="margin-top:6px">= absorption probabilities of a random walk; steady state of heat diffusion. Solved directly (normalized system).</p>
+    </div>
+    <div class="col" style="flex:.8">
+      <div class="lab">Prediction</div>
+      <p class="small" style="margin-top:10px"><b>raw</b>: argmax of $F_i$</p>
+      <p class="small" style="margin-top:6px"><b>CMN</b>: rescale class columns to masses $q_c$ = anchor count + 1, then argmax</p>
+    </div>
+  </div>
+  <div class="card hl" style="margin-top:22px;padding:14px 26px;display:flex;align-items:center;gap:26px">
+    <div class="lab" style="white-space:nowrap;color:var(--orange-deep)">One solution, three readings</div>
+    <p class="tiny">the <b>minimum of the energy</b> $E$ &nbsp;=&nbsp; the <b>harmonic function</b> ($F_i$ = weighted mean of its neighbours)
+    &nbsp;=&nbsp; the <b>mean and mode of the Gaussian field</b> $p_\beta(f)\propto e^{-\beta E(f)}$, &nbsp;$f_U\sim\mathcal N\big(F_U,(2\beta L_{UU})^{-1}\big)$: $\beta$ sets only the spread</p>
+  </div>
+  <div class="src">Strip: schematic with two classes (pale colour = true class, hidden from the method; 2-NN graph, Gaussian weights); the last panel is the harmonic solution computed on it (colour = argmax, opacity = score). Numbers below: real 13,460-node graph.</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>5 / 13</div></div>
+</section>
+
+<!-- ============ 6. WHY SEMI-SUPERVISED ============ -->
+<section class="slide bg-blush">
+  <div class="kicker">03 / Why it can work</div>
+  <h1>Why use the unlabelled grains at all?</h1>
+  <div class="row" style="margin-top:30px;gap:34px;align-items:stretch">
+    <div style="flex:1.05;display:flex;flex-direction:column;gap:14px">
+      <div class="row" style="gap:18px;align-items:stretch">
+        <div class="card" style="flex:1;padding:16px 20px 12px">
+          <div class="lab">Local averaging (kNN, NW)</div>
+          <img src="charts/q_knn.svg" style="width:100%;height:220px;margin:10px 0 8px">
+          <p class="tiny">sees only the <b>labelled</b> grains: the nearest can be of the <b>other</b> class</p>
+        </div>
+        <div class="card hl" style="flex:1;padding:16px 20px 12px">
+          <div class="lab" style="color:var(--orange-deep)">Label propagation</div>
+          <img src="charts/q_graph.svg" style="width:100%;height:220px;margin:10px 0 8px">
+          <p class="tiny">labels travel along chains of <b>unlabelled</b> grains: the query follows its class</p>
+        </div>
+      </div>
+      <p class="tiny"><b>Semi-supervised</b>: labels give the meaning of the classes, unlabelled inputs the geometry.
+      <b>Transductive</b>: we label the rest of the same, already measured batch.</p>
+    </div>
+    <div class="card" style="flex:0.95;padding:22px 28px">
+      <div class="lab">When can unlabelled inputs help?</div>
+      <p class="small" style="margin-top:10px">They only reveal $p(z)$, but we need $p(y\mid z)$: they help <b>only if the two are linked</b>.</p>
+      <ul class="bullets" style="margin-top:6px">
+        <li class="tiny"><b>Smoothness</b>: grains joined by a path through a dense region share the label (used directly by the graph)</li>
+        <li class="tiny"><b>Low-density separation</b>: class boundaries pass where grains are rare</li>
+      </ul>
+      <p class="tiny" style="margin-top:8px">The graph energy turns the data into the regularizer: as $n\to\infty$,
+      $\tfrac12\sum_{ij}w_{ij}(f_i-f_j)^2 \to C\!\int\lVert\nabla f\rVert^2\,p(z)^2\,dz$, so changing the score costs most where grains are dense.</p>
+      <p class="tiny" style="margin-top:8px">On Dry Bean: a separate mode helps (BOMBAY), touching classes do not (SIRA–DERMASON).</p>
+    </div>
+  </div>
+  <div class="qbox" style="margin-top:22px;font-size:29px;padding:20px 30px">With only a few labelled grains in a measured batch, when does the geometry of the <span style="color:var(--orange-deep)">unlabelled</span> grains help classify the rest, and when does it hurt?</div>
+  <div class="src">Seeger (2000); Chapelle, Schölkopf &amp; Zien (2006); energy limit: Bousquet, Chapelle &amp; Hein (2003), Hein, Audibert &amp; von Luxburg (2007), a motivation only.</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>6 / 13</div></div>
+</section>
+
+<!-- ============ BACKUP: three readings on a 3-node graph ============ -->
+<section class="slide bg-cream">
+  <div class="kicker">Backup / Method</div>
+  <h1>Three readings, one number</h1>
+  <div class="row" style="margin-top:30px;gap:50px;align-items:flex-start">
+    <div style="flex:0.85">
+      <div class="card">
+        <div class="lab">Toy graph</div>
+        <p class="small" style="margin-top:10px">nodes 1 – 2 – 3, &nbsp;$w_{12}=1$, $w_{23}=2$; &nbsp;labels $f_1=1$, $f_3=0$; node 2 unlabelled</p>
+        <p class="small" style="margin-top:12px">$L=D-W=\begin{pmatrix}1&-1&0\\-1&3&-2\\0&-2&2\end{pmatrix}$</p>
+        <p class="small" style="margin-top:8px">$E(f)=f^\top Lf=(f_1-f_2)^2+2(f_2-f_3)^2$</p>
+      </div>
+      <div class="card hl" style="margin-top:20px">
+        <div class="lab">Why they coincide</div>
+        <p class="tiny" style="margin-top:8px">With $f_L$ fixed, $E=(f_U-m)^\top L_{UU}(f_U-m)+\text{const}$, $m=L_{UU}^{-1}W_{UL}f_L$.
+        $L_{UU}\succ0$ if every component has an anchor, so $m$ is the unique minimum; $\nabla E=2(Lf)_U=0$ is the harmonic
+        condition; $e^{-\beta E}$ is a Gaussian with mean $m$ and precision $2\beta L_{UU}$.</p>
+      </div>
+    </div>
+    <div style="flex:1">
+      <table class="t">
+        <tr><th>Reading</th><th>Computation</th><th class="r">$f_2$</th></tr>
+        <tr><td><b>minimum energy</b></td><td>$\frac{d}{df_2}\big[(1-f_2)^2+2f_2^2\big]=0$</td><td class="r">$1/3$</td></tr>
+        <tr><td><b>harmonic</b></td><td>$f_2=\frac{w_{21}f_1+w_{23}f_3}{d_2}=\frac{1\cdot1+2\cdot0}{3}$</td><td class="r">$1/3$</td></tr>
+        <tr><td><b>closed form</b></td><td>$L_{UU}^{-1}W_{UL}f_L=\frac{1}{3}\cdot1$</td><td class="r">$1/3$</td></tr>
+        <tr class="hl"><td><b>Gaussian field</b></td><td>$f_2\sim\mathcal N\big(\tfrac13,\ \tfrac{1}{6\beta}\big)$: mean = mode</td><td class="r">$1/3$</td></tr>
+      </table>
+      <p class="small" style="margin-top:20px">$f_2$ is closer to 0 because node 2 is tied more strongly to node 3: with threshold $\tfrac12$ it is classified as 0.</p>
+    </div>
+  </div>
+  <div class="src">Zhu, Ghahramani &amp; Lafferty (2003), eqs. (3)–(5).</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>B / 13</div></div>
+</section>
+
+<!-- ============ BACKUP: four rectangles, same information, different metric ============ -->
+<section class="slide bg-blush">
+  <div class="kicker">Backup / Representation</div>
+  <h1>Same information, different metric: four rectangles</h1>
+  <div class="row" style="margin-top:30px;gap:50px;align-items:flex-start">
+    <div style="flex:0.9">
+      <table class="t">
+        <tr><th></th><th>base × height</th><th>size</th><th>shape (class)</th></tr>
+        <tr><td><b>A</b></td><td>10 × 10</td><td>small</td><td>square</td></tr>
+        <tr><td><b>B</b></td><td>11 × 9</td><td>small</td><td>elongated</td></tr>
+        <tr><td><b>C</b></td><td>20 × 20</td><td>large</td><td>square</td></tr>
+        <tr><td><b>D</b></td><td>22 × 18</td><td>large</td><td>elongated</td></tr>
+      </table>
+      <p class="small" style="margin-top:18px">If the class is the shape, the graph should link A with C, not with B.</p>
+    </div>
+    <div style="flex:1.1">
+      <div class="card"><div class="lab">(base, height), standardized</div>
+        <p class="small" style="margin-top:8px">A–B (other shape) $=0.28$, &nbsp; A–C (same shape) $=2.80$: the nearest neighbour of A is in the <b>wrong class</b></p></div>
+      <div class="card hl" style="margin-top:20px"><div class="lab">(log area, log base/height), standardized</div>
+        <p class="small" style="margin-top:8px">A–B $=2.0$, &nbsp; A–C $=2.0$: size and shape count <b>equally</b></p></div>
+      <p class="small" style="margin-top:18px">Both coordinate systems contain the same information; they are two different matrices $M$.</p>
+    </div>
+  </div>
+  <div class="src">Standard deviations: base 5.3, height 4.8; log area 0.69, log ratio 0.10.</div>
+  <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>B / 13</div></div>
+</section>
+
+</body>
+</html>

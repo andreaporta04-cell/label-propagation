@@ -24,3 +24,12 @@ Needs numpy, pandas, matplotlib, scikit-learn, pillow (the project's .venv has t
 ## Export to PDF
 `sh export.sh` (on macOS: `CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" sh export.sh`),
 or open `deck/index.html` in Chrome → Print → Save as PDF, margins *None*, *Background graphics* on.
+
+## EDA and method slides (separate file, to merge)
+`deck/eda_method.html` holds 7 slides in the same style, kept out of `index.html` to avoid conflicts while
+the talk is being revised: 2 data, 3 representation ("choosing features = choosing a metric"), 4 not seven
+clusters, 5 method (the team slide plus a strip "one solution, three readings"), 6 why semi-supervised
+(to be presented by Andrea), and two backup slides (three readings on a 3-node graph; four rectangles).
+Footers carry the intended 13-slide numbering. To use them, copy the `<section>` blocks into `index.html`.
+New charts `charts/pca_16_to_7.svg` and `charts/variance_split.svg`: `.venv/bin/python slides/scripts/charts_eda.py`
+from the repository root.
