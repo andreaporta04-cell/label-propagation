@@ -172,35 +172,28 @@
   <div class="kicker">03 / Why it can work</div>
   <h1>Why use the unlabelled grains at all?</h1>
   <div class="row" style="margin-top:30px;gap:34px;align-items:stretch">
-    <div style="flex:1.05;display:flex;flex-direction:column;gap:14px">
-      <div class="row" style="gap:18px;align-items:stretch">
-        <div class="card" style="flex:1;padding:16px 20px 12px">
-          <div class="lab">Local averaging (kNN, NW)</div>
-          <img src="charts/q_knn.svg" style="width:100%;height:220px;margin:10px 0 8px">
-          <p class="tiny">sees only the <b>labelled</b> grains: the nearest can be of the <b>other</b> class</p>
-        </div>
-        <div class="card hl" style="flex:1;padding:16px 20px 12px">
-          <div class="lab" style="color:var(--orange-deep)">Label propagation</div>
-          <img src="charts/q_graph.svg" style="width:100%;height:220px;margin:10px 0 8px">
-          <p class="tiny">labels travel along chains of <b>unlabelled</b> grains: the query follows its class</p>
-        </div>
+    <div class="row" style="flex:1.0;gap:18px;align-items:stretch">
+      <div class="card" style="flex:1;padding:16px 20px 12px">
+        <div class="lab">Local averaging (kNN, NW)</div>
+        <img src="charts/q_knn.svg" style="width:100%;height:270px;margin:12px 0 10px">
+        <p class="tiny">sees only the <b>labelled</b> grains: the nearest can be of the <b>other</b> class</p>
       </div>
-      <p class="tiny"><b>Semi-supervised</b>: labels give the meaning of the classes, unlabelled inputs the geometry.
-      <b>Transductive</b>: we label the rest of the same, already measured batch.</p>
+      <div class="card hl" style="flex:1;padding:16px 20px 12px">
+        <div class="lab" style="color:var(--orange-deep)">Label propagation</div>
+        <img src="charts/q_graph.svg" style="width:100%;height:270px;margin:12px 0 10px">
+        <p class="tiny">labels travel along chains of <b>unlabelled</b> grains: the query follows its class</p>
+      </div>
     </div>
-    <div class="card" style="flex:0.95;padding:22px 28px">
+    <div class="card" style="flex:1.0;padding:22px 28px">
       <div class="lab">When can unlabelled inputs help?</div>
-      <p class="small" style="margin-top:10px">They only reveal $p(z)$, but we need $p(y\mid z)$: they help <b>only if the two are linked</b>.</p>
-      <ul class="bullets" style="margin-top:6px">
-        <li class="tiny"><b>Smoothness</b>: grains joined by a path through a dense region share the label (used directly by the graph)</li>
-        <li class="tiny"><b>Low-density separation</b>: class boundaries pass where grains are rare</li>
-      </ul>
-      <p class="tiny" style="margin-top:8px">The graph energy turns the data into the regularizer: as $n\to\infty$,
-      $\tfrac12\sum_{ij}w_{ij}(f_i-f_j)^2 \to C\!\int\lVert\nabla f\rVert^2\,p(z)^2\,dz$, so changing the score costs most where grains are dense.</p>
-      <p class="tiny" style="margin-top:8px">On Dry Bean: a separate mode helps (BOMBAY), touching classes do not (SIRA–DERMASON).</p>
+      <p class="small" style="margin-top:10px">They only reveal $p(z)$, we need $p(y\mid z)$: they help <b>only if the two are linked</b>, e.g. labels constant through <b>dense</b> regions, boundaries where grains are <b>rare</b>.</p>
+      <p class="small" style="margin-top:14px">The graph energy builds this in:</p>
+      <div style="font-size:29px;color:var(--plum);text-align:center;margin:14px 0 10px">$\displaystyle \frac12\sum_{ij}w_{ij}(f_i-f_j)^2\ \xrightarrow{\ n\to\infty\ }\ C\!\int\lVert\nabla f\rVert^2\,p(z)^2\,dz$</div>
+      <p class="small" style="margin-top:6px">changing the score <b>costs most where grains are dense</b>.</p>
+      <p class="tiny muted" style="margin-top:10px">Dry Bean: helps where there is a gap (BOMBAY), not where classes touch (SIRA–DERMASON).</p>
     </div>
   </div>
-  <div class="qbox" style="margin-top:22px;font-size:29px;padding:20px 30px">With only a few labelled grains in a measured batch, when does the geometry of the <span style="color:var(--orange-deep)">unlabelled</span> grains help classify the rest, and when does it hurt?</div>
+  <div class="qbox" style="margin-top:24px;font-size:29px;padding:20px 30px">With only a few labelled grains in a measured batch, when does the geometry of the <span style="color:var(--orange-deep)">unlabelled</span> grains help classify the rest, and when does it hurt?</div>
   <div class="src">Seeger (2000); Chapelle, Schölkopf &amp; Zien (2006); energy limit: Bousquet, Chapelle &amp; Hein (2003), Hein, Audibert &amp; von Luxburg (2007), a motivation only.</div>
   <div class="foot"><div class="l"><svg viewBox="-1.1 -0.9 2.2 1.8"><path d="M-1,0.05 C-1,-0.62 -0.42,-0.8 -0.05,-0.5 C0.18,-0.34 0.3,-0.36 0.48,-0.56 C0.8,-0.82 1.05,-0.45 1,0.05 C0.96,0.6 0.45,0.8 0,0.78 C-0.5,0.8 -1,0.6 -1,0.05 Z" fill="none" stroke="currentColor" stroke-width=".13"/></svg>EPFL · MATH412</div><div>6 / 13</div></div>
 </section>
