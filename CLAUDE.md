@@ -127,6 +127,10 @@ adding files there.
 
 *(update after every completed piece of work; newest first)*
 
+- 2026-12-07 — `docs/PROJECT_SCIENTIFIC_STORY.md`: new §2.2 (why unlabelled inputs can help:
+  SSL assumptions, density-weighted energy as asymptotic motivation, convexity); §2.1 table of
+  SSL families not chosen (only clustering evidence measured); §5.2 Laplacian SVM as untested
+  extension. Old §2.2–2.5 renumbered 2.3–2.6.
 - 2026-12-07 — `docs/armonica_svm.pdf` (harmonic = hard-margin SVM with kernel L⁺)
   revised with Katia's corrections: Gaussian SVM σ → 0 gives the majority class
   off the training set (Keerthi & Lin 2003), 1-NN only with b = 0; exact harmonic

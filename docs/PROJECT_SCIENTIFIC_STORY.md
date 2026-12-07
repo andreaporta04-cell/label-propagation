@@ -238,6 +238,25 @@ rather than a hard cluster-to-class assignment. This is a descriptive diagnostic
 not a paired accuracy comparison with the inlier harmonic benchmark or evidence
 against every mixture-based semi-supervised method or other number of components.
 
+**Why not another semi-supervised family?** Every semi-supervised method links
+the input distribution to the labels in some way (§2.2). The table records why
+we did not choose the main alternatives. Only the clustering criteria and the
+cluster-to-class bound above are measured; no alternative family was run, so
+these are reasons for the choice, not benchmark results.
+
+| Family | Link between inputs and labels | Why not chosen | Basis |
+|---|---|---|---|
+| Mixture model + EM (Nigam et al., 2000) | Each variety is one parametric component, e.g. a Gaussian | Input-only model selection on R2 does not support seven Gaussian components (BIC minimum at K=27, flat over 19–27; main04 §17(a)), and the K=7 GMM oracle bound is 67.41% (above). Under misspecification, more unlabelled data can increase the error (Cozman and Cohen, 2003). The graph assumes local compatibility, not a component shape. | Data + theory |
+| Self-training, co-training | The classifier's own confident predictions | With a 1NN base it labels nearest neighbours in waves: a hard, irrevocable version of propagation. With few anchors its errors become labels (1NN 64.9% at 14 labels, comparisons 01). Thresholds and stopping rules are extra choices; harmonic prediction is one convex solve with soft scores (§2.2). | A priori |
+| Transductive SVM, entropy minimization | Low-density separation imposed on the boundary | Class imbalance (a proportion constraint) and several classes (one-vs-rest) can be handled. The obstacle is the assumption itself, which fails where SIRA and DERMASON form one dense region (§2.4), together with a non-convex search over the labels of $U$. Entropy minimization is used here only to select $\sigma_d$ (main07). | A priori + §2.4 |
+| Consistency-based deep SSL (Π-model, Mean Teacher, FixMatch, mixup) | Class-preserving augmentations, or labels interpolated with inputs | Six engineered shape coordinates have no natural class-preserving augmentation. Small perturbations encode the same local smoothness that the graph makes explicit; interpolation assumes intermediate grains carry interpolated labels. There is no representation to learn at this scale. | A priori |
+| Gaussian process with null-category noise (Lawrence and Jordan, 2005) | Low density inside a Gaussian process | Harmonic scores are already the posterior mean of a Gaussian field (§5). The added assumption is the TSVM one, with approximate inference. | A priori |
+
+Label spreading (Zhou et al., 2004) belongs to the graph family and is a
+comparator rather than an alternative. Poisson learning (Calder et al., 2020)
+was proposed for the few-label degenerate regime observed in main06 (vary-U);
+it is not implemented.
+
 **Why this geometry?** The main R2 representation uses standardized logs of
 Area, AspectRation, ShapeFactor4, Solidity, roundness and Extent. The EDA motivates
 it through physical meaning, redundancy and size/shape decomposition. Removing
@@ -260,7 +279,56 @@ therefore tests a real alternative rather than assuming sparsity solves the
 problem. The fixed input-derived bandwidth is the median supported edge length;
 anchor-LOO-selected bandwidths are reported as separate procedures.
 
-### 2.2 The assumption, harmonic scores and paths
+### 2.2 Why unlabelled inputs can help at all
+
+**The link between $p(z)$ and $p(y\mid z)$.** Unlabelled grains inform only the
+input distribution $p(z)$, while classification needs $p(y\mid z)$. If the two
+were unrelated, for example in a discriminative model whose parameters are
+independent of those describing $p(z)$, unlabelled inputs could not change the
+estimate however many were added (Seeger, 2000). Every semi-supervised method
+therefore assumes some link between the shape of $p(z)$ and the labels. The
+standard forms (Chapelle, Schölkopf and Zien, 2006):
+
+| Assumption | Statement | Role in the harmonic method |
+|---|---|---|
+| Smoothness, semi-supervised version | Inputs joined by a path through a dense region tend to share the label; the relevant distance runs along the data | Direct: the energy penalizes score differences along weighted edges (§2.3) |
+| Cluster / low-density separation | Points of one cluster tend to share the label; equivalently, the boundary passes through sparse regions | Indirect, through the density weighting below; a class need not be one cluster (§2.3) |
+| Manifold | Inputs lie near a low-dimensional manifold, and functions are measured along it | Motivation only (§5.2); not established for Dry Bean |
+
+**A density-weighted regularizer (asymptotic motivation).** For kernel weights
+$w_{ij}=K(\|z_i-z_j\|/\varepsilon)$ and the unnormalized Laplacian, the suitably
+rescaled energy converges, as $n\to\infty$ and $\varepsilon\to0$ at appropriate
+rates, to a functional of the form
+
+$$
+\frac12\sum_{i,j}w_{ij}(f_i-f_j)^2\;\longrightarrow\;C\int\|\nabla f(z)\|^2\,p(z)^2\,dz
+$$
+
+(Bousquet, Chapelle and Hein, 2003; Hein, Audibert and von Luxburg, 2007). A
+change of score costs more where inputs are dense, so the minimizer tends to be
+flat inside dense regions and to place transitions in sparse ones. This is how
+a graph turns unlabelled inputs into the regularizer itself, whereas a
+feature-kernel norm is fixed before they are seen. It is a motivation only:
+our fixed 10NN-OR graph at $\sigma=m$ is not in that regime, and we do not
+verify the limit (§5.2).
+
+**What this implies on Dry Bean.** The EDA finds no seven separated clusters
+(§2.1, §2.4), so density can guide the boundary only where a gap exists. Both
+extremes are observed in comparisons 07 at 150 labels (per-class recalls,
+retrospective): BOMBAY, a separate mode of very large grains, is recalled at
+0.98 by H10 LOO against 0.92 by the tuned Gaussian SVM; SIRA, which shares one
+dense region with DERMASON and loses 18.15% of its edge weight mostly to it
+(§2.4), is recalled better by the SVM (0.83 against 0.79).
+
+**Convexity.** At fixed $W$, with every connected component anchored, $L_{UU}$
+is positive definite: the energy is strictly convex in $F_U$, and the harmonic
+solution is its unique minimizer, obtained by one linear solve.
+Non-convexity enters only through hyperparameters ($\sigma$, the
+entropy-learned $\sigma_d$), selected on a grid or by an optimizer whose
+progress is checked separately (§10.3). Self-training, transductive SVMs and
+mixture EM are non-convex in the scores themselves.
+
+### 2.3 The assumption, harmonic scores and paths
 
 For measurements $z_i$, construct a symmetric nonnegative affinity matrix $W$.
 A node represents a bean; an edge encodes a modelling judgement that two
@@ -311,7 +379,7 @@ weights or many paths across that boundary make the energy penalty suppress
 class-discriminative variation. The graph encodes similarity between
 measurements, not biological descent or an observed relation between grains.
 
-### 2.3 Assumptions, evidence and limits
+### 2.4 Assumptions, evidence and limits
 
 The table separates a plausible modelling premise from what we actually
 measured. Morphological interpretation and input-only clustering criteria are
@@ -324,7 +392,7 @@ or priors. They are development evidence, not independent confirmation.
 | **Morphology contains information about variety.** Size and shape are relevant predictors. | Main04 feature interpretation and by-variety descriptions; matched NW, SVM and graph prediction results in §§8–10. | Discriminative features can overlap across varieties. Predictive success supports morphology, not specifically a graph; tuned SVM is competitive. |
 | **R2 distance defines a useful notion of local similarity.** | Main04 §§8–14 motivates the six coordinates without graph-accuracy selection; comparisons06 rebuilds support, median scale and LOO on noExtent and retains the 150-label H10-over-NW direction. | Redundancy reduction and z-scoring do not identify an optimal task metric. Equal standardized weights can amplify contour noise; Extent may reflect orientation. R2 stays main and noExtent is sensitivity. |
 | **Strong local edges are usually class-compatible.** | On the main 13,460-inlier R2 10NN-OR graph at sigma=m, every variety retains 81.85–99.99% of its Gaussian edge weight; all off-diagonal enrichments are below the weighted-volume reference. | These are degree-weighted class averages, not guarantees at each node. SIRA loses 18.15% of its weight, with 76.87% of that leakage going to DERMASON. Mixing is not enriched relative to the reference, yet it can still be harmful. |
-| **Paths through U can transfer useful anchor information.** | The absorption expansion in §2.2 identifies how paths enter. At 150 anchors, H10 LOO exceeds NW LOO by +2.59/+3.16 pp accuracy/BA in all ten paired draws. | That benchmark also changes support and selected bandwidth. In the control holding anchor affinities fixed, adding full-graph U–U coupling instead loses 6.20 pp accuracy on average in 18/20 draws (§3.3). Useful paths are an assumption to examine, not an identified cause of the entire H10 advantage. |
+| **Paths through U can transfer useful anchor information.** | The absorption expansion in §2.3 identifies how paths enter. At 150 anchors, H10 LOO exceeds NW LOO by +2.59/+3.16 pp accuracy/BA in all ten paired draws. | That benchmark also changes support and selected bandwidth. In the control holding anchor affinities fixed, adding full-graph U–U coupling instead loses 6.20 pp accuracy on average in 18/20 draws (§3.3). Useful paths are an assumption to examine, not an identified cause of the entire H10 advantage. |
 | **Available anchors provide relevant class information and identify the solution.** | The sampler conditions on class coverage; component anchoring and numerical validity are checked in the harmonic experiments. | Class coverage does not guarantee spatial coverage. Without an anchor in a connected component, harmonic scores there are not uniquely identified; tiny escape weights can also make a connected graph numerically unusable. Class-covered sampling is an idealization, not proof that seven ordinary annotations suffice. |
 | **Useful local smoothness need not appear as seven separated clusters.** | Main04, on all 13,543 deduplicated grains, finds R2 K-means silhouette 0.259 at K=7 and class ARI 0.394/0.435 for K-means/GMM, while the inlier graph benchmark has useful predictive performance. | Clustering and prediction have different objectives and scopes. Moderate ARI does not prove a manifold, a graph advantage or a precise Bayes boundary. DERMASON and SIRA remain mixed in the inspected partitions. |
 
@@ -338,7 +406,7 @@ Sections 3.3 and 10 identify the controlled propagation and vary-U evidence.
 The clustering cohort includes the 83 declared outliers; the quoted edge
 fractions and benchmark do not. Their statistics must not be pooled.
 
-### 2.4 When the graph is a poor choice
+### 2.5 When the graph is a poor choice
 
 A graph is poorly matched to the task when its high-weight connections track
 nuisance variation or class overlap more strongly than the desired labels, or
@@ -356,7 +424,7 @@ SVM result means the fixed-bandwidth SVM failure cannot justify choosing a
 graph. Our defensible justification is a transparent local-smoothness model
 whose usefulness and failures are assessed against matched alternatives.
 
-### 2.5 Short oral version
+### 2.6 Short oral version
 
 We know the measurements of the whole batch, but only a few variety labels.
 Those few anchors describe the input geometry sparsely. A graph connects
@@ -759,6 +827,16 @@ This is a conceptual connection, not a proposed Laplacian-SVM experiment.
 The finite-node formulation alone also specifies no unique prediction rule
 outside this graph. Numerical disconnection or near-singularity must be
 assessed separately from the exact connected-graph argument.
+
+**A possible extension suggested by section 9.** The two corners tie in
+aggregate at 150 labels but fail differently. At $\sigma=m$ the Gaussian SVM
+errs on 78–92% of the queries farther than $2m$ from every anchor, against
+16–45% for NW and H10: its scores fall back to the intercepts, while chains of
+$U$–$U$ edges reach such queries. With its tuned width the SVM recalls SIRA
+better (0.83 against 0.79), where graph paths leak into DERMASON, while H10 LOO
+recalls BOMBAY and CALI better. A Laplacian SVM, with both $\gamma_A$ and
+$\gamma_I$ positive, could combine the two behaviours. This is an untested
+hypothesis, not a result.
 
 **What this contributes to "why a graph".** The equivalence makes explicit
 where unlabelled inputs enter: they shape the graph, hence the kernel and
