@@ -1,18 +1,25 @@
 # `report/` — final report
 
-The LaTeX source of the project report will live here:
-
 ```
 report/
-├── main.tex          ← main document
-├── references.bib    ← bibliography (BibTeX)
-└── figures/          ← (optional) copies of figures from results/
+├── main.tex                 ← LaTeX source (bibliography inline)
+├── main.pdf                 ← compiled report: 4 pages + appendix
+├── figures/                 ← figure PDFs used by main.tex
+└── make_report_figures.py   ← redraws figures/ from saved results (no fitting)
 ```
 
 ## Compiling
 
-- **Locally:** `latexmk -pdf main.tex`
-- **Overleaf:** upload the folder, or link the GitHub repository.
+- **Locally:** `latexmk -pdf -outdir=build main.tex` (from this folder)
+- **Overleaf:** upload `main.tex` and `figures/`.
 
-LaTeX auxiliary files (`.aux`, `.bbl`, `.synctex.gz`, …) are ignored by git;
-only the sources and the final PDF are committed.
+## Redrawing the figures
+
+    python report/make_report_figures.py . report/figures
+
+Needs numpy and matplotlib, the Inter font (`slides/deck/fonts/`) and the raw
+Dry Bean data in `data/raw/`. The α-control figure reads
+`results/tables/15_alpha_control_summary.csv` (per-draw accuracy and class recall
+of NW and harmonic, 20 draws, exported from the local prediction cache).
+
+LaTeX auxiliary files (`.aux`, `.log`, `build/`, …) are not committed.

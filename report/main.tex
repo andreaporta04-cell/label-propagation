@@ -1,0 +1,368 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[left=2.4cm,right=2.4cm,top=2.2cm,bottom=2.3cm]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,graphicx,booktabs,array,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{abstract,titlesec,caption}
+\usepackage[hidelinks]{hyperref}
+\setlength{\columnsep}{0.6cm}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus .5ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.1ex plus .4ex}{.4ex}
+\renewcommand{\abstractnamefont}{\normalfont\bfseries}
+\renewcommand{\abstracttextfont}{\normalfont\small}
+\newcommand{\A}{\mathcal A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\title{\Large\bfseries When does unlabelled geometry help?\\Harmonic label propagation on Dry Bean}
+\author{E. Albert \qquad A. Porta \qquad K. Russo\\[2pt]
+\small EPFL -- MATH-412: Statistical Machine Learning}
+\date{\vspace{-1.2em}}
+\begin{document}
+\flushbottom
+\twocolumn[
+\maketitle
+\begin{onecolabstract}
+We study whether unlabelled morphology helps classify bean varieties from few labels. We implement harmonic label propagation, class mass normalization and parameter selection, and connect the method to regularized local averaging. A fixed-affinity control shows that propagation can reduce accuracy. On 2,978 grains with 150 labels, sparse harmonic prediction reaches 86.99\% versus 84.40\% for Nadaraya--Watson, better in all ten draws, while a jointly tuned Gaussian SVM reaches 86.71\%. At 35 labels, class mass normalization and anchor allocation change the comparison. The results explain conditional benefits and failures of graph smoothness, without establishing general superiority over supervised learning.
+\end{onecolabstract}
+\vspace{1em}
+]
+
+\section{From sparse labels to paths through the data}
+Dry Bean contains 16 image-derived size and shape descriptors of 13,611 grains from seven varieties \citep{koklu2020}. We simulate scarce supervision by hiding most labels. The task is \emph{transductive}: a batch of grains has been imaged, a few have been identified, and we predict the variety of the rest of \emph{this} batch.
+
+Direct local averaging, such as $k$ nearest neighbours (kNN) or Nadaraya--Watson (NW), compares a query only with the labelled grains, which we call \emph{anchors}. A graph can also pass label information along paths through unlabelled grains. Local class compatibility is its modelling assumption; since varieties overlap (Appendix~\ref{app:results}, Fig.~\ref{fig:geometry}), we test when that assumption is useful.
+
+We therefore ask what propagation adds to direct averaging and when it hurts. To make that comparison meaningful, we examine how the graph scale can be chosen without hidden labels and whether that choice overfits. We then investigate where predictions fail and how these failures relate to the geometry.
+We reproduce the harmonic predictor, class mass normalization (CMN) and entropy-based scale learning of \citet{zgl2003}. Our additional analyses isolate propagation, compare matched, tuned kNN/NW/SVM baselines, and diagnose geometry and class-specific failures.
+
+\textbf{Related work.} The same smoothness principle appears in label spreading \citep{zhou2004}, with soft label fitting and a normalized Laplacian, and in manifold regularization \citep{belkin2006manifold}, which combines kernel learning with graph regularization. Low-label asymptotics \citep{nadler2009} motivate our study of flattening scores. Derivations are given in the appendix.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_alpha_control.pdf}
+\caption{Switching on propagation with all anchor weights fixed (Eq.~\ref{eq:alpha}, $\alpha=0$ versus $\alpha=1$). Benchmark subsample (2,978 grains), full graph, $\sigma=m$, $l=150$, 20 label draws. Left: query accuracy, one grey line per draw, black the mean. Right: change in class recall, harmonic minus NW, mean $\pm$ SD over draws.}
+\label{fig:alpha}
+\end{figure*}
+
+\section{Harmonic prediction as regularized averaging}\label{sec:method}
+\subsection{Graph, harmonic solution and decision rule}
+Let $z_i\in\R^d$ be the representation of grain $i$, $\A$ the anchors and $U$ the unlabelled grains. Edge weights are
+\begin{equation}
+w_{ij}=M_{ij}\exp\!\left(-\frac{\|z_i-z_j\|^2}{\sigma^2}\right),\qquad w_{ii}=0,
+\label{eq:weights}
+\end{equation}
+the isotropic case of the per-coordinate weights of \citet{zgl2003}. The support $M$ is either the \emph{full graph} ($M_{ij}=1$) or the \emph{10NN graph}: an edge is kept if either endpoint is among the ten nearest neighbours of the other. The bandwidth $\sigma$ sets how fast weights decay; support and decay are separate choices.
+
+With $L=D-W$, $D_{ii}=\sum_jw_{ij}$, and anchor classes encoded as one-hot rows of $Y_\A$, the scores minimize
+\begin{equation}
+\begin{aligned}
+\mathcal E(F)&=\tfrac12\textstyle\sum_{i,j}w_{ij}\|F_i-F_j\|^2\\
+&=\tr(F^TLF),\quad F_\A=Y_\A,
+\end{aligned}
+\end{equation}
+where the sum runs over ordered pairs. Strong edges make score disagreement costly, while the fixed anchors supply class information. Setting the gradient in $F_U$ to zero gives
+\begin{equation}
+L_{UU}F_U=W_{U\A}Y_\A.\label{eq:harmonic}
+\end{equation}
+The solution is unique when every connected component of the graph contains an anchor. Each unlabelled score is a weighted neighbour average; its class entries are random-walk absorption probabilities at the anchor classes. It is also the mean of a Gaussian field conditioned on the anchors (Appendix~\ref{app:math}).
+
+Raw prediction takes $\argmax_c F_{ic}$. To adjust imbalanced class score masses, CMN first rescales column $c$ by $q_c/\sum_{i\in U}F_{ic}$, with $q_c=n_{\A,c}+1$ the smoothed anchor count. The resulting score masses are proportional to $q$, although the hard-prediction counts need not be.
+
+
+\subsection{What propagation adds to local averaging}
+For a query with direct anchor mass $a_i=\sum_{a\in\A}w_{ia}>0$, NW predicts $G_i=\sum_aw_{ia}Y_a/a_i$, the minimizer of a locally weighted squared loss. To isolate propagation, keep the anchor--query weights and multiply only the weights between unlabelled grains by $\alpha$. With $A=\operatorname{diag}(a_i)$ and $L_{\mathrm{int}}$ the Laplacian of the unlabelled--unlabelled edges, the problem becomes
+\begin{equation}
+\min_F\ \tr[(F-G)^TA(F-G)]
++\alpha\tr(F^TL_{\mathrm{int}}F).\label{eq:alpha}
+\end{equation}
+At $\alpha=0$ this is NW; at $\alpha=1$ it is harmonic prediction. The NW and spectral expressions require $a_i>0$ for every query, as in our full-affinity control. Sparse nodes without direct anchors can still be predicted through paths. Propagation regularizes scores: in anchor-mass-weighted coordinates, each graph frequency $\lambda$ is shrunk by $1/(1+\alpha\lambda)$ (Appendix~\ref{app:math}). These modes may contain noise or genuine class boundaries. Unlike changing $\sigma$, varying $\alpha$ keeps the anchor evidence fixed (Fig.~\ref{fig:alpha}).
+
+\subsection{Learning the metric by entropy minimization}
+\citet{zgl2003} learn one scale $\sigma_d$ per coordinate by minimizing the average entropy of predicted scores on $U$. To counter degenerate low-entropy solutions as scales shrink, the transition matrix is smoothed, $\widetilde P=(1-\varepsilon)P+\varepsilon\mathbf 1\mathbf 1^T/n$, with $\varepsilon=0.01$ here. We optimize $\log\sigma_d$ by L-BFGS-B with analytical gradients (Appendix~\ref{app:validation}). Confidence alone does not establish predictive accuracy.
+
+\section{Data and protocol}\label{sec:protocol}
+\subsection{Data and representation}
+We remove 68 exact duplicate feature vectors, leaving 13,543 grains. Many descriptors encode the same size and shape properties, so using all 16 would repeatedly weight some information. Our main representation, \emph{R2}, therefore uses logs of Area, AspectRation, ShapeFactor4, Solidity, roundness and Extent. We standardize these coordinates on the full deduplicated input collection before cohort restriction, identically for all methods. Excluding 83 grains with $\max_d|z_{id}|>5$ leaves the \emph{large graph} of 13,460 inliers, from 520 BOMBAY to 3,540 DERMASON grains. Removing 22 R2 outliers from a 3,000-row subsample gives the 2,978-grain \emph{benchmark subsample}.
+
+Each \emph{label draw} first picks one anchor per class, so that every class is represented, then adds random anchors up to the budget $l$; larger budgets extend smaller ones. Label-budget curves use 20 draws on the large graph; the benchmark uses ten draws on the subsample at $l=35$ and $150$, the same for every method (\emph{matched}), so that differences can be paired by draw. The reference scale $m$ is the median edge length of the unweighted 10NN graph.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_paired_benchmark.pdf}
+\caption{Paired accuracy differences in the matched benchmark (Table~\ref{tab:benchmark}): harmonic prediction on the 10NN graph minus NW or Gaussian SVM, all tuned by anchor LOO. One dot per label draw (ten draws, 2,978 grains); vertical tick: mean; bar: $\pm1$ SD. Right of each row: mean and number of draws in which harmonic is better.}
+\label{fig:paired}
+\end{figure*}
+
+\subsection{Choosing parameters without the hidden labels}
+Anchor leave-one-out (LOO) hides one anchor label at a time and predicts it from the others; the grain stays in the graph, as in the transductive task. We select $\sigma$ among 13 values from $0.1m$ to $10m$ (log-spaced) by raw LOO accuracy. One factorization per candidate gives all LOO predictions (Appendix~\ref{app:validation}). Training accuracy cannot select $\sigma$: anchors are fixed to their labels, so it is always 100\%.
+
+kNN selects $k$, NW its bandwidth, and the Gaussian SVM (one-vs-rest, trained on anchors only) its bandwidth and penalty $C$ jointly over $13\times7$ pairs, all by anchor LOO. Predictions are then scored on $U$. We report accuracy and balanced accuracy (BA, the mean of the seven class recalls), and paired differences between methods as mean $\pm$ SD over draws.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1_budget_curves.pdf}
+\caption{Accuracy on the unlabelled grains versus number of labels, raw harmonic and with CMN. Large R2 graph (13,460 grains), 10NN support, $\sigma=m$. Lines: mean over 20 label draws; bands: $\pm1$ SD. Query labels are used only for scoring.}
+\label{fig:budget}
+\end{figure}
+
+\section{Results}\label{sec:results}
+\subsection{Very few labels: the degenerate regime}
+We first examine how the paper's predictor behaves as labels become scarce. With seven anchors, raw harmonic accuracy is 25.7\%, against 70.6\% with CMN (BA 32.4\% versus 76.6\%; Fig.~\ref{fig:budget}). Nearly flat raw scores assign 64.5\% of queries to SEKER, whose true share is about 15\%; CMN exposes useful class information. At 700 anchors raw accuracy reaches 89.8\% and CMN changes little. Holding seven anchors and the scored grains fixed while growing the graph from 500 to 13,460 reduces raw accuracy from 53.8\% to 25.4\% in all 20 draws; CMN rises from about 68\% to 71\%. The graph and $m$ are recomputed with size. This is qualitatively consistent with \citet{nadler2009}, without verifying their asymptotic regime.
+
+
+\subsection{Propagation can hurt: a controlled experiment}
+These results describe the graph on its own; to isolate what propagation adds, we now hold direct anchor evidence fixed. On the full benchmark graph at $\sigma=m$ and 150 anchors, we change only $\alpha$ in Eq.~\eqref{eq:alpha}. NW reaches 84.96\% accuracy and harmonic prediction 78.76\%: a paired difference of $-6.20\pm4.49$ percentage points (pp), negative in 18 of 20 draws (Fig.~\ref{fig:alpha}). The loss is concentrated on SIRA, whose recall falls by $37.06\pm21.60$ pp. SIRA predictions as DERMASON rise from 1,583 to 5,909 across the draws, consistent with harmful mixing under this geometry; the responsible paths are not separately identified.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_sigma_loo_query.pdf}
+\caption{Harmonic prediction versus bandwidth (2,978 grains, R2). Means are shown only where all ten draws have eligible query and LOO results. Solid: query accuracy (assessment); dashed: anchor LOO accuracy (selection); dotted: the 100\% hard-anchor training constraint. Smaller scales fail numerical checks through singularity or score-validity errors. Vertical line: $\sigma=m$.}
+\label{fig:sigma}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrr}
+\toprule
+Procedure & 35 labels & 150 labels\\
+\midrule
+kNN & 68.8 / 66.4 & 83.7 / 84.4 \\
+NW & 72.1 / 73.5 & 84.4 / 85.1 \\
+NW + CMN & 72.7 / 74.4 & 83.9 / 84.7 \\
+Harmonic 10NN & 71.6 / 73.4 & 87.0 / 88.2 \\
+Harmonic 10NN + CMN & 76.1 / 79.3 & 86.4 / 87.7 \\
+Gaussian SVM & 74.3 / 75.4 & 86.7 / 87.0 \\
+\bottomrule
+\end{tabular}
+\caption{Matched benchmark: accuracy / BA (\%) on the unlabelled grains, mean over the same ten label draws on the benchmark subsample (2,978 grains, R2). Each method selects its own parameters by anchor LOO. SDs in Appendix~\ref{app:results}.}
+\label{tab:benchmark}
+\end{table}
+
+\subsection{Matched benchmark of tuned procedures}
+The control fixes one graph and one bandwidth, so it does not rank tuned procedures. We next allow each method to select its own parameters. At 150 labels, harmonic prediction on the 10NN graph reaches 86.99\% versus 84.40\% for NW (Table~\ref{tab:benchmark}): a paired gain of $2.59\pm1.11$ pp in accuracy and $3.16\pm1.38$ pp in BA, positive in all ten draws (Fig.~\ref{fig:paired}). It also beats tuned kNN. Support and selected bandwidth differ too, so this comparison cannot isolate the contribution of U--U coupling.
+
+
+Beating local averaging does not yet establish an advantage over a stronger supervised classifier. The Gaussian SVM reaches only 71.61\% at 150 labels when restricted to $\sigma=m$, but joint tuning of $\sigma$ and $C$ raises it to 86.71\%. The graph's reference scale is too narrow for this anchor-based fit. Harmonic minus tuned SVM is $+0.28\pm2.18$ pp (six wins out of ten): the two are competitive, with different errors. Harmonic recalls BOMBAY better (97.9\% versus 91.5\%), SVM recalls SIRA better (83.3\% versus 78.8\%). Five of ten SVM selections reach $10m$ (Appendix~\ref{app:results}, Fig.~\ref{fig:svmsurface}).
+
+At 35 labels, raw harmonic does not beat NW ($-0.49\pm3.53$ pp, five wins). With CMN on both, the gain is $+3.39\pm4.54$ pp in accuracy (six wins) and $+4.97\pm4.88$ pp in BA (nine wins). With so few labels, the decision rule matters as much as the graph.
+
+\subsection{Choosing \texorpdfstring{$\sigma$}{sigma}: validation versus overfitting}
+The tuned comparison depends on parameter selection, so we next ask how well the anchor labels support that choice. Figure~\ref{fig:sigma} shows that LOO captures the broad bandwidth dependence. On the 10NN graph the usable mean curves are relatively flat over the tested $0.46m$--$10m$ range, leaving the scale weakly identified. LOO changes query accuracy relative to $m$ by $+0.75$ pp at 35 labels and $-0.29$ pp at 150. On the full graph, as $\sigma\to\infty$ weights become equal and queries approach the anchor-label mean. LOO avoids this oversmoothing region, raising accuracy from 47.31\% at $m$ to 68.76\% at 35 labels, and from 78.72\% to 85.61\% at 150. Smaller scales fail singularity or score-validity checks.
+
+LOO is still noisy: with 35 anchors one LOO prediction is worth 2.86 pp, and NW tuned by LOO is on average 1.75 pp worse than NW at $\sigma=m$; maximizing a noisy validation score can itself overfit.
+
+
+\subsection{Where the graph fails, and learned metrics}
+Aggregate accuracy can conceal which varieties benefit or lose, so we also inspect class recalls. On the large graph, SIRA has the lowest mean recall from 35 labels onward. It sends 18.15\% of its edge weight outside its class, mostly to DERMASON. At $l=140$, SIRA query error is 89\% for grains sending over half their weight to DERMASON, versus 31\% for those sending none (Appendix~\ref{app:results}, Fig.~\ref{fig:geometry}). This associates cross-class connectivity with error, without proving its unique cause. Without orientation-sensitive Extent, harmonic still beats NW by about 2.44 pp at 150 labels in all ten draws.
+
+A fixed distance may weight features poorly, which also motivates learning the coordinate scales (Section~2.3). This reaches 89.63\% at 150 labels versus 87.67\% for its fixed-$\sigma=m$ control, better in all five draws. These five-draw results do not cross-validate the complete metric-learning procedure; at 35 labels all five original runs yield unusable unsmoothed predictions. Entropy decreases in 49 of 50 saved runs (Appendix~\ref{app:scope}), which does not certify stationarity.
+
+\section{Conclusions}\label{sec:conclusion}
+The full-graph failure and the sparse-graph advantage are compatible because propagation regularizes the direct anchor evidence: its usefulness depends on which variations the graph suppresses. The selected sparse procedure improves on NW at 150 labels, but a tuned SVM reaches similar mean accuracy, so this does not establish a general advantage over supervised learning. Choosing and assessing the regularizer therefore matters as much as solving the harmonic equations. LOO avoids full-graph oversmoothing without uniformly improving fixed-$m$ policies, while CMN changes the low-budget comparison. Class-level diagnostics then reveal where the aggregate result is fragile, with SIRA errors associated with cross-class connectivity.
+
+\textbf{Limitations.} We study one dataset, with class-covered draws, inlier-focused graphs and a fixed degree. Exploration and diagnostics used the true labels of the same collection, so the results measure development performance rather than an independent test, and the SVM joint tuning was added after the first comparison. 
+
+\textbf{Future directions.} Degree sensitivity and independent batch validation are priorities. Laplacian SVM \citep{belkin2006manifold} combines margin fitting and an RKHS penalty with graph regularization of fitted scores over labelled and unlabelled points. Poisson learning \citep{calder2020} uses sources and sinks to address low-label degeneracy. Neither extension was tested here.
+
+\begin{thebibliography}{7}
+\footnotesize
+\setlength{\itemsep}{0pt}
+\bibitem[Zhu et~al.(2003)]{zgl2003}
+X. Zhu, Z. Ghahramani, and J. Lafferty.
+Semi-supervised learning using Gaussian fields and harmonic functions.
+\emph{ICML}, 912--919, 2003.
+\bibitem[Koklu and Ozkan(2020)]{koklu2020}
+M. Koklu and I.~A. Ozkan.
+Multiclass classification of dry beans using computer vision and machine learning techniques.
+\emph{Comput. Electron. Agric.}, 174:105507, 2020.
+\bibitem[Zhou et~al.(2004)]{zhou2004}
+D. Zhou, O. Bousquet, T.~N. Lal, J. Weston, and B. Sch\"olkopf.
+Learning with local and global consistency.
+\emph{NeurIPS 16}, 2004.
+\bibitem[Belkin et~al.(2006)]{belkin2006manifold}
+M. Belkin, P. Niyogi, and V. Sindhwani.
+Manifold regularization.
+\emph{JMLR}, 7:2399--2434, 2006.
+\bibitem[Nadler et~al.(2009)]{nadler2009}
+B. Nadler, N. Srebro, and X. Zhou.
+Semi-supervised learning with the graph Laplacian: the limit of infinite unlabelled data.
+\emph{NeurIPS 22}, 2009.
+\bibitem[Calder et~al.(2020)]{calder2020}
+J. Calder, B. Cook, M. Thorpe, and D. Slep\v{c}ev.
+Poisson learning: graph based semi-supervised learning at very low label rates.
+\emph{ICML}, 2020.
+\bibitem[Belkin and Niyogi(2006)]{belkin2006}
+M. Belkin and P. Niyogi.
+Convergence of Laplacian eigenmaps.
+\emph{NeurIPS 19}, 2006.
+\end{thebibliography}
+\label{main:last}
+
+% ------------------------------------------------------------------ appendix
+\clearpage
+\onecolumn
+\appendix
+\setcounter{page}{1}
+\renewcommand{\thepage}{A\arabic{page}}
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{0pt}
+\titlespacing*{\section}{0pt}{2.2ex plus .5ex}{1ex}
+\newcommand{\para}[1]{\textbf{#1}\quad}
+
+\section{Derivations behind the regularization view}
+\label{app:math}
+\para{Harmonic equations and uniqueness.}
+Differentiating $\tr(F^TLF)$ in $F_U$ gives $L_{UU}F_U+L_{U\A}Y_\A=0$, and $L_{U\A}=-W_{U\A}$ gives Eq.~\eqref{eq:harmonic}. For $v_U\neq0$ extended by zero on $\A$,
+\begin{equation}
+v_U^TL_{UU}v_U=\tfrac12\textstyle\sum_{i,j}w_{ij}(v_i-v_j)^2 .
+\end{equation}
+Zero energy forces $v$ to be constant on each connected component, and the zero anchor values force that constant to be zero on every component containing an anchor. Hence $L_{UU}\succ0$ when every component contains an anchor; a component without anchors is not determined.
+
+\para{Random walks and Gaussian fields.}
+With $P=D^{-1}W$ and absorbing anchors,
+\begin{equation}
+F_U=TY_\A,\qquad T=(I-P_{UU})^{-1}P_{U\A}=\textstyle\sum_{t\ge0}P_{UU}^tP_{U\A},
+\end{equation}
+so $T$ sums over paths to first absorption; it is nonnegative with rows summing to one. Each $F_{ic}$ is an absorption probability, not an established calibrated class posterior. The expression $p(f)\propto\exp(-\beta f^TLf/2)$ is an improper Gaussian prior because $L$ has constant null directions. Conditioning on anchors in every component gives the proper distribution
+\begin{equation}
+f_U\mid f_\A=y_\A\ \sim\ \mathcal N\big(L_{UU}^{-1}W_{U\A}y_\A,\ \beta^{-1}L_{UU}^{-1}\big),
+\end{equation}
+whose mean is the harmonic solution. The covariance describes real-valued scores on a fixed graph; we did not test it as a calibrated measure of classification uncertainty.
+
+\para{Completing the square.}
+Keep $W_{U\A}$ fixed and scale the internal weights by $\alpha$. For each query,
+\begin{equation}
+\textstyle\sum_{a\in\A}w_{ia}\|F_i-Y_a\|^2=a_i\|F_i-G_i\|^2+\text{const},
+\end{equation}
+which gives Eq.~\eqref{eq:alpha} and the normal equation $(A+\alpha L_{\rm int})F_\alpha=AG=W_{U\A}Y_\A$. At $\alpha=1$, $A+L_{\rm int}=L_{UU}$.
+
+\para{Spectral shrinkage.}
+For $A\succ0$, write $A^{-1/2}L_{\rm int}A^{-1/2}=Q\Lambda Q^T$. Then
+\begin{equation}
+A^{1/2}F_\alpha=Q\operatorname{diag}\!\Big(\frac{1}{1+\alpha\lambda_r}\Big)Q^TA^{1/2}G .
+\end{equation}
+High graph frequencies are shrunk most, as in ridge regression. If the internal graph is connected, $F_\alpha\to\mathbf1\,(\sum_ia_iG_i)/(\sum_ia_i)$ as $\alpha\to\infty$: an anchor-mass-weighted constant. Increasing $\alpha$ lowers the internal energy and moves predictions away from the direct evidence, but does not order accuracy.
+
+\para{Which kernel?}
+The Gaussian SVM Gram matrix is positive semidefinite with unit diagonal; the masked, zero-diagonal affinity $W$ need not be. Harmonic prediction uses the grounded Green kernel $L_{UU}^{-1}$. The isotropic Gaussian kernel is translation- and rotation-invariant in feature coordinates and has a Gaussian Fourier spectrum; graph Fourier modes instead depend on the sampled graph. These are not image-acquisition invariances: R2 retains size, and Extent depends on orientation. Graph Laplacians approximate Laplace--Beltrami operators under sampling and bandwidth conditions \citep{belkin2006}; we do not establish a Dry Bean manifold or that regime for our fixed 10NN graph.
+
+\section{Validation and implementation}
+\label{app:validation}
+\para{One LOO fold.}
+For a fixed candidate $\theta$, hiding anchor $j$ makes the boundary $B=\A\setminus\{j\}$ and the free set $J=U\cup\{j\}$; the prediction solves $(L_\theta)_{JJ}F_J^{(-j)}=(W_\theta)_{JB}Y_B$ and is compared with $y_j$ only. An unchanged input-only graph can be reused across label folds. Changing bandwidth, support or representation changes its construction; a label-learned metric must be relearned inside each fold when validating that complete procedure.
+
+\para{Schur-complement shortcut.}
+Let $T=L_{UU}^{-1}W_{U\A}$ and $d_j$ the degree of $j$. When $j$ becomes free,
+\begin{equation}
+F_U^{(-j)}=TY_\A-T_{:,j}Y_j+T_{:,j}F_j^{(-j)},\qquad
+F_j^{(-j)}=\frac{\sum_{k\in\A\setminus\{j\}}w_{jk}Y_k+w_{jU}(TY_\A-T_{:,j}Y_j)}{d_j-w_{jU}T_{:,j}} .
+\end{equation}
+One factorization per candidate therefore gives all $|\A|$ LOO predictions. A nonpositive denominator or a singular system is flagged as a failure and never assigned a class.
+
+\para{Selection rules.}
+Bandwidths are $10^{r/6}m$ for $r=-6,\ldots,6$. Ties in LOO accuracy use the lower median maximizing candidate. kNN uses $k\in\{1,3,5,9,15,25\}$, $k\le l-1$, taking the smallest maximizer; a zero-information criterion explicitly falls back to $k=1$. NW excludes its own held-out weight. CMN uses the raw-selected bandwidth. SVM uses one-vs-rest SVCs with intercept, common $C\in\{10^{-3},\ldots,10^3\}$, no class weights and tolerance $10^{-5}$; all 91 pairs are refitted per fold, with lower-median-$\sigma$ then smallest-$C$ ties. Singleton-class folds count as errors; with one anchor per class, valid harmonic LOO is zero and uninformative. Repeated anchor draws are not CV folds.
+
+\para{Numerical checks.}
+In the matched benchmark, harmonic checks require finite scores, normalized residuals below $10^{-10}$ and score-simplex deviations at most $10^{-3}$. All 280 configuration-cases are eligible under the declared protocol; 38 have row-sum deviations above the stricter $10^{-8}$ flag. Raw scores are checked before CMN, whose rescaled rows need not sum to one. The scalar-LOO sweep uses its own row-deviation gate, counting non-computable rows as errors rather than applying this full audit. Failures retain their identities; no draw is replaced. No selected SVM fit reported non-convergence.
+
+\para{Entropy learning.}
+With $Q_{ij}=\sum_d(z_{id}-z_{jd})^2/\sigma_d^2$ and $w_{ij}=M_{ij}e^{-Q_{ij}}$, we minimize the mean class entropy of the smoothed harmonic scores over $\log\sigma_d$ by L-BFGS-B (at most 50 iterations); predictions then use the learned scales without smoothing. A scale-free variant divides $Q_{ij}$ by its mean over edges, so that multiplying all $\sigma_d$ by a constant leaves the weights unchanged; it is compared with an equal-scale control normalized the same way.
+
+\section{Additional results}
+\label{app:results}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{figures/figA_data_geometry.pdf}
+\caption{Data geometry and SIRA errors. Left: first two R2 principal components for 13,460 inliers (70\% of variance); DERMASON and SIRA overlap in this projection, other varieties are grey. Middle: inlier class sizes. Right: raw SIRA query error pooled over 20 draws per budget, grouped by weight fraction $f$ to DERMASON (10NN, $\sigma=m$). Bins contain 1,311/742/370/212 grains before anchor masking. This is a retrospective association, not a causal intervention.}
+\label{fig:geometry}
+\end{figure}
+
+\begin{table}[!htb]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{35 labels}&\multicolumn{2}{c}{150 labels}\\
+Procedure&Accuracy&BA&Accuracy&BA\\
+\midrule
+kNN & 68.78 $\pm$ 7.89 & 66.44 $\pm$ 11.34 & 83.68 $\pm$ 1.80 & 84.39 $\pm$ 1.82 \\
+NW & 72.13 $\pm$ 4.75 & 73.51 $\pm$ 3.11 & 84.40 $\pm$ 1.89 & 85.06 $\pm$ 1.74 \\
+NW + CMN & 72.72 $\pm$ 4.12 & 74.38 $\pm$ 3.23 & 83.94 $\pm$ 2.34 & 84.71 $\pm$ 2.03 \\
+Harmonic 10NN & 71.64 $\pm$ 6.81 & 73.42 $\pm$ 6.29 & 86.99 $\pm$ 1.37 & 88.22 $\pm$ 1.38 \\
+Harmonic 10NN + CMN & 76.11 $\pm$ 8.05 & 79.35 $\pm$ 7.39 & 86.39 $\pm$ 1.89 & 87.74 $\pm$ 1.77 \\
+Gaussian SVM & 74.28 $\pm$ 5.60 & 75.42 $\pm$ 4.08 & 86.71 $\pm$ 2.25 & 87.05 $\pm$ 2.59 \\
+\bottomrule
+\end{tabular}
+\caption{Matched benchmark with variability: mean $\pm$ SD (\%) over the ten label draws on the benchmark subsample. The SDs describe which grains are labelled; comparisons in the text use paired differences.}
+\label{tab:sd}
+\end{table}
+
+\para{SVM baseline.}
+For class $c$, with $t_{ac}=+1$ if anchor $a$ has class $c$ and $-1$ otherwise,
+\begin{equation}
+\min_{h_c\in\mathcal H_K,\,b_c}\ \tfrac12\|h_c\|_{\mathcal H_K}^2+
+C\textstyle\sum_{a\in\A}\max\{0,1-t_{ac}(h_c(z_a)+b_c)\},
+\end{equation}
+and the prediction maximizes $h_c(z)+b_c$. The SVM shares the Gaussian affinity shape with the graph but not its objective. At $\sigma=m$ (only $C$ tuned) it reaches 48.54\% at 35 labels and 71.61\% at 150; joint tuning gives 74.28\% and 86.71\%. All 20 selected bandwidths lie between $3.16m$ and $10m$ (Fig.~\ref{fig:svmsurface}); a wider grid was not tested. At 35 labels, raw harmonic minus SVM is $-2.63\pm5.60$ pp (three wins) and harmonic with CMN minus SVM $+1.83\pm7.18$ pp (six wins): no stable ranking at this budget.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{figures/figA_svm_loo_surface.pdf}
+\caption{Gaussian SVM: anchor-LOO accuracy over the $(\sigma,C)$ grid, mean over ten draws (benchmark subsample). Circles: selected pairs, larger when chosen repeatedly. Dotted line: the reference scale $\sigma=m$. Selected widths lie between $3.16m$ and $10m$, sometimes on the grid edge; larger widths were not tested.}
+\label{fig:svmsurface}
+\end{figure}
+
+
+\para{Class and representation diagnostics.}
+On the large graph SIRA keeps 81.85\% of its edge weight within its class; 76.87\% of the rest goes to DERMASON. These are aggregate ratios, not an intervention. Without Extent (grain area divided by bounding-box area), rebuilding the geometry on the same 2,978 nodes gives a 150-label harmonic--NW contrast of about $+2.44$ accuracy pp and $+2.83$ BA pp, positive in all ten draws; no noExtent SVM was run. Two fixed seven-cluster partitions on all 13,543 grains give oracle majority-class accuracies of 59.79\% (K-means) and 67.41\% (Gaussian mixture). These partitions are not class-pure, motivating local smoothness rather than one label per cluster; differing cohorts and oracle supervision preclude a paired comparison with harmonic prediction.
+
+\para{Metric learning.}
+At 150 labels (five draws) learned per-coordinate scales reach 89.63\%, against 87.67\% at $\sigma=m$ and 87.52\% with a single entropy-selected $\sigma$. The scale-free variant gains 1.96 pp in accuracy and 1.93 pp in BA over its own control in five of five draws on R2, and about 0.98/0.89 pp without Extent. At 35 labels the original learned scales give unusable predictions in all five draws; the scale-free ones are computable but do not improve consistently.
+
+\para{Outliers.}
+The 83 excluded grains, predicted by extending the graph scores to them, reach roughly 8--41\% accuracy depending on the setting, far below the inliers; the conclusions concern inliers only.
+
+\clearpage
+\section{Convergence of entropy learning and scope of each experiment}
+\label{app:scope}
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{figures/figA_entropy_progress.pdf}
+\caption{Entropy minimization: smoothed entropy versus L-BFGS-B iteration, five draws per panel (2,978 grains, 10NN, $\varepsilon=0.01$). R1 uses all 16 standardized log descriptors. These 20 histories illustrate the larger 50-history audit below; entropy levels differ across representations and do not rank accuracy.}
+\label{fig:entropy}
+\end{figure}
+
+All 50 saved histories are non-increasing and 49 decrease, mostly in the first iterations. One run stops at iteration zero (R2 without Extent, 35 labels) and three R1 runs reach the 50-iteration cap. The optimizer's termination status and final gradients were not saved, so we show objective decrease, not convergence to a stationary point.
+
+\begin{center}\small
+\begin{tabular}{p{5.4cm}p{3.6cm}p{2.6cm}p{2.6cm}}
+\toprule
+Experiment & Grains & Label draws & Labels $l$\\
+\midrule
+Label budget, raw vs CMN (Fig.~\ref{fig:budget}) & 13,460 & 20 & 7--700\\
+Growing graph, fixed anchors & 500--13,460 (nested) & 20 & 7\\
+Propagation switched on (Fig.~\ref{fig:alpha}) & 2,978, full graph & 20 & 150\\
+Matched benchmark (Table~\ref{tab:benchmark}, Fig.~\ref{fig:paired}) & 2,978 & 10 & 35, 150\\
+Bandwidth selection (Fig.~\ref{fig:sigma}) & 2,978 & 10 & 35, 150\\
+SIRA edge diagnostic (Fig.~\ref{fig:geometry}) & 13,460 & 20 & 35, 140, 700\\
+Representation without Extent & 2,978 & 10 & 35, 150\\
+Entropy metric learning (Fig.~\ref{fig:entropy}) & 2,978 & 5 & 35, 150\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
